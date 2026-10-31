@@ -1,0 +1,47 @@
+{
+  "appCommit": "3326738f25542eba13476095424c80730914efe9",
+  "scanCommit": "7aae17e7b7bfc47744601afb1ee7655e18983ce5",
+  "scanSource": "https://github.com/rhalbersma/scan",
+  "scanBuildFlags": "clang++ -O3 -DNDEBUG -pthread -std=c++14 -fno-rtti",
+  "swiftBuildFlags": "swiftc -O",
+  "cpu": "Apple M3 Max",
+  "os": "27.0.1",
+  "scan": {
+    "variant": "normal",
+    "threads": 1,
+    "book": false,
+    "bb-size": 0,
+    "tt-size": 24,
+    "move-time": 0.3,
+    "historyProvided": true,
+    "persistentTTWithinGame": true
+  },
+  "master": {
+    "timeLimit": 0.3,
+    "maxDepth": 32,
+    "ttEntries": 65536,
+    "persistentTTWithinGame": false,
+    "gameHistoryProvided": false
+  },
+  "games": 20,
+  "pairs": 10,
+  "openingSeedBase": 7000,
+  "openingPlies": 6,
+  "standardStartPair": 0,
+  "sha256": {
+    "InternationalDraughts/Engine.swift": "85ab043d2f3f36c137a8eccfa307acb47f53b361fd8c425bf02b457dc296454f",
+    "InternationalDraughts/StrongAI.swift": "ff9795015e7d1764fb4585634a919edaee4c4003c882de1c6159bf37b3e5d137",
+    "InternationalDraughts/PatternEvaluation.swift": "0ebfc3fecdc447db231f6dc0aadf718c485c48f5926964b645f0de137f393380",
+    "InternationalDraughts/DraughtsPatterns.bin": "30f23c8c9a9585d6b6f93ad549367ba6a43423b629bcef566e54e3da6c45b48b",
+    "Benchmarks/main.swift": "b0298f710e2d5a530ed83977a79972e0bcf0d6b80b5981339dc26066b58367c6",
+    "Benchmarks/ScanOpponent.swift": "68fd25d1d44f8f1b62a9015a8bc72b786f7039fdd91ce8f79c3f2f4b17384d46",
+    "build/scan-original/src/scan": "c65003b59bbd53f228ecd958321d3ddae5ed4f02b904488ebb8c65ed705909c9",
+    "build/scan-original/data/eval": "0e7161c38af605f5e367f3f8fe17525d1c40db722714c68921971b386e58abba",
+    "Benchmarks/summarize_scan.py": "e5422ba26e2c3e28808510967eba4c48a4214c13f745cec9c000c87b2c4beebb",
+    "Benchmarks/results-master-vs-scan.jsonl": "cd2b101df23aec302419d8cdb0b7f6a5ce2abb2a95eff81ed5d3f0f578ae25c8",
+    "Benchmarks/summary-master-vs-scan.json": "4a0ae255c1036eaf68b4e06005a6349c47d55d86c4de47a6f43725539498dd80"
+  },
+  "recordedUTC": "2026-10-31T01:11:07.481837+00:00",
+  "unmodifiedScanFilesVerified": 65,
+  "completedUTC": "2026-10-31T01:20:10.547779+00:00"
+}

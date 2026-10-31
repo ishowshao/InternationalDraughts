@@ -1,0 +1,22 @@
+{
+  "samples": 116343,
+  "trainingPositions": 104872,
+  "validationPositions": 11471,
+  "validationSplit": "whole game IDs, deterministic hash",
+  "features": 189,
+  "bytes": 756,
+  "validationRMSE": 67.59932606243261,
+  "validationMAE": 42.816707761065736,
+  "oldHandEvaluationRMSE": 145.44590376190072,
+  "oneManUnits": 100,
+  "ridgePenalty": 25,
+  "modelSHA256": "307f6de06664b68dc52620a5348d589709c586a39edc3229d677a77f7b488e29",
+  "featureDataSHA256": "2fec4469d654398e257e60ed5d709274d47a1a80134c74e5f98654db19c82580",
+  "teacher": "Scan 3.1 static scores, training-only adapter",
+  "teacherCommit": "7aae17e7b7bfc47744601afb1ee7655e18983ce5",
+  "samplingSeed": 20261031,
+  "rawDataSHA256": "f9d36268567615176aba911d14ed3ebdae4a82895529685098ab779524d495b4",
+  "basePatternSHA256": "30f23c8c9a9585d6b6f93ad549367ba6a43423b629bcef566e54e3da6c45b48b",
+  "rawRequestedSamples": 120000,
+  "deduplication": "unique board irrespective of side to move"
+}

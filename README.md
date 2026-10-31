@@ -7,7 +7,7 @@ An iOS implementation of International Draughts (10x10), written with UIKit and 
 - 10x10 International Draughts board with playable-square coordinates.
 - Standard move generation with mandatory captures, maximum-capture selection, multi-jump sequences, flying kings, and promotion.
 - Choose White or Black against the AI, with easy, medium, hard, and master difficulty levels. Changing color starts a new game; White moves first.
-- Hard uses AdvancedAI (300 ms target budget, up to 12 plies). Master uses the StrongAI bitboard engine: iterative-deepening principal-variation search, forced-reply extensions, capture quiescence, history/killer ordering, verified late-move reductions, and a locally trained pattern evaluator (300 ms target budget, up to 32 decision plies). Easy and Medium retain the original engine.
+- Hard uses AdvancedAI (300 ms target budget, up to 12 plies). Master uses the StrongAI bitboard engine: iterative-deepening principal-variation search, forced-reply extensions, capture quiescence, history/killer ordering, verified late-move reductions, fast pattern lookup and capture detection, and locally trained man/king evaluators (300 ms target budget, up to 32 decision plies). Easy and Medium retain the original engine.
 - Nearby two-player mode using local peer discovery, without an internet connection.
 - Rotated board for the Black player in nearby matches.
 - Adaptive layouts for narrow windows, wide screens, and iPhone Duo folds; the board stays square and controls remain scrollable.
@@ -94,7 +94,7 @@ The app uses `NSLocalNetworkUsageDescription` and Bonjour service declarations i
 - 10x10 国际跳棋棋盘，并显示可行棋格的坐标。
 - 标准走法生成：强制吃子、最大吃子数优先、连续跳吃、王棋长距离移动和升王。
 - 人机对战可选择执白或执黑，支持简单、中等、困难、大师四档难度；切换颜色开始新游戏，白方先行。
-- 困难模式使用 AdvancedAI（目标预算 300 毫秒，最多 12 层）。大师模式采用 StrongAI 位棋盘引擎：迭代加深主变搜索、强制应招延伸、吃子静态搜索、历史与杀手走法排序、带复核的迟着缩减和本地训练的棋形评估；目标预算 300 毫秒，最多 32 个决策层。简单和中等保留原引擎。
+- 困难模式使用 AdvancedAI（目标预算 300 毫秒，最多 12 层）。大师模式采用 StrongAI 位棋盘引擎：迭代加深主变搜索、强制应招延伸、吃子静态搜索、历史与杀手走法排序、带复核的迟着缩减、快速棋形查表与吃子起点筛选、本地训练的普通子及王棋评估；目标预算 300 毫秒，最多 32 个决策层。简单和中等保留原引擎。
 - 附近双人对战，通过本地设备发现建立连接，无需互联网。
 - 附近对战中，执黑玩家看到旋转后的棋盘。
 - 支持窄窗口、宽屏和 iPhone Duo 折叠布局；棋盘保持正方形，操作面板可滚动。
@@ -172,3 +172,7 @@ xcodebuild \
 ## AI benchmark / AI 对战测试
 
 See [Benchmarks/README.md](Benchmarks/README.md) for the original experiments, and [StrongAI report](Benchmarks/strong-ai-report.md) for the new algorithm, comparisons against the uncommitted AdvancedAI, reproducible commands, and adjudication limits.
+
+The initial Master v2 experiments are documented in [Master v2 report](Benchmarks/master-v2-report.md). The latest N8 validation scored 27.5% in 40 independent games and 30% across all 60 games; it did not pass the independent >30% target. Work has stopped at the user’s request. See the [latest report](Benchmarks/master-30pct-report.md) and [experiment record](Benchmarks/master-30pct-progress.md).
+
+本地大师 N8 已完成评估，尚未发布：对 Scan 3.1 开发组 20 盘得分率 35%，独立组 40 盘 27.5%，合计 60 盘 30%。独立组未超过 30%，未通过原定目标；已按用户要求停止后续优化。完整结果见 [最新报告](Benchmarks/master-30pct-report.md)，全部实验见 [记录](Benchmarks/master-30pct-progress.md)。

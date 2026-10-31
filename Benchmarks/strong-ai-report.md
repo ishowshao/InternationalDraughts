@@ -1,5 +1,7 @@
 # StrongAI：对未提交 AdvancedAI 的升级
 
+> 本报告记录 1.5 初版大师。后续搜索改进与 Scan 对比见 [大师第二版报告](master-v2-report.md)；复现本报告的旧大师可用 `CANDIDATE=master-v1`。
+
 目标是胜过本次工作开始时尚未提交的 `AdvancedAI.swift`，不是只战胜 Git 中更早的固定六层困难算法。原 `AdvancedAI.swift` 保持逐字不变，SHA-256 为 `d35d2525a5e7945c1ac7254ee373c3eb59991ad3cbe0af48df1948f3ebfced8f`。
 
 App 的大师模式调用 `StrongAI.chooseMove`，困难模式调用 `AdvancedAI.chooseMove`。简单、中等、棋盘规则和 UI 流程不变。运行时没有引入外部引擎或新增网络服务；Swift 搜索引擎使用本项目训练并随包附带的约 205 KiB 棋形评估表。训练阶段在本机使用 Scan 3.1 的评分输出作为教师标签，细节见 [训练说明](training/README.md)。

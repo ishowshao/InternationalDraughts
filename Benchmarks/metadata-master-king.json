@@ -1,0 +1,59 @@
+{
+  "frozenUTC": "2026-10-31T02:00:32.490185+00:00",
+  "baselineCommit": "3326738f25542eba13476095424c80730914efe9",
+  "budgetSeconds": 0.3,
+  "masterMaxDepth": 32,
+  "masterTTEntries": 65536,
+  "masterPersistentSession": false,
+  "masterHistoryProvided": false,
+  "searchStrategy": "original search, original LMR, king TT scores disabled",
+  "changes": [
+    "bit-identical folded man patterns",
+    "masked man capture origins",
+    "learned king evaluator with three phase heads"
+  ],
+  "oldMasterValidation": {
+    "pairs": 6,
+    "startPair": 400,
+    "openingPlies": 10
+  },
+  "scanComparison": {
+    "pairs": 10,
+    "startPair": 0,
+    "openingPlies": 6,
+    "scanCommit": "7aae17e7b7bfc47744601afb1ee7655e18983ce5",
+    "book": false,
+    "bb-size": 0,
+    "threads": 1,
+    "tt-size": 24
+  },
+  "sha256": {
+    "InternationalDraughts/Engine.swift": "85ab043d2f3f36c137a8eccfa307acb47f53b361fd8c425bf02b457dc296454f",
+    "InternationalDraughts/StrongAI.swift": "3b3d9eb580faf03732add44281dd3a8af35aa648deadb954ae28ebbe3e12a052",
+    "InternationalDraughts/PatternEvaluation.swift": "2afe0c5cb09cca376c704a67de36af8a04bd895a0d678315149b5007fb082425",
+    "InternationalDraughts/KingEvaluation.swift": "4606a7b97d481cdd91c3201ae82a2ff34a8cba1277be408b6483ac9cad4415ca",
+    "InternationalDraughts/DraughtsPatterns.bin": "30f23c8c9a9585d6b6f93ad549367ba6a43423b629bcef566e54e3da6c45b48b",
+    "InternationalDraughts/KingEvaluation.bin": "307f6de06664b68dc52620a5348d589709c586a39edc3229d677a77f7b488e29",
+    "Benchmarks/main.swift": "cb9c65b19b36e8f50619ab989b724a749b891ead57b63d2f03b76f0c5a62bd71",
+    "Benchmarks/MasterV1.swift": "fbb493347e0a15d39f8165ee533413af69a2d8c54c552027bda2b2274e587279",
+    "Benchmarks/PatternEvaluationV1.swift": "b74fe25c0f17991c9d456712acccb78339184443dd28f2ab1a7152b904167834",
+    "Benchmarks/ScanOpponent.swift": "68fd25d1d44f8f1b62a9015a8bc72b786f7039fdd91ce8f79c3f2f4b17384d46",
+    "build/ai-benchmark": "51f0a29a0ccac39cb7b977eaa6a7066ce8c505fc097b2f3dc2d95aac2e9cb03c",
+    "build/scan-original/src/scan": "c65003b59bbd53f228ecd958321d3ddae5ed4f02b904488ebb8c65ed705909c9"
+  },
+  "completedUTC": "2026-10-31T02:17:50.647150+00:00",
+  "status": "local candidate; not released; improvement against Scan not demonstrated",
+  "resultSHA256": {
+    "Benchmarks/results-master-king-vs-v1.jsonl": "f3570566d91d54f520313bac6451e9e810f7b87d942b41f72c7ca060224c31ed",
+    "Benchmarks/results-master-king-vs-scan.jsonl": "375c92c08116c80af3569d5472017098b513ecdc0d11ade8043c0eb134a473af",
+    "Benchmarks/summary-master-king-vs-v1.json": "bf81306d77c0cb34400886de2e5a9aa2454653084a9fc7eebefc1af87c5241b4",
+    "Benchmarks/summary-master-king-vs-scan.json": "5a5d60f7f975069491cfe3e19e8bb4e22586b36801a6759a8c2b41bb9d572ff3"
+  },
+  "appValidation": {
+    "configuration": "Release",
+    "destination": "iPhone 17 / iOS 26.2 simulator",
+    "unitTestsPassed": 14,
+    "uiTestsPassed": 1,
+    "resultBundle": "build/MasterKing-Tests.xcresult"
+  }
+}

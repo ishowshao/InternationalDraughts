@@ -40,6 +40,7 @@ class ViewController: UIViewController {
 
     // Invalidates in-flight AI searches when a new game starts mid-think.
     private var aiGeneration = 0
+    private var masterSession: StrongAI.Session?
 
     private var thinking: Bool { mode == .ai && turn == localColor.opponent && status == .playing }
 
@@ -413,8 +414,10 @@ class ViewController: UIViewController {
         let snapshot = board
         let level = difficulty
         let aiColor = localColor.opponent
+        if level == .master && masterSession == nil { masterSession = StrongAI.Session() }
+        let session = level == .master ? masterSession : nil
         DispatchQueue.global(qos: .userInitiated).asyncAfter(deadline: .now() + 0.35) { [weak self] in
-            let move = Engine.chooseAIMove(board: snapshot, difficulty: level, color: aiColor)
+            let move = Engine.chooseAIMove(board: snapshot, difficulty: level, color: aiColor, masterSession: session)
             DispatchQueue.main.async {
                 guard let self, generation == self.aiGeneration, self.mode == .ai,
                       self.turn == aiColor, self.thinking else { return }
@@ -442,6 +445,7 @@ class ViewController: UIViewController {
 
     private func resetBoard() {
         aiGeneration += 1 // discard any in-flight AI search
+        masterSession = nil // an older callback retains only its old game session
         board = Engine.initialBoard()
         turn = .white
         status = .playing

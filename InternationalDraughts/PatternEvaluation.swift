@@ -27,23 +27,43 @@ enum PatternEvaluation {
 
     static var isAvailable: Bool { weights != nil }
 
-    /// White-relative, with the same 2000-per-man scale as the fallback evaluator.
-    /// Color swap plus 180-degree rotation negates the value exactly.
-    static func evaluate(white: UInt64, black: UInt64) -> Int? {
+    // Fold the rotated/color-swapped half into the opposite patch once.
+    // Runtime values remain bit-for-bit identical to the trained model.
+    private static let folded: [Int32]? = {
         guard let weights else { return nil }
-        var value = 2000 * (white.nonzeroBitCount - black.nonzeroBitCount)
-        for (patch, squares) in patches.enumerated() {
-            var forward = 0, reverse = 0, power = 1
-            for square in squares {
-                let mask = UInt64(1) << square
-                let flipped = UInt64(1) << (49 - square)
-                let a = white & mask != 0 ? 1 : (black & mask != 0 ? 2 : 0)
-                let b = black & flipped != 0 ? 1 : (white & flipped != 0 ? 2 : 0)
-                forward += a * power
-                reverse += b * power
-                power *= 3
+        var output = [Int32](repeating: 0, count: weights.count)
+        for patch in 0..<16 {
+            for code in 0..<configurations {
+                var remaining = code, reverse = 0
+                for _ in 0..<8 {
+                    let digit = remaining % 3
+                    reverse = reverse * 3 + (digit == 0 ? 0 : 3 - digit)
+                    remaining /= 3
+                }
+                output[patch * configurations + code] = Int32(weights[patch * configurations + code])
+                    - Int32(weights[(15 - patch) * configurations + reverse])
             }
-            value += Int(weights[patch * configurations + forward]) - Int(weights[patch * configurations + reverse])
+        }
+        return output
+    }()
+    private static let ternary: [Int] = (0..<256).map { bits in
+        var value = 0, power = 1
+        for i in 0..<8 { if bits & (1 << i) != 0 { value += power }; power *= 3 }
+        return value
+    }
+    @inline(__always) private static func packed(_ bits: UInt64) -> Int {
+        Int((bits & 3) | ((bits >> 3) & 12) | ((bits >> 6) & 48) | ((bits >> 9) & 192))
+    }
+    /// White-relative; one man = 2000. Exactly preserves the original evaluator.
+    static func evaluate(white: UInt64, black: UInt64) -> Int? {
+        guard let folded else { return nil }
+        var value = 2000 * (white.nonzeroBitCount - black.nonzeroBitCount)
+        for row in 0..<4 {
+            for column in 0..<4 {
+                let shift = row * 10 + column
+                let code = ternary[packed(white >> shift)] + 2 * ternary[packed(black >> shift)]
+                value += Int(folded[(row * 4 + column) * configurations + code])
+            }
         }
         return value
     }

@@ -1,0 +1,35 @@
+{
+  "frozenUTC": "2026-10-31T03:48:21.943919+00:00",
+  "experiment": "verified null move in quiet man-only middlegames; original man model, learned king model, no king TT scores",
+  "budgetSeconds": 0.3,
+  "pairs": 10,
+  "startPair": 0,
+  "openingPlies": 6,
+  "scan": {
+    "commit": "7aae17e7b7bfc47744601afb1ee7655e18983ce5",
+    "book": false,
+    "bb-size": 0,
+    "threads": 1,
+    "tt-size": 24
+  },
+  "sha256": {
+    "InternationalDraughts/StrongAI.swift": "9e2d8a44d9443a9ffef2e7307e4a56c5fb62702280732694148ff4cd2f452e24",
+    "InternationalDraughts/WidePatternEvaluation.swift": "5242c1217a21f173f34e8a26f4e666c0084abb933fe1ddb6fe53a17730878749",
+    "InternationalDraughts/WidePatterns.bin": "642070abfd28b977ac64ece46ea871569ccec13b8658472d0f36f6cdc17648c6",
+    "InternationalDraughts/PatternEvaluation.swift": "2afe0c5cb09cca376c704a67de36af8a04bd895a0d678315149b5007fb082425",
+    "InternationalDraughts/DraughtsPatterns.bin": "30f23c8c9a9585d6b6f93ad549367ba6a43423b629bcef566e54e3da6c45b48b",
+    "InternationalDraughts/KingEvaluation.swift": "4606a7b97d481cdd91c3201ae82a2ff34a8cba1277be408b6483ac9cad4415ca",
+    "InternationalDraughts/KingEvaluation.bin": "307f6de06664b68dc52620a5348d589709c586a39edc3229d677a77f7b488e29",
+    "Benchmarks/main.swift": "1cf6c5e800173339ed258039baf9d6a8f4e9781416774a22b156f8b566f71646",
+    "Benchmarks/ScanOpponent.swift": "68fd25d1d44f8f1b62a9015a8bc72b786f7039fdd91ce8f79c3f2f4b17384d46",
+    "build/ai-benchmark": "e5332e00f1113517e43732322a2fdb3128bfe84a9758620af31dc592ac98a169",
+    "build/scan-original/src/scan": "c65003b59bbd53f228ecd958321d3ddae5ed4f02b904488ebb8c65ed705909c9"
+  },
+  "status": "not adopted",
+  "result": {
+    "loss": 15,
+    "draw": 4,
+    "win": 1
+  },
+  "scorePercent": 15.0
+}

@@ -1,0 +1,266 @@
+{
+  "games": 12,
+  "raw": {
+    "draw": 2,
+    "win": 6,
+    "loss": 4
+  },
+  "conservative": {
+    "draw": 3,
+    "win": 5,
+    "loss": 4
+  },
+  "scorePercent": 58.333333333333336,
+  "conservativeScorePercent": 54.166666666666664,
+  "specialEndingGames": 2,
+  "strong": {
+    "meanMilliseconds": 231.30366731206658,
+    "maxMilliseconds": 300.358917,
+    "medianNonforcedDepth": 10.0,
+    "nodesPerSecond": 2779099.6777762235
+  },
+  "opponent": {
+    "meanMilliseconds": 232.90310797222222,
+    "maxMilliseconds": 300.416458,
+    "medianNonforcedDepth": 9,
+    "nodesPerSecond": 2091871.970173283
+  },
+  "byColor": {
+    "white": {
+      "draw": 1,
+      "win": 1,
+      "loss": 4
+    },
+    "black": {
+      "draw": 1,
+      "win": 5
+    }
+  },
+  "details": [
+    {
+      "opening": 30,
+      "color": "white",
+      "outcome": "draw",
+      "conservative": "draw",
+      "specialEnding": false
+    },
+    {
+      "opening": 30,
+      "color": "black",
+      "outcome": "draw",
+      "conservative": "draw",
+      "specialEnding": false
+    },
+    {
+      "opening": 31,
+      "color": "white",
+      "outcome": "win",
+      "conservative": "win",
+      "specialEnding": false
+    },
+    {
+      "opening": 31,
+      "color": "black",
+      "outcome": "win",
+      "conservative": "draw",
+      "specialEnding": true
+    },
+    {
+      "opening": 32,
+      "color": "white",
+      "outcome": "loss",
+      "conservative": "loss",
+      "specialEnding": false
+    },
+    {
+      "opening": 32,
+      "color": "black",
+      "outcome": "win",
+      "conservative": "win",
+      "specialEnding": false
+    },
+    {
+      "opening": 33,
+      "color": "white",
+      "outcome": "loss",
+      "conservative": "loss",
+      "specialEnding": false
+    },
+    {
+      "opening": 33,
+      "color": "black",
+      "outcome": "win",
+      "conservative": "win",
+      "specialEnding": false
+    },
+    {
+      "opening": 34,
+      "color": "white",
+      "outcome": "loss",
+      "conservative": "loss",
+      "specialEnding": true
+    },
+    {
+      "opening": 34,
+      "color": "black",
+      "outcome": "win",
+      "conservative": "win",
+      "specialEnding": false
+    },
+    {
+      "opening": 35,
+      "color": "white",
+      "outcome": "loss",
+      "conservative": "loss",
+      "specialEnding": false
+    },
+    {
+      "opening": 35,
+      "color": "black",
+      "outcome": "win",
+      "conservative": "win",
+      "specialEnding": false
+    }
+  ],
+  "adjudicated": {
+    "draw": 2,
+    "win": 6,
+    "loss": 4
+  },
+  "adjudicatedScorePercent": 58.333333333333336,
+  "adjudicatedByColor": {
+    "white": {
+      "draw": 1,
+      "win": 1,
+      "loss": 4
+    },
+    "black": {
+      "draw": 1,
+      "win": 5
+    }
+  },
+  "adjudicationDetails": [
+    {
+      "opening": 30,
+      "color": "white",
+      "raw": "draw",
+      "outcome": "draw",
+      "effectivePlies": 122,
+      "rule": "threefold repetition",
+      "firstSpecialPly": null
+    },
+    {
+      "opening": 30,
+      "color": "black",
+      "raw": "draw",
+      "outcome": "draw",
+      "effectivePlies": 140,
+      "rule": "threefold repetition",
+      "firstSpecialPly": null
+    },
+    {
+      "opening": 31,
+      "color": "white",
+      "raw": "win",
+      "outcome": "win",
+      "effectivePlies": 111,
+      "rule": "no legal moves",
+      "firstSpecialPly": null
+    },
+    {
+      "opening": 31,
+      "color": "black",
+      "raw": "win",
+      "outcome": "win",
+      "effectivePlies": 166,
+      "rule": "no legal moves",
+      "firstSpecialPly": 165
+    },
+    {
+      "opening": 32,
+      "color": "white",
+      "raw": "loss",
+      "outcome": "loss",
+      "effectivePlies": 114,
+      "rule": "no legal moves",
+      "firstSpecialPly": null
+    },
+    {
+      "opening": 32,
+      "color": "black",
+      "raw": "win",
+      "outcome": "win",
+      "effectivePlies": 102,
+      "rule": "no legal moves",
+      "firstSpecialPly": null
+    },
+    {
+      "opening": 33,
+      "color": "white",
+      "raw": "loss",
+      "outcome": "loss",
+      "effectivePlies": 120,
+      "rule": "no legal moves",
+      "firstSpecialPly": null
+    },
+    {
+      "opening": 33,
+      "color": "black",
+      "raw": "win",
+      "outcome": "win",
+      "effectivePlies": 102,
+      "rule": "no legal moves",
+      "firstSpecialPly": null
+    },
+    {
+      "opening": 34,
+      "color": "white",
+      "raw": "loss",
+      "outcome": "loss",
+      "effectivePlies": 124,
+      "rule": "no legal moves",
+      "firstSpecialPly": 123
+    },
+    {
+      "opening": 34,
+      "color": "black",
+      "raw": "win",
+      "outcome": "win",
+      "effectivePlies": 94,
+      "rule": "no legal moves",
+      "firstSpecialPly": null
+    },
+    {
+      "opening": 35,
+      "color": "white",
+      "raw": "loss",
+      "outcome": "loss",
+      "effectivePlies": 130,
+      "rule": "no legal moves",
+      "firstSpecialPly": null
+    },
+    {
+      "opening": 35,
+      "color": "black",
+      "raw": "win",
+      "outcome": "win",
+      "effectivePlies": 116,
+      "rule": "no legal moves",
+      "firstSpecialPly": null
+    }
+  ],
+  "masterBeforeAdjudication": {
+    "moves": 721,
+    "meanMilliseconds": 231.30366731206658,
+    "maxMilliseconds": 300.358917,
+    "medianNonforcedDepth": 10.0,
+    "nodesPerSecond": 2779099.6777762235
+  },
+  "scanBeforeAdjudication": {
+    "moves": 720,
+    "meanMilliseconds": 232.90310797222222,
+    "maxMilliseconds": 300.416458,
+    "medianNonforcedDepth": 9,
+    "nodesPerSecond": 2091871.970173283
+  }
+}

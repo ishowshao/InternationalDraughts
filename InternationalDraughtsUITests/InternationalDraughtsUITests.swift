@@ -268,6 +268,27 @@ final class InternationalDraughtsUITests: XCTestCase {
         }
     }
 
+    func testMasterRestartDiscardsOldReply() throws {
+        XCUIDevice.shared.orientation = .portrait
+        let app = makeApp(language: "en")
+        app.launch()
+        let board = app.otherElements["board"]
+        XCTAssertTrue(board.waitForExistence(timeout: 10))
+        app.buttons["Master"].tap()
+        let initial = board.value as? String ?? ""
+        tapCell(board, 6, 3)
+        tapCell(board, 5, 4)
+        app.buttons["newGame"].tap()
+        // Let any already scheduled reply finish; it must not alter the new game.
+        Thread.sleep(forTimeInterval: 1)
+        XCTAssertEqual(board.value as? String, initial)
+        tapCell(board, 6, 3)
+        tapCell(board, 5, 4)
+        let replied = NSPredicate(format: "value != %@ AND value BEGINSWITH %@", initial, "turn:w last:")
+        wait(for: [expectation(for: replied, evaluatedWith: board)], timeout: 15)
+        app.terminate()
+    }
+
     func testEnglishStoreScreenshots() throws {
         XCUIDevice.shared.orientation = .portrait
         let app = makeApp(language: "en")

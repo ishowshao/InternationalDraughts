@@ -1,0 +1,468 @@
+diff --git a/Benchmarks/main.swift b/Benchmarks/main.swift
+index fb3e12c..d464826 100644
+--- a/Benchmarks/main.swift
++++ b/Benchmarks/main.swift
+@@ -49,8 +49,12 @@ if CommandLine.arguments.contains("--verify-only") { print("Verification passed"
+ let fixed = CommandLine.arguments.contains("--fixed")
+ let environment = ProcessInfo.processInfo.environment
+ let candidateSeconds = Double(environment["CANDIDATE_SECONDS"] ?? "0.3")!
+-let strongCandidate = environment["CANDIDATE"] == "strong"
++let v1Candidate = environment["CANDIDATE"] == "master-v1"
++let strongCandidate = environment["CANDIDATE"] == "strong" || v1Candidate
++let v1Opponent = environment["OPPONENT"] == "master-v1"
+ let candidateDepth = Int(environment["CANDIDATE_DEPTH"] ?? (strongCandidate ? "32" : "12"))!
++let scanOpponent = environment["OPPONENT"] == "scan"
++let scan = scanOpponent ? ScanOpponent(directory: environment["SCAN_DIRECTORY"] ?? FileManager.default.currentDirectoryPath + "/build/scan-original") : nil
+ let advancedOpponent = environment["OPPONENT"] == "advanced"
+ let opponentSeconds = Double(environment["OPPONENT_SECONDS"] ?? "0.3")!
+ precondition(candidateSeconds > 0 && candidateSeconds.isFinite && candidateDepth > 0)
+@@ -75,6 +79,9 @@ for opening in startPair..<(startPair + count) {
+     }
+     for newColor in [PieceColor.white, .black] {
+         var board = initial, side = turn
++        scan?.newGame(initial, turn)
++        let masterSession = StrongAI.Session()
++        var masterHistory = [StrongAI.Position(initial, turn)]
+         var random = SeededRandom(state: UInt64(9000 + opening))
+         var seen = [position(board, side): 1]
+         var quietKings = 0
+@@ -94,9 +101,13 @@ for opening in startPair..<(startPair + count) {
+             let move: Move
+             if side == newColor {
+                 let result: StrongAI.Result
+-                if strongCandidate {
++                if v1Candidate {
++                    let old = MasterV1.chooseMove(board: board, color: side, maxDepth: candidateDepth, timeLimit: candidateSeconds)
++                    result = StrongAI.Result(move: old.move, completedDepth: old.completedDepth, nodes: old.nodes)
++                } else if strongCandidate {
+                     result = StrongAI.chooseMove(board: board, color: side, maxDepth: fixed ? 6 : candidateDepth,
+-                                                 timeLimit: fixed ? nil : candidateSeconds)
++                                                 timeLimit: fixed ? nil : candidateSeconds, session: masterSession,
++                                                 history: Array(masterHistory.dropLast()))
+                 } else {
+                     let original = AdvancedAI.chooseMove(board: board, color: side, maxDepth: fixed ? 6 : candidateDepth,
+                                                          timeLimit: fixed ? nil : candidateSeconds)
+@@ -110,7 +121,13 @@ for opening in startPair..<(startPair + count) {
+                     "depth": result.completedDepth, "nodes": result.nodes, "seconds": seconds])
+             } else {
+                 var opponentDepth = 0, opponentNodes = 0
+-                if advancedOpponent {
++                if let scan {
++                    let result = scan.choose(legal: legal, seconds: opponentSeconds)
++                    move = result.move; opponentDepth = result.depth; opponentNodes = result.nodes
++                } else if v1Opponent {
++                    let result = MasterV1.chooseMove(board: board, color: side, maxDepth: 32, timeLimit: opponentSeconds)
++                    move = result.move!; opponentDepth = result.completedDepth; opponentNodes = result.nodes
++                } else if advancedOpponent {
+                     let result = AdvancedAI.chooseMove(board: board, color: side, maxDepth: 12,
+                                                        timeLimit: opponentSeconds)
+                     move = result.move!
+@@ -126,7 +143,9 @@ for opening in startPair..<(startPair + count) {
+             precondition(legal.contains { $0.path == move.path && $0.captures == move.captures })
+             quietKings = board[move.from]!.king && move.captures.isEmpty ? quietKings + 1 : 0
+             paths.append(move.path)
++            scan?.record(move)
+             board = Engine.applyMove(board: board, move: move); side = side.opponent
++            masterHistory.append(StrongAI.Position(board, side))
+             if Engine.legalMoves(board: board, color: side).isEmpty {
+                 outcome = side == newColor ? "loss" : "win"; reason = "no legal moves"; break
+             }
+@@ -135,12 +154,12 @@ for opening in startPair..<(startPair + count) {
+             if quietKings >= 50 { outcome = "draw"; reason = "25 king-only moves each without capture"; break }
+         }
+         let game: [String: Any] = [
+-            "candidate": strongCandidate ? "strong" : "advanced",
++            "candidate": v1Candidate ? "master-v1" : strongCandidate ? "strong" : "advanced",
+             "candidateBudgetSeconds": fixed ? -1 : candidateSeconds,
+             "candidateMaxDepth": fixed ? 6 : candidateDepth,
+-            "opponent": advancedOpponent ? "advanced" : "legacy",
+-            "opponentBudgetSeconds": advancedOpponent ? opponentSeconds : -1,
+-            "opponentMaxDepth": advancedOpponent ? 12 : 6,
++            "opponent": v1Opponent ? "master-v1" : scanOpponent ? "scan-3.1" : advancedOpponent ? "advanced" : "legacy",
++            "opponentBudgetSeconds": (advancedOpponent || scanOpponent || v1Opponent) ? opponentSeconds : -1,
++            "opponentMaxDepth": v1Opponent ? 32 : scanOpponent ? -1 : advancedOpponent ? 12 : 6,
+             "openingPlies": openingPlies, "decisions": decisions, "opening": opening, "openingPaths": openingPaths,
+             "newColor": newColor == .white ? "white" : "black", "outcome": outcome,
+             "reason": reason, "plies": paths.count, "moves": paths,
+@@ -153,6 +172,8 @@ for opening in startPair..<(startPair + count) {
+ }
+ 
+ 
++scan?.close()
++
+ // Differential tests deliberately include synthetic king-heavy positions, not only openings.
+ func verifyStrong() {
+     precondition(PatternEvaluation.isAvailable, "Missing learned evaluation resource")
+@@ -168,6 +189,11 @@ func verifyStrong() {
+     }
+     var rng = SeededRandom(state: 0x51a7)
+     var board = Engine.initialBoard(), color = PieceColor.white
++    for _ in 0..<10000 {
++        let white = rng.next() & ((1 << 50) - 1)
++        let black = rng.next() & ((1 << 50) - 1) & ~white
++        precondition(PatternEvaluation.evaluate(white: white, black: black) == PatternEvaluationV1.evaluate(white: white, black: black), "Folded pattern evaluator changed score")
++    }
+     for _ in 0..<1500 {
+         check(board, color)
+         let legal = Engine.legalMoves(board: board, color: color)
+diff --git a/Benchmarks/run.sh b/Benchmarks/run.sh
+index 4124386..1ae4e32 100755
+--- a/Benchmarks/run.sh
++++ b/Benchmarks/run.sh
+@@ -3,6 +3,6 @@ set -euo pipefail
+ cd "${0:A:h}/.."
+ mkdir -p build
+ swiftc -O InternationalDraughts/Engine.swift InternationalDraughts/AdvancedAI.swift InternationalDraughts/StrongAI.swift InternationalDraughts/PatternEvaluation.swift \
+-  Benchmarks/LegacyEngine.swift Benchmarks/main.swift -o build/ai-benchmark
++  Benchmarks/MasterV1.swift Benchmarks/PatternEvaluationV1.swift Benchmarks/LegacyEngine.swift Benchmarks/ScanOpponent.swift Benchmarks/main.swift -o build/ai-benchmark
+ cp InternationalDraughts/DraughtsPatterns.bin build/DraughtsPatterns.bin
+ build/ai-benchmark "$@"
+diff --git a/InternationalDraughts/Engine.swift b/InternationalDraughts/Engine.swift
+index 57e1044..30406e5 100644
+--- a/InternationalDraughts/Engine.swift
++++ b/InternationalDraughts/Engine.swift
+@@ -298,12 +298,13 @@ enum Engine {
+     }
+ 
+     /// Choose the AI's move for the requested color. Returns nil if no move is available.
+-    static func chooseAIMove(board: Board, difficulty: Difficulty, color: PieceColor = .black) -> Move? {
++    static func chooseAIMove(board: Board, difficulty: Difficulty, color: PieceColor = .black,
++                             masterSession: StrongAI.Session? = nil, masterHistory: [StrongAI.Position] = []) -> Move? {
+         if difficulty == .hard {
+             return AdvancedAI.chooseMove(board: board, color: color).move
+         }
+         if difficulty == .master {
+-            return StrongAI.chooseMove(board: board, color: color).move
++            return StrongAI.chooseMove(board: board, color: color, session: masterSession, history: masterHistory).move
+         }
+         let moves = legalMoves(board: board, color: color)
+         if moves.isEmpty { return nil }
+diff --git a/InternationalDraughts/PatternEvaluation.swift b/InternationalDraughts/PatternEvaluation.swift
+index 4973b41..4b2f67c 100644
+--- a/InternationalDraughts/PatternEvaluation.swift
++++ b/InternationalDraughts/PatternEvaluation.swift
+@@ -27,23 +27,43 @@ enum PatternEvaluation {
+ 
+     static var isAvailable: Bool { weights != nil }
+ 
+-    /// White-relative, with the same 2000-per-man scale as the fallback evaluator.
+-    /// Color swap plus 180-degree rotation negates the value exactly.
+-    static func evaluate(white: UInt64, black: UInt64) -> Int? {
++    // Fold the rotated/color-swapped half into the opposite patch once.
++    // Runtime values remain bit-for-bit identical to the trained model.
++    private static let folded: [Int32]? = {
+         guard let weights else { return nil }
++        var output = [Int32](repeating: 0, count: weights.count)
++        for patch in 0..<16 {
++            for code in 0..<configurations {
++                var remaining = code, reverse = 0
++                for _ in 0..<8 {
++                    let digit = remaining % 3
++                    reverse = reverse * 3 + (digit == 0 ? 0 : 3 - digit)
++                    remaining /= 3
++                }
++                output[patch * configurations + code] = Int32(weights[patch * configurations + code])
++                    - Int32(weights[(15 - patch) * configurations + reverse])
++            }
++        }
++        return output
++    }()
++    private static let ternary: [Int] = (0..<256).map { bits in
++        var value = 0, power = 1
++        for i in 0..<8 { if bits & (1 << i) != 0 { value += power }; power *= 3 }
++        return value
++    }
++    @inline(__always) private static func packed(_ bits: UInt64) -> Int {
++        Int((bits & 3) | ((bits >> 3) & 12) | ((bits >> 6) & 48) | ((bits >> 9) & 192))
++    }
++    /// White-relative; one man = 2000. Exactly preserves the original evaluator.
++    static func evaluate(white: UInt64, black: UInt64) -> Int? {
++        guard let folded else { return nil }
+         var value = 2000 * (white.nonzeroBitCount - black.nonzeroBitCount)
+-        for (patch, squares) in patches.enumerated() {
+-            var forward = 0, reverse = 0, power = 1
+-            for square in squares {
+-                let mask = UInt64(1) << square
+-                let flipped = UInt64(1) << (49 - square)
+-                let a = white & mask != 0 ? 1 : (black & mask != 0 ? 2 : 0)
+-                let b = black & flipped != 0 ? 1 : (white & flipped != 0 ? 2 : 0)
+-                forward += a * power
+-                reverse += b * power
+-                power *= 3
++        for row in 0..<4 {
++            for column in 0..<4 {
++                let shift = row * 10 + column
++                let code = ternary[packed(white >> shift)] + 2 * ternary[packed(black >> shift)]
++                value += Int(folded[(row * 4 + column) * configurations + code])
+             }
+-            value += Int(weights[patch * configurations + forward]) - Int(weights[patch * configurations + reverse])
+         }
+         return value
+     }
+diff --git a/InternationalDraughts/StrongAI.swift b/InternationalDraughts/StrongAI.swift
+index 1e4153f..5879122 100644
+--- a/InternationalDraughts/StrongAI.swift
++++ b/InternationalDraughts/StrongAI.swift
+@@ -1,6 +1,6 @@
+ import Foundation
+ 
+-/// CPU-only engine. All mutable search state belongs to one invocation.
++/// CPU-only engine. Optional game sessions preserve search work between turns.
+ /// The UI's rules engine remains the authority for the returned full capture path.
+ enum StrongAI {
+     struct Result {
+@@ -9,14 +9,25 @@ enum StrongAI {
+         let nodes: Int
+     }
+ 
++    /// A session belongs to one game. The lock also makes overlapping callers safe.
++    final class Session: @unchecked Sendable {
++        fileprivate let lock = NSLock()
++        fileprivate var search: Search?
++    }
++
+     static func chooseMove(board: Board, color: PieceColor,
+-                           maxDepth: Int = 32, timeLimit: Double? = 0.3) -> Result {
++                           maxDepth: Int = 32, timeLimit: Double? = 0.3,
++                           session: Session? = nil, history: [Position] = []) -> Result {
++        session?.lock.lock()
++        defer { session?.lock.unlock() }
+         let start = DispatchTime.now().uptimeNanoseconds
+         let legal = Engine.legalMoves(board: board, color: color)
+         guard let fallback = legal.first else { return Result(move: nil, completedDepth: 0, nodes: 0) }
+         if legal.count == 1 { return Result(move: fallback, completedDepth: 0, nodes: 0) }
+         if let timeLimit, timeLimit <= 0 { return Result(move: fallback, completedDepth: 0, nodes: 0) }
+-        let search = Search(start: start, seconds: timeLimit)
++        let search = session?.search ?? Search(start: start, seconds: timeLimit)
++        session?.search = search
++        search.prepare(start: start, seconds: timeLimit, history: history)
+         let result = search.run(Position(board, color), maxDepth: maxDepth)
+         let move = result.move.flatMap { chosen in
+             legal.first { CompactMove($0) == chosen }
+@@ -36,6 +47,30 @@ enum StrongAI {
+         }
+     }
+ 
++    private struct JumpMask {
++        let origins: UInt64
++        let step: Int
++        let landing: Int
++    }
++    private static let jumpMasks: [JumpMask] = {
++        var result: [JumpMask] = []
++        for direction in 0..<4 { for parity in 0..<2 {
++            var mask: UInt64 = 0, step = 0, landing = 0
++            for from in 0..<50 where (from / 5) % 2 == parity {
++                let middle = neighbors[from][direction]
++                guard middle >= 0 else { continue }
++                let end = neighbors[middle][direction]
++                guard end >= 0 else { continue }
++                mask |= bit(from); step = middle - from; landing = end - from
++            }
++            result.append(JumpMask(origins: mask, step: step, landing: landing))
++        }}
++        return result
++    }()
++    @inline(__always) private static func aligned(_ bits: UInt64, by delta: Int) -> UInt64 {
++        delta >= 0 ? bits >> delta : bits << (-delta)
++    }
++
+     struct CompactMove: Equatable {
+         let from: Int
+         let to: Int
+@@ -50,7 +85,7 @@ enum StrongAI {
+         var historyIndex: Int { from * 50 + to }
+     }
+ 
+-    struct Position: Equatable {
++    struct Position: Hashable {
+         var white: UInt64 = 0
+         var black: UInt64 = 0
+         var kings: UInt64 = 0
+@@ -94,7 +129,14 @@ enum StrongAI {
+         func moves() -> [CompactMove] {
+             var result: [CompactMove] = []
+             var maxCaptures = 0
+-            var pieces = own
++            // Identify men that can begin a capture with eight masked operations.
++            // Full recursive majority-capture generation still handles each candidate.
++            var candidates: UInt64 = 0
++            for mask in jumpMasks {
++                candidates |= mask.origins & aligned(enemy, by: mask.step)
++                    & aligned(~occupied, by: mask.landing)
++            }
++            var pieces = own & (candidates | kings)
+             while pieces != 0 {
+                 let from = pieces.trailingZeroBitCount
+                 pieces &= pieces - 1
+@@ -200,20 +242,35 @@ enum StrongAI {
+         var depth = -1
+         var bound = 0 // 0 exact, -1 upper, +1 lower
+         var generation = 0
++        var context: UInt64 = 0
+     }
+     private struct Timeout: Error {}
+-    private final class Search {
+-        let deadline: UInt64?
++    fileprivate final class Search {
++        var deadline: UInt64?
+         var nodes = 0
+-        private var table = [Entry](repeating: Entry(), count: 1 << 16)
++        private var table = [Entry](repeating: Entry(), count: 1 << 18)
+         private var history = [Int](repeating: 0, count: 5000)
+         private var killers = [CompactMove?](repeating: nil, count: 128)
+         private var ancestors: [Position] = []
++        private var repeatedGamePositions: Set<Position> = []
++        private var searchSerial: UInt64 = 0
++        private var pathContext: UInt64 = 0
+         private var generation = 0
+         private let win = 1_000_000
+         init(start: UInt64, seconds: Double?) {
+             deadline = seconds.map { start + UInt64(min(86400, max(0, $0)) * 1e9) }
+         }
++        func prepare(start: UInt64, seconds: Double?, history positions: [Position]) {
++            deadline = seconds.map { start + UInt64(min(86400, max(0, $0)) * 1e9) }
++            nodes = 0
++            searchSerial &+= 1
++            var counts: [Position: Int] = [:]
++            for p in positions { counts[p, default: 0] += 1 }
++            repeatedGamePositions = Set(counts.compactMap { $0.value >= 2 ? $0.key : nil })
++            ancestors.removeAll(keepingCapacity: true)
++            killers = [CompactMove?](repeating: nil, count: 128)
++            for i in history.indices { history[i] /= 2 }
++        }
+         private func checkTime() throws {
+             if let deadline, DispatchTime.now().uptimeNanoseconds >= deadline { throw Timeout() }
+         }
+@@ -228,6 +285,7 @@ enum StrongAI {
+                     var alpha = -win - 1
+                     var iterationBest = best
+                     ancestors = [position]
++                    pathContext = position.hash ^ (searchSerial &* 0xd1342543de82ef95)
+                     let sorted = ordered(moves, position, preferred: best, ply: 0)
+                     for (i, move) in sorted.enumerated() {
+                         try checkTime()
+@@ -252,12 +310,16 @@ enum StrongAI {
+             if nodes & 255 == 0 { try checkTime() }
+             if p.own == 0 { return -win + ply }
+             // A repeated search-path position is treated as a draw to avoid cycles.
+-            // Scores are not cached in king positions: repetition depends on history.
+-            if p.kings != 0 && ancestors.contains(p) { return 0 }
++            // King score hits additionally require the same search invocation and path context.
++            if p.kings != 0 {
++                if ancestors.contains(p) { return 0 }
++                if !repeatedGamePositions.isEmpty && repeatedGamePositions.contains(p) { return 0 }
++            }
+             let slot = Int(p.hash & UInt64(table.count - 1))
+             let cached = table[slot]
+             let hit = cached.position == p
+-            let cacheScore = p.kings == 0
++            let entryContext = p.kings == 0 ? UInt64(0) : pathContext
++            let cacheScore = p.kings == 0 || cached.context == entryContext
+             if hit && cacheScore && cached.depth >= depth {
+                 let score = cached.score > win - 128 ? cached.score - ply :
+                     (cached.score < -win + 128 ? cached.score + ply : cached.score)
+@@ -268,7 +330,9 @@ enum StrongAI {
+             let capture = moves[0].captured != 0
+             if (depth <= 0 && !capture) || ply >= 120 { return p.evaluation() }
+             ancestors.append(p)
+-            defer { ancestors.removeLast() }
++            let previousContext = pathContext
++            pathContext = (pathContext ^ p.hash) &* 0x9e3779b97f4a7c15
++            defer { ancestors.removeLast(); pathContext = previousContext }
+             let sorted = ordered(moves, p, preferred: hit ? cached.move : nil, ply: ply)
+             var alpha = inputAlpha
+             var best = -win - 1
+@@ -284,8 +348,9 @@ enum StrongAI {
+                 } else {
+                     // Only late quiet moves are reduced. Any improvement is verified
+                     // at full depth; captures and promotions are never reduced.
+-                    let reduce = depth >= 4 && i >= 4 && !capture && child.kings == p.kings && beta == inputAlpha + 1
+-                    score = try -search(child, max(0, nextDepth - (reduce ? 1 : 0)), -alpha - 1, -alpha, ply: ply + 1)
++                    let reduce = depth >= 4 && i >= 3 && !capture && child.kings == p.kings && beta == inputAlpha + 1
++                    let reduction = reduce ? min(3, 1 + depth / 8 + i / 12) : 0
++                    score = try -search(child, max(0, nextDepth - reduction), -alpha - 1, -alpha, ply: ply + 1)
+                     if reduce && score > alpha { score = try -search(child, nextDepth, -alpha - 1, -alpha, ply: ply + 1) }
+                     if score > alpha && score < beta { score = try -search(child, nextDepth, -beta, -alpha, ply: ply + 1) }
+                 }
+@@ -303,7 +368,7 @@ enum StrongAI {
+             if !hit || depth >= cached.depth || cached.generation != generation {
+                 let stored = best > win - 128 ? best + ply : (best < -win + 128 ? best - ply : best)
+                 table[slot] = Entry(position: p, move: bestMove, score: stored, depth: depth,
+-                                    bound: best <= inputAlpha ? -1 : (best >= beta ? 1 : 0), generation: generation)
++                                    bound: best <= inputAlpha ? -1 : (best >= beta ? 1 : 0), generation: generation, context: entryContext)
+             }
+             return best
+         }
+diff --git a/InternationalDraughts/ViewController.swift b/InternationalDraughts/ViewController.swift
+index baef84a..c4c4eec 100644
+--- a/InternationalDraughts/ViewController.swift
++++ b/InternationalDraughts/ViewController.swift
+@@ -40,6 +40,8 @@ class ViewController: UIViewController {
+ 
+     // Invalidates in-flight AI searches when a new game starts mid-think.
+     private var aiGeneration = 0
++    private var masterSession = StrongAI.Session()
++    private var masterHistory = [StrongAI.Position(Engine.initialBoard(), .white)]
+ 
+     private var thinking: Bool { mode == .ai && turn == localColor.opponent && status == .playing }
+ 
+@@ -376,6 +378,7 @@ class ViewController: UIViewController {
+         let nextTurn = mover.opponent
+ 
+         board = next
++        masterHistory.append(StrongAI.Position(next, nextTurn))
+         lastMove = move.path
+         selected = nil
+         partialPath = []
+@@ -413,8 +416,11 @@ class ViewController: UIViewController {
+         let snapshot = board
+         let level = difficulty
+         let aiColor = localColor.opponent
++        let searchSession = masterSession
++        let searchHistory = Array(masterHistory.dropLast())
+         DispatchQueue.global(qos: .userInitiated).asyncAfter(deadline: .now() + 0.35) { [weak self] in
+-            let move = Engine.chooseAIMove(board: snapshot, difficulty: level, color: aiColor)
++            let move = Engine.chooseAIMove(board: snapshot, difficulty: level, color: aiColor,
++                                           masterSession: searchSession, masterHistory: searchHistory)
+             DispatchQueue.main.async {
+                 guard let self, generation == self.aiGeneration, self.mode == .ai,
+                       self.turn == aiColor, self.thinking else { return }
+@@ -443,6 +449,8 @@ class ViewController: UIViewController {
+     private func resetBoard() {
+         aiGeneration += 1 // discard any in-flight AI search
+         board = Engine.initialBoard()
++        masterSession = StrongAI.Session()
++        masterHistory = [StrongAI.Position(board, .white)]
+         turn = .white
+         status = .playing
+         selected = nil
+diff --git a/InternationalDraughtsTests/StrongAITests.swift b/InternationalDraughtsTests/StrongAITests.swift
+index 21fdf74..9d5831c 100644
+--- a/InternationalDraughtsTests/StrongAITests.swift
++++ b/InternationalDraughtsTests/StrongAITests.swift
+@@ -17,6 +17,24 @@ struct StrongAITests {
+         #expect(PatternEvaluation.evaluate(white: rotate(black), black: rotate(white)) == -value)
+     }
+ 
++    @Test func gameSessionReusesSearchWithoutChangingThePosition() throws {
++        let board = Engine.initialBoard()
++        let session = StrongAI.Session()
++        let first = StrongAI.chooseMove(board: board, color: .white, maxDepth: 3,
++                                        timeLimit: nil, session: session)
++        let repeated = StrongAI.chooseMove(board: board, color: .white, maxDepth: 3,
++                                           timeLimit: nil, session: session)
++        #expect(first.move?.path == repeated.move?.path)
++        #expect(repeated.nodes < first.nodes)
++        let independent = StrongAI.chooseMove(board: board, color: .white, maxDepth: 3,
++                                              timeLimit: nil, session: StrongAI.Session())
++        #expect(independent.nodes == first.nodes)
++        #expect(independent.move?.path == first.move?.path)
++        let timeout = StrongAI.chooseMove(board: board, color: .white, timeLimit: 0, session: session)
++        #expect(timeout.completedDepth == 0)
++        #expect(Engine.legalMoves(board: board, color: .white).contains { $0.path == timeout.move?.path })
++    }
++
+     @Test func compulsoryRecaptureIsSearchedAtDepthOne() throws {
+         for color in [PieceColor.white, .black] {
+             var board: Board = Array(repeating: nil, count: 100)

@@ -1,0 +1,84 @@
+{
+  "frozenUTC": "2026-10-31T04:47:24.345394+00:00",
+  "experiment": "N2 final candidate; unchanged search parameters, added diagnostic counters and removed unused App models",
+  "budgetSeconds": 0.3,
+  "pairs": 20,
+  "startPair": 1000,
+  "openingPlies": 6,
+  "scan": {
+    "commit": "7aae17e7b7bfc47744601afb1ee7655e18983ce5",
+    "book": false,
+    "bb-size": 0,
+    "threads": 1,
+    "tt-size": 24
+  },
+  "sha256": {
+    "InternationalDraughts/StrongAI.swift": "dbeca8d960b1ac8b2f2a01b4b4319e263ae066d9dc3fab7a22b8e933e0afc2df",
+    "InternationalDraughts/PatternEvaluation.swift": "2afe0c5cb09cca376c704a67de36af8a04bd895a0d678315149b5007fb082425",
+    "InternationalDraughts/DraughtsPatterns.bin": "30f23c8c9a9585d6b6f93ad549367ba6a43423b629bcef566e54e3da6c45b48b",
+    "InternationalDraughts/KingEvaluation.swift": "4606a7b97d481cdd91c3201ae82a2ff34a8cba1277be408b6483ac9cad4415ca",
+    "InternationalDraughts/KingEvaluation.bin": "307f6de06664b68dc52620a5348d589709c586a39edc3229d677a77f7b488e29",
+    "Benchmarks/main.swift": "cb6d8f83b5b2ea90ed4b50e467cc7fabcde44534dedb87f6c4f2dfc1f99485ce",
+    "Benchmarks/ScanOpponent.swift": "68fd25d1d44f8f1b62a9015a8bc72b786f7039fdd91ce8f79c3f2f4b17384d46",
+    "build/ai-benchmark": "0271b76b34c07b63521e8819cc71085a34a1aaf6b95a7a4f579c0cb1b187e346",
+    "build/scan-original/src/scan": "c65003b59bbd53f228ecd958321d3ddae5ed4f02b904488ebb8c65ed705909c9",
+    "Benchmarks/run.sh": "6b48eaaa21ec3bf2752109aae7f7bfa54232dcd9dfc2b008570d6da52c0f33b4",
+    "InternationalDraughts/PhaseWidePatternEvaluation.swift": "6c95648e8988e4a7c85d811842a6379441a6951a7f45aab224aea09ac1bb3fbf",
+    "InternationalDraughts/PhaseWidePatterns.bin": "0ed5bf77cda732ab06e2135df4adfecbf8fa2119ecb7e95100b3e667126e9109",
+    "InternationalDraughts/Engine.swift": "85ab043d2f3f36c137a8eccfa307acb47f53b361fd8c425bf02b457dc296454f",
+    "InternationalDraughtsTests/StrongAITests.swift": "98648d8d2447d1c5730ae45a8869a5b3634db305627b212924aee7ed864b6f3a"
+  },
+  "status": "independent validation completed; target NOT achieved",
+  "acceptance": {
+    "independentGames": 40,
+    "independentScorePercent": ">30",
+    "combinedDevelopmentAndIndependentGames": 60,
+    "combinedScorePercent": ">30",
+    "note": "Development best was 27.5%; independent evaluation chosen before inspecting any holdout results to avoid continued tuning to the 20 reused games."
+  },
+  "appTests": {
+    "unitPassed": 16,
+    "uiPassed": 1,
+    "configuration": "Release",
+    "destination": "iPhone 17 / iOS 26.2 simulator",
+    "resultBundle": "build/MasterGoal-Tests.xcresult"
+  },
+  "coldStartSeconds": [
+    0.300057292,
+    0.300106042,
+    0.300100792
+  ],
+  "completedUTC": "2026-10-31T05:09:07.804829+00:00",
+  "result": {
+    "independent": {
+      "draw": 9,
+      "loss": 25,
+      "win": 6
+    },
+    "independentGames": 40,
+    "independentScorePercent": 26.25,
+    "development": {
+      "draw": 3,
+      "loss": 13,
+      "win": 4
+    },
+    "developmentGames": 20,
+    "developmentScorePercent": 27.5,
+    "combined": {
+      "draw": 12,
+      "loss": 38,
+      "win": 10
+    },
+    "combinedGames": 60,
+    "combinedScorePercent": 26.666666666666668,
+    "bothTargetsPassed": false,
+    "nullProbes": 2853805,
+    "nullCutoffs": 2532546
+  },
+  "allFrozenHashesVerified": true,
+  "appBenchmarkResourcesIdentical": true,
+  "resultSHA256": {
+    "Benchmarks/results-master-final-holdout.jsonl": "822c859d0695114b1fa730b4b98e0f38457c9c84307fe91bd7aa6aaac3850b1c",
+    "Benchmarks/summary-master-final-holdout.json": "2e182ca9191e74ffdc7593adf16746f024850b18b1e4c3c102dc9b10e7472851"
+  }
+}

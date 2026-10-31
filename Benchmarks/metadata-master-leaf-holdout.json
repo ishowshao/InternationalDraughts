@@ -1,0 +1,52 @@
+{
+  "frozenUTC": "2026-10-31T05:51:32.127264+00:00",
+  "experiment": "N5: N4 search and P2 model; capture-only leaves, in-place ordering and compact exact-key TT",
+  "budgetSeconds": 0.3,
+  "pairs": 20,
+  "startPair": 2000,
+  "openingPlies": 6,
+  "scan": {
+    "commit": "7aae17e7b7bfc47744601afb1ee7655e18983ce5",
+    "book": false,
+    "bb-size": 0,
+    "threads": 1,
+    "tt-size": 24
+  },
+  "sha256": {
+    "InternationalDraughts/StrongAI.swift": "e3b7945307e9cdd8fe98fa2135dc15c55bc8949cb14383d51e4d660cda5bdb59",
+    "InternationalDraughts/PatternEvaluation.swift": "2afe0c5cb09cca376c704a67de36af8a04bd895a0d678315149b5007fb082425",
+    "InternationalDraughts/DraughtsPatterns.bin": "30f23c8c9a9585d6b6f93ad549367ba6a43423b629bcef566e54e3da6c45b48b",
+    "InternationalDraughts/KingEvaluation.swift": "4606a7b97d481cdd91c3201ae82a2ff34a8cba1277be408b6483ac9cad4415ca",
+    "InternationalDraughts/KingEvaluation.bin": "307f6de06664b68dc52620a5348d589709c586a39edc3229d677a77f7b488e29",
+    "Benchmarks/main.swift": "2ba60244c193015a91c8736dfaaf6144a7dd5272d328faf6ee7fb00c4f26e2be",
+    "Benchmarks/ScanOpponent.swift": "68fd25d1d44f8f1b62a9015a8bc72b786f7039fdd91ce8f79c3f2f4b17384d46",
+    "build/ai-benchmark": "4b36c3a618244ae3db4446070f0ae3bf3c73b315df83a4ea33aa4f2356aa14d5",
+    "build/scan-original/src/scan": "c65003b59bbd53f228ecd958321d3ddae5ed4f02b904488ebb8c65ed705909c9",
+    "Benchmarks/run.sh": "6b48eaaa21ec3bf2752109aae7f7bfa54232dcd9dfc2b008570d6da52c0f33b4",
+    "InternationalDraughts/PhaseWidePatternEvaluation.swift": "6c95648e8988e4a7c85d811842a6379441a6951a7f45aab224aea09ac1bb3fbf",
+    "InternationalDraughts/PhaseWidePatterns.bin": "0ed5bf77cda732ab06e2135df4adfecbf8fa2119ecb7e95100b3e667126e9109",
+    "InternationalDraughts/Engine.swift": "eeb860ad7aa40ea541fd022b1b88bf093a7aad584ecc39189d7bae1a9397e0d9",
+    "InternationalDraughtsTests/StrongAITests.swift": "1e477cca5bdbe63f2bbdc0936ecc77b509bdfd26d79bc54bdc1bb74986a0f38b",
+    "InternationalDraughts/ViewController.swift": "1ab1766f7e41aedb39356d614068c98ab6166e401adb85c7fd6967d580cde6ac",
+    "InternationalDraughtsUITests/InternationalDraughtsUITests.swift": "5e44e6601cf123c599b18c69edd684e4a4f6eec8308b330fa2f5940397092fb0",
+    "Benchmarks/master-leaf-holdout-plan.json": "3ad2e1a77136fe1ccaee2221326884f7f6071ec9adf0d37139cc88bcf149937d"
+  },
+  "status": "complete; all hashes and 40 unique opening/color pairs verified",
+  "validation": {
+    "CLI": "build/master-leaf-verify.log",
+    "equivalence": "Benchmarks/leaf-equivalence-results.json",
+    "unitPassed": 17,
+    "uiPassed": 2,
+    "configuration": "Release",
+    "resultBundle": "build/MasterLeaf-Tests.xcresult"
+  },
+  "masterTTEntries": 262144,
+  "masterPersistentSession": true,
+  "masterKingScoreCache": false,
+  "result": {
+    "win": 6,
+    "loss": 27,
+    "draw": 7
+  },
+  "scorePercent": 23.75
+}

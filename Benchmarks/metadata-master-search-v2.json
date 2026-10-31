@@ -1,0 +1,41 @@
+{
+  "frozenUTC": "2026-10-31T01:41:39.804420+00:00",
+  "baselineCommit": "3326738f25542eba13476095424c80730914efe9",
+  "modelUnchanged": true,
+  "budgetSeconds": 0.3,
+  "masterMaxDepth": 32,
+  "masterTTEntries": 262144,
+  "masterPersistentSession": true,
+  "masterHistoryProvided": true,
+  "kingScoreCache": "64-bit search invocation/path context plus exact board equality",
+  "oldMasterValidation": {
+    "pairs": 6,
+    "startPair": 300,
+    "openingPlies": 10
+  },
+  "scanComparison": {
+    "pairs": 10,
+    "startPair": 0,
+    "openingPlies": 6,
+    "scanCommit": "7aae17e7b7bfc47744601afb1ee7655e18983ce5",
+    "book": false,
+    "bb-size": 0,
+    "threads": 1,
+    "tt-size": 24
+  },
+  "sha256": {
+    "InternationalDraughts/Engine.swift": "0d6aa71d03b38ee7b332472d676ffd7052583772283c05139cc03593f020a811",
+    "InternationalDraughts/StrongAI.swift": "2c36aeb8039c2223a3ec3547021721b910227c9aa9814a89240379357a2090fe",
+    "InternationalDraughts/PatternEvaluation.swift": "2afe0c5cb09cca376c704a67de36af8a04bd895a0d678315149b5007fb082425",
+    "InternationalDraughts/DraughtsPatterns.bin": "30f23c8c9a9585d6b6f93ad549367ba6a43423b629bcef566e54e3da6c45b48b",
+    "InternationalDraughts/ViewController.swift": "8658b7e21c4e04522c1994191f6105cc21a3d4378fcb456d3067f7d50427c352",
+    "Benchmarks/main.swift": "ba5eed492184897e2226547fb8fbd7a10119938033993173d4bd1e449af06beb",
+    "Benchmarks/MasterV1.swift": "fbb493347e0a15d39f8165ee533413af69a2d8c54c552027bda2b2274e587279",
+    "Benchmarks/PatternEvaluationV1.swift": "b74fe25c0f17991c9d456712acccb78339184443dd28f2ab1a7152b904167834",
+    "Benchmarks/ScanOpponent.swift": "68fd25d1d44f8f1b62a9015a8bc72b786f7039fdd91ce8f79c3f2f4b17384d46",
+    "build/ai-benchmark": "1e083086afbf500dd317b0a7ac88f97473b5a42d090063cd73cb416a70cfa9ac",
+    "build/scan-original/src/scan": "c65003b59bbd53f228ecd958321d3ddae5ed4f02b904488ebb8c65ed705909c9"
+  },
+  "historyLookup": "precomputed set of exact positions with at least two occurrences",
+  "status": "rejected after complete Scan comparison: 1 win, 0 draws, 19 losses"
+}

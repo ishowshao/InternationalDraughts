@@ -1,0 +1,32 @@
+{
+  "candidate": "N8",
+  "independent": {
+    "loss": 23,
+    "win": 5,
+    "draw": 12
+  },
+  "independentGames": 40,
+  "independentScorePercent": 27.5,
+  "development": {
+    "loss": 10,
+    "draw": 6,
+    "win": 4
+  },
+  "developmentGames": 20,
+  "developmentScorePercent": 35.0,
+  "combined": {
+    "loss": 33,
+    "win": 9,
+    "draw": 18
+  },
+  "combinedGames": 60,
+  "combinedScorePercent": 30.0,
+  "bothTargetsPassed": false,
+  "nullProbes": 3445410,
+  "nullCutoffs": 3091818,
+  "reusedScores": 13509628,
+  "aspirationFailLow": 3992,
+  "aspirationFailHigh": 1734,
+  "doubleReductions": 2132469,
+  "doubleResearches": 19347
+}

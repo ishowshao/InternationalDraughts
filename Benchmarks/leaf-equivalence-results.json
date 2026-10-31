@@ -1,0 +1,15 @@
+{
+  "baselineEntryBytes" : 96,
+  "baselineSeconds" : 8.4460549480000129,
+  "fixedDepth" : 6,
+  "identicalNodes" : 20658910,
+  "movesNodesAndCacheHitsIdentical" : true,
+  "optimizedEntryBytes" : 48,
+  "optimizedSeconds" : 4.9921018930000001,
+  "positions" : 1200,
+  "sessionBaselineSeconds" : 0.17362175100000005,
+  "sessionDecisionsCompared" : 96,
+  "sessionOptimizedSeconds" : 0.10747791500000003,
+  "sessionSpeedRatio" : 1.6154179302789786,
+  "speedRatio" : 1.6918835250224353
+}

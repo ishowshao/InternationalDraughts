@@ -4,7 +4,7 @@
 
 本节记录的上一版位于 `InternationalDraughts/AdvancedAI.swift`，文件保持原样。当前 App 困难模式使用 `AdvancedAI.swift`，新增大师模式使用 `StrongAI.swift`；新的算法、对战结果与复现命令见 [StrongAI 报告](strong-ai-report.md)。简单和中等保持原实现。
 
-## 新版实现
+## AdvancedAI 历史实现
 
 - Negamax 形式的 Alpha-Beta 搜索，根节点共享搜索边界。
 - 迭代加深，每步默认目标预算 300 毫秒，最大常规深度 12 层。超时只采用上一轮完整搜索的结果；来不及完成第一轮时返回合法候选。预算检查有间隔，单步可能略超时。
@@ -88,3 +88,27 @@ App 参数组在非唯一走法的局面中，完成常规深度中位数为 8 �
 ## 后续：放宽思考时间
 
 同一个新版引擎以 1 秒预算直接对战 300 毫秒预算，共 12 盘，结果为 6 胜、2 和、4 负。详见 [思考时间对照报告](time-budget-report.md)。基准工具新增 `CANDIDATE_SECONDS`、`CANDIDATE_DEPTH`、`OPPONENT=advanced`、`OPPONENT_SECONDS` 环境变量；未指定时仍保持原来的新版对旧版困难测试。
+
+## 第一轮：旧大师与原版 Scan
+
+新增独立 Hub-2 进程对手：`CANDIDATE=master-v1 OPPONENT=scan PAIRS=10 Benchmarks/run.sh`。需要在 `build/scan-original` 准备未修改的 Scan 3.1 和原版数据（或通过 `SCAN_DIRECTORY` 指定绝对路径）。双方默认 300 ms；Scan 单线程、关闭开局库和残局库，保留默认置换表配置。
+
+20 盘实测、复现步骤和特殊残局复核见 [大师对 Scan 报告](master-vs-scan-report.md)。该实验没有修改 App 算法或训练权重。
+
+## 大师第二版初期实验
+
+此轮候选大师使用更快的等价棋形评估、可吃子起点位掩码，以及新训练的王棋评估。原有搜索策略和 65,536 条目缓存保持不变；此前搜索缓存改动未通过 Scan 对照，见 [未采用的搜索实验](master-search-v2-report.md)。改动、开发试验和最终验收见 [大师第二版报告](master-v2-report.md)。
+
+`MasterV1.swift` 和 `PatternEvaluationV1.swift` 保存提交 `3326738` 的大师实现，仅重命名类型以供同进程比较。可用 `CANDIDATE=master-v1` 或 `OPPONENT=master-v1` 调用旧大师；`CANDIDATE=strong` 指当前实现。
+
+最终候选对旧大师 3 胜、9 和、0 负；对 Scan 1 胜、3 和、16 负，得分率 12.5%，低于上一轮 17.5%。尚未证实缩小与 Scan 的差距，当前仅保留本地候选，未发布。
+
+## 30%+ 目标后续实验
+
+当前工作树保留N8：P2分阶段5×4评估、带复核空步、每局Session、262144个紧凑缓存条目、叶节点提速、窄窗口迭代加深，以及限定中盘的晚序两层缩减。困难模式仍使用AdvancedAI。
+
+最新完整结果：开发20盘4胜6和10负（35%）；新独立40盘5胜12和23负（27.5%）；合计60盘9胜18和33负（30%）。独立组没有超过30%，原定目标未通过。已按用户要求停止后续优化，未提交或发布。完整数据、条件、局限及历史失败实验见 [最新报告](master-30pct-report.md)。
+
+开发组0–9号开局反复用于选择算法，不是盲测。独立组分别为1000–1019（N2）、2000–2019（N5）、3000–3019（N6）、4000–4019（N8）；这些开局现在都已被观察，不能再次称为新的独立验证。全部记录见 [进度](master-30pct-progress.md)。
+
+当前Scan比赛复核工具 `summarize_scan.py` 另外应用已记录的FMJD2024特殊残局16/5步条件；原始裁判的240半步上限与规则复核结果均保留。特殊规则来源、适用范围和局限见 [最初Scan对照](master-vs-scan-report.md)。

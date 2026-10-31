@@ -1,0 +1,25 @@
+{
+  "candidate": "N5",
+  "independent": {
+    "win": 6,
+    "loss": 27,
+    "draw": 7
+  },
+  "independentGames": 40,
+  "independentScorePercent": 23.75,
+  "development": {
+    "loss": 13,
+    "draw": 3,
+    "win": 4
+  },
+  "developmentGames": 20,
+  "developmentScorePercent": 27.5,
+  "combined": {
+    "win": 10,
+    "loss": 40,
+    "draw": 10
+  },
+  "combinedGames": 60,
+  "combinedScorePercent": 25.0,
+  "bothTargetsPassed": false
+}

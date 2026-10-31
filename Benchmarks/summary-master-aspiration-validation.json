@@ -1,0 +1,32 @@
+{
+  "candidate": "N6",
+  "independent": {
+    "loss": 27,
+    "draw": 9,
+    "win": 3,
+    "capped": 1
+  },
+  "independentGames": 40,
+  "independentScorePercent": 18.75,
+  "development": {
+    "loss": 11,
+    "draw": 5,
+    "win": 4
+  },
+  "developmentGames": 20,
+  "developmentScorePercent": 32.5,
+  "combined": {
+    "loss": 38,
+    "draw": 14,
+    "win": 7,
+    "capped": 1
+  },
+  "combinedGames": 60,
+  "combinedScorePercent": 23.333333333333332,
+  "bothTargetsPassed": false,
+  "nullProbes": 4896496,
+  "nullCutoffs": 4480669,
+  "reusedScores": 15729114,
+  "aspirationFailLow": 4260,
+  "aspirationFailHigh": 1561
+}

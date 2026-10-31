@@ -1,27 +1,55 @@
 import Foundation
 
-/// CPU-only engine. All mutable search state belongs to one invocation.
+/// CPU-only engine with optional per-game search memory.
 /// The UI's rules engine remains the authority for the returned full capture path.
 enum StrongAI {
+    final class Session {
+        fileprivate let lock = NSLock()
+        fileprivate var search: Search?
+    }
+
     struct Result {
         let move: Move?
         let completedDepth: Int
         let nodes: Int
+        var nullProbes: Int = 0
+        var nullCutoffs: Int = 0
+        var probCutProbes: Int = 0
+        var probCutCutoffs: Int = 0
+        var reusedScores: Int = 0
+        var score: Int? = nil
+        var aspirationFailLow: Int = 0
+        var aspirationFailHigh: Int = 0
+        var doubleReductions: Int = 0
+        var doubleResearches: Int = 0
     }
 
     static func chooseMove(board: Board, color: PieceColor,
-                           maxDepth: Int = 32, timeLimit: Double? = 0.3) -> Result {
+                           maxDepth: Int = 32, timeLimit: Double? = 0.3,
+                           session: Session? = nil, useAspiration: Bool = true) -> Result {
+        session?.lock.lock()
+        defer { session?.lock.unlock() }
         let start = DispatchTime.now().uptimeNanoseconds
         let legal = Engine.legalMoves(board: board, color: color)
         guard let fallback = legal.first else { return Result(move: nil, completedDepth: 0, nodes: 0) }
         if legal.count == 1 { return Result(move: fallback, completedDepth: 0, nodes: 0) }
         if let timeLimit, timeLimit <= 0 { return Result(move: fallback, completedDepth: 0, nodes: 0) }
-        let search = Search(start: start, seconds: timeLimit)
-        let result = search.run(Position(board, color), maxDepth: maxDepth)
+        let search: Search
+        if let existing = session?.search {
+            search = existing
+            search.begin(start: start, seconds: timeLimit)
+        } else {
+            search = Search(start: start, seconds: timeLimit)
+            session?.search = search
+        }
+        let result = search.run(Position(board, color), maxDepth: maxDepth, useAspiration: useAspiration)
         let move = result.move.flatMap { chosen in
             legal.first { CompactMove($0) == chosen }
         } ?? fallback
-        return Result(move: move, completedDepth: result.depth, nodes: search.nodes)
+        return Result(move: move, completedDepth: result.depth, nodes: search.nodes,
+                      nullProbes: search.nullProbes, nullCutoffs: search.nullCutoffs, reusedScores: search.reusedScores,
+                      score: result.score, aspirationFailLow: search.aspirationFailLow, aspirationFailHigh: search.aspirationFailHigh,
+                      doubleReductions: search.doubleReductions, doubleResearches: search.doubleResearches)
     }
 
     // Numbering is 0...49, corresponding to PDN 1...50. No sentinel bits.
@@ -34,6 +62,48 @@ enum StrongAI {
             let nr = r + dr, nc = c + dc
             return (0..<10).contains(nr) && (0..<10).contains(nc) ? nr * 5 + nc / 2 : -1
         }
+    }
+
+    private struct StepMask {
+        let origins: UInt64
+        let step: Int
+        let blackForward: Bool
+    }
+    private static let stepMasks: [StepMask] = {
+        var result: [StepMask] = []
+        for direction in 0..<4 { for parity in 0..<2 {
+            var origins: UInt64 = 0, step = 0
+            for from in 0..<50 where (from / 5) % 2 == parity {
+                let to = neighbors[from][direction]
+                if to >= 0 { origins |= bit(from); step = to - from }
+            }
+            result.append(StepMask(origins: origins, step: step, blackForward: direction >= 2))
+        }}
+        return result
+    }()
+
+    private struct JumpMask {
+        let origins: UInt64
+        let step: Int
+        let landing: Int
+    }
+    private static let jumpMasks: [JumpMask] = {
+        var result: [JumpMask] = []
+        for direction in 0..<4 { for parity in 0..<2 {
+            var mask: UInt64 = 0, step = 0, landing = 0
+            for from in 0..<50 where (from / 5) % 2 == parity {
+                let middle = neighbors[from][direction]
+                guard middle >= 0 else { continue }
+                let end = neighbors[middle][direction]
+                guard end >= 0 else { continue }
+                mask |= bit(from); step = middle - from; landing = end - from
+            }
+            result.append(JumpMask(origins: mask, step: step, landing: landing))
+        }}
+        return result
+    }()
+    @inline(__always) private static func aligned(_ bits: UInt64, by delta: Int) -> UInt64 {
+        delta >= 0 ? bits >> delta : bits << (-delta)
     }
 
     struct CompactMove: Equatable {
@@ -91,10 +161,28 @@ enum StrongAI {
             return p
         }
 
-        func moves() -> [CompactMove] {
+        // Only used after ruling out captures, so an adjacent empty square is
+        // sufficient for both a man and a flying king to have a legal quiet move.
+        func hasQuietMove() -> Bool {
+            let empty = ~occupied
+            for mask in stepMasks {
+                let eligible = blackTurn == mask.blackForward ? own : own & kings
+                if eligible & mask.origins & aligned(empty, by: mask.step) != 0 { return true }
+            }
+            return false
+        }
+
+        func moves(capturesOnly: Bool = false) -> [CompactMove] {
             var result: [CompactMove] = []
             var maxCaptures = 0
-            var pieces = own
+            // Identify men that can begin a capture with eight masked operations.
+            // Full recursive majority-capture generation still handles each candidate.
+            var candidates: UInt64 = 0
+            for mask in jumpMasks {
+                candidates |= mask.origins & aligned(enemy, by: mask.step)
+                    & aligned(~occupied, by: mask.landing)
+            }
+            var pieces = own & (candidates | kings)
             while pieces != 0 {
                 let from = pieces.trailingZeroBitCount
                 pieces &= pieces - 1
@@ -103,7 +191,7 @@ enum StrongAI {
                         occupied: occupied, captured: 0, count: 0,
                         maximum: &maxCaptures, result: &result)
             }
-            if maxCaptures > 0 { return result }
+            if maxCaptures > 0 || capturesOnly { return result }
             pieces = own
             while pieces != 0 {
                 let from = pieces.trailingZeroBitCount
@@ -150,7 +238,11 @@ enum StrongAI {
         }
 
         func evaluation() -> Int {
-            if kings == 0, let learned = PatternEvaluation.evaluate(white: white, black: black) {
+            if kings == 0, let learned = PhaseWidePatternEvaluation.evaluate(white: white, black: black)
+                ?? PatternEvaluation.evaluate(white: white, black: black) {
+                return blackTurn ? -learned : learned
+            }
+            if kings != 0, let learned = KingEvaluation.evaluate(white: white, black: black, kings: kings) {
                 return blackTurn ? -learned : learned
             }
             var score = 0
@@ -193,61 +285,128 @@ enum StrongAI {
         }
     }
 
+    // Exact board keys with narrower metadata; no probabilistic hash-only hits.
     private struct Entry {
-        var position: Position?
-        var move: CompactMove?
-        var score = 0
-        var depth = -1
-        var bound = 0 // 0 exact, -1 upper, +1 lower
-        var generation = 0
+        var white: UInt64 = 0 // turn is stored in the otherwise unused top bit
+        var black: UInt64 = 0
+        var kings: UInt64 = 0
+        var captured: UInt64 = 0
+        var score: Int32 = 0
+        var generation: UInt32 = 0
+        var from: UInt8 = 255
+        var to: UInt8 = 0
+        var depth: Int8 = -1
+        var bound: Int8 = 0
+        init() {}
+        init(position: Position, move: CompactMove?, score: Int, depth: Int, bound: Int, generation: UInt32) {
+            white = position.white | (position.blackTurn ? UInt64(1) << 63 : 0)
+            black = position.black; kings = position.kings
+            if let move { from = UInt8(move.from); to = UInt8(move.to); captured = move.captured }
+            self.score = Int32(score); self.depth = Int8(depth)
+            self.bound = Int8(bound); self.generation = generation
+        }
+        func matches(_ p: Position) -> Bool {
+            depth >= 0 && white == (p.white | (p.blackTurn ? UInt64(1) << 63 : 0))
+                && black == p.black && kings == p.kings
+        }
+        var move: CompactMove? {
+            from == 255 ? nil : CompactMove(from: Int(from), to: Int(to), captured: captured)
+        }
     }
+    static var transpositionEntryStride: Int { MemoryLayout<Entry>.stride }
     private struct Timeout: Error {}
-    private final class Search {
-        let deadline: UInt64?
+    fileprivate final class Search {
+        var deadline: UInt64?
         var nodes = 0
-        private var table = [Entry](repeating: Entry(), count: 1 << 16)
+        var reusedScores = 0
+        var aspirationFailLow = 0
+        var aspirationFailHigh = 0
+        var doubleReductions = 0
+        var doubleResearches = 0
+        private var previousGenerationLimit: UInt32 = 0
+        var nullProbes = 0
+        var nullCutoffs = 0
+        private var table = [Entry](repeating: Entry(), count: 1 << 18)
         private var history = [Int](repeating: 0, count: 5000)
         private var killers = [CompactMove?](repeating: nil, count: 128)
         private var ancestors: [Position] = []
-        private var generation = 0
+        private var generation: UInt32 = 0
         private let win = 1_000_000
         init(start: UInt64, seconds: Double?) {
             deadline = seconds.map { start + UInt64(min(86400, max(0, $0)) * 1e9) }
         }
+        func begin(start: UInt64, seconds: Double?) {
+            deadline = seconds.map { start + UInt64(min(86400, max(0, $0)) * 1e9) }
+            nodes = 0; nullProbes = 0; nullCutoffs = 0; reusedScores = 0
+            aspirationFailLow = 0; aspirationFailHigh = 0
+            doubleReductions = 0; doubleResearches = 0
+            previousGenerationLimit = generation
+            ancestors.removeAll(keepingCapacity: true)
+            killers = [CompactMove?](repeating: nil, count: 128)
+            for i in history.indices { history[i] /= 2 }
+        }
         private func checkTime() throws {
             if let deadline, DispatchTime.now().uptimeNanoseconds >= deadline { throw Timeout() }
         }
-        func run(_ position: Position, maxDepth: Int) -> (move: CompactMove?, depth: Int) {
+        func run(_ position: Position, maxDepth: Int, useAspiration: Bool) -> (move: CompactMove?, depth: Int, score: Int?) {
             let moves = position.moves()
             var best = moves.first
             var completed = 0
+            var completedScore: Int?
             for depth in 1...max(1, min(64, maxDepth)) {
-                generation = depth
+                generation &+= 1
                 do {
                     try checkTime()
-                    var alpha = -win - 1
-                    var iterationBest = best
-                    ancestors = [position]
-                    let sorted = ordered(moves, position, preferred: best, ply: 0)
-                    for (i, move) in sorted.enumerated() {
-                        try checkTime()
-                        let child = position.applying(move)
-                        var score: Int
-                        if i == 0 {
-                            score = try -search(child, depth - 1, -win - 1, -alpha, ply: 1)
-                        } else {
-                            score = try -search(child, depth - 1, -alpha - 1, -alpha, ply: 1)
-                            if score > alpha { score = try -search(child, depth - 1, -win - 1, -alpha, ply: 1) }
+                    let center = completedScore ?? 0
+                    var radius = useAspiration && depth >= 3 && abs(center) < win - 128 ? 400 : 2 * win + 2
+                    while true {
+                        let lower = max(-win - 1, center - radius)
+                        let upper = min(win + 1, center + radius)
+                        let result = try root(position, moves: moves, depth: depth,
+                                              lower: lower, upper: upper, preferred: best)
+                        if result.score <= lower || result.score >= upper {
+                            // Bounds are not completed iteration scores. Widen and
+                            // repeat at the SAME depth; timeout preserves the last
+                            // wholly completed iteration, including its move.
+                            if result.score <= lower { aspirationFailLow += 1 }
+                            else { aspirationFailHigh += 1 }
+                            radius = min(2 * win + 2, radius * 4)
+                            continue
                         }
-                        if score > alpha { alpha = score; iterationBest = move }
+                        best = result.move; completed = depth; completedScore = result.score
+                        break
                     }
-                    best = iterationBest; completed = depth
-                    if alpha > win - 128 { break }
+                    if let score = completedScore, score > win - 128 { break }
                 } catch { break }
             }
-            return (best, completed)
+            return (best, completed, completedScore)
         }
-        private func search(_ p: Position, _ depth: Int, _ inputAlpha: Int, _ beta: Int, ply: Int) throws -> Int {
+        private func root(_ position: Position, moves: [CompactMove], depth: Int,
+                          lower: Int, upper: Int, preferred: CompactMove?) throws -> (move: CompactMove?, score: Int) {
+            var alpha = lower
+            var bestScore = -win - 1
+            var bestMove: CompactMove?
+            ancestors = [position]
+            let sorted = ordered(moves, position, preferred: preferred, ply: 0)
+            for (i, move) in sorted.enumerated() {
+                try checkTime()
+                let child = position.applying(move)
+                var score: Int
+                if i == 0 {
+                    score = try -search(child, depth - 1, -upper, -alpha, ply: 1)
+                } else {
+                    score = try -search(child, depth - 1, -alpha - 1, -alpha, ply: 1)
+                    if score > alpha && score < upper {
+                        score = try -search(child, depth - 1, -upper, -alpha, ply: 1)
+                    }
+                }
+                if score > bestScore { bestScore = score; bestMove = move }
+                alpha = max(alpha, score)
+                if alpha >= upper { break }
+            }
+            return (bestMove, bestScore)
+        }
+        private func search(_ p: Position, _ depth: Int, _ inputAlpha: Int, _ beta: Int, ply: Int, allowNull: Bool = true) throws -> Int {
             nodes += 1
             if nodes & 255 == 0 { try checkTime() }
             if p.own == 0 { return -win + ply }
@@ -256,17 +415,45 @@ enum StrongAI {
             if p.kings != 0 && ancestors.contains(p) { return 0 }
             let slot = Int(p.hash & UInt64(table.count - 1))
             let cached = table[slot]
-            let hit = cached.position == p
+            let hit = cached.matches(p)
             let cacheScore = p.kings == 0
-            if hit && cacheScore && cached.depth >= depth {
-                let score = cached.score > win - 128 ? cached.score - ply :
-                    (cached.score < -win + 128 ? cached.score + ply : cached.score)
-                if cached.bound == 0 || (cached.bound > 0 && score >= beta) || (cached.bound < 0 && score <= inputAlpha) { return score }
+            if hit && cacheScore && Int(cached.depth) >= depth {
+                let cachedScore = Int(cached.score)
+                let score = cachedScore > win - 128 ? cachedScore - ply :
+                    (cachedScore < -win + 128 ? cachedScore + ply : cachedScore)
+                if cached.bound == 0 || (cached.bound > 0 && score >= beta) || (cached.bound < 0 && score <= inputAlpha) {
+                    if cached.generation <= previousGenerationLimit { reusedScores += 1 }
+                    return score
+                }
             }
-            let moves = p.moves()
-            if moves.isEmpty { return -win + ply }
+            let leaf = depth <= 0 || ply >= 120
+            let moves = p.moves(capturesOnly: leaf)
+            if moves.isEmpty {
+                if leaf && p.hasQuietMove() { return p.evaluation() }
+                return -win + ply
+            }
             let capture = moves[0].captured != 0
-            if (depth <= 0 && !capture) || ply >= 120 { return p.evaluation() }
+            if ply >= 120 { return p.evaluation() }
+            // Verified null-move pruning is confined to quiet, man-only middlegames.
+            // Passing is only a bound probe, never a move returned to the caller.
+            // Avoid sparse endings and positions where passing permits a forced capture.
+            if allowNull && depth >= 4 && beta == inputAlpha + 1 && !capture && p.kings == 0
+                && p.own.nonzeroBitCount >= 5 && p.enemy.nonzeroBitCount >= 5
+                && abs(beta) < win - 128 && p.evaluation() >= beta + 200 {
+                var passed = p
+                passed.blackTurn.toggle()
+                let replies = passed.moves()
+                if !replies.isEmpty && replies[0].captured == 0 {
+                    nullProbes += 1
+                    let reducedDepth = max(0, depth - 3 - depth / 6)
+                    let probe = try -search(passed, reducedDepth, -beta, -beta + 1, ply: ply + 1, allowNull: false)
+                    if probe >= beta {
+                        // Recheck the real side to move before accepting the cutoff.
+                        let verified = try search(p, reducedDepth, beta - 1, beta, ply: ply, allowNull: false)
+                        if verified >= beta { nullCutoffs += 1; return beta }
+                    }
+                }
+            }
             ancestors.append(p)
             defer { ancestors.removeLast() }
             let sorted = ordered(moves, p, preferred: hit ? cached.move : nil, ply: ply)
@@ -285,8 +472,16 @@ enum StrongAI {
                     // Only late quiet moves are reduced. Any improvement is verified
                     // at full depth; captures and promotions are never reduced.
                     let reduce = depth >= 4 && i >= 4 && !capture && child.kings == p.kings && beta == inputAlpha + 1
-                    score = try -search(child, max(0, nextDepth - (reduce ? 1 : 0)), -alpha - 1, -alpha, ply: ply + 1)
-                    if reduce && score > alpha { score = try -search(child, nextDepth, -alpha - 1, -alpha, ply: ply + 1) }
+                    // One additional reduced ply only for late man middlegame moves.
+                    let double = reduce && depth >= 6 && i >= 6 && p.kings == 0
+                        && p.own.nonzeroBitCount >= 5 && p.enemy.nonzeroBitCount >= 5
+                    let reduction = double ? 2 : (reduce ? 1 : 0)
+                    if double { doubleReductions += 1 }
+                    score = try -search(child, max(0, nextDepth - reduction), -alpha - 1, -alpha, ply: ply + 1)
+                    if reduce && score > alpha {
+                        if double { doubleResearches += 1 }
+                        score = try -search(child, nextDepth, -alpha - 1, -alpha, ply: ply + 1)
+                    }
                     if score > alpha && score < beta { score = try -search(child, nextDepth, -beta, -alpha, ply: ply + 1) }
                 }
                 if score > best { best = score; bestMove = move }
@@ -300,7 +495,7 @@ enum StrongAI {
                     break
                 }
             }
-            if !hit || depth >= cached.depth || cached.generation != generation {
+            if !hit || depth >= Int(cached.depth) || cached.generation != generation {
                 let stored = best > win - 128 ? best + ply : (best < -win + 128 ? best - ply : best)
                 table[slot] = Entry(position: p, move: bestMove, score: stored, depth: depth,
                                     bound: best <= inputAlpha ? -1 : (best >= beta ? 1 : 0), generation: generation)
@@ -309,7 +504,7 @@ enum StrongAI {
         }
         private func ordered(_ moves: [CompactMove], _ p: Position, preferred: CompactMove?, ply: Int) -> [CompactMove] {
             if moves.count < 2 { return moves }
-            let ranked = moves.enumerated().map { i, move -> (Int, Int, CompactMove) in
+            var ranked = moves.enumerated().map { i, move -> (Int, Int, CompactMove) in
                 var value = history[(p.blackTurn ? 2500 : 0) + move.historyIndex]
                 if move == preferred { value += 10_000_000 }
                 if move == killers[ply] { value += 200_000 }
@@ -317,7 +512,8 @@ enum StrongAI {
                 if p.kings & bit(move.from) == 0 && (p.blackTurn ? move.to >= 45 : move.to < 5) { value += 300_000 }
                 return (value, i, move)
             }
-            return ranked.sorted { $0.0 == $1.0 ? $0.1 < $1.1 : $0.0 > $1.0 }.map { $0.2 }
+            ranked.sort { $0.0 == $1.0 ? $0.1 < $1.1 : $0.0 > $1.0 }
+            return ranked.map { $0.2 }
         }
     }
 }

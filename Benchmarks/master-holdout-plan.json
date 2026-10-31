@@ -1,0 +1,15 @@
+{
+  "declaredUTC": "2026-10-31T04:15:06.220871+00:00",
+  "purpose": "independent final confirmation after development target; do not tune against these outcomes",
+  "opponent": "unmodified Scan 3.1",
+  "pairs": 20,
+  "startPair": 1000,
+  "openingPlies": 6,
+  "bothColors": true,
+  "budgetSecondsBoth": 0.3,
+  "targetScorePercent": ">30",
+  "noBook": true,
+  "noEndgameDatabase": true,
+  "threads": 1,
+  "executionDecisionBeforeAnyHoldoutResults": "Freeze best 27.5% development candidate and test generalization now instead of tuning repeatedly to 20 games; require both independent and combined score >30%."
+}

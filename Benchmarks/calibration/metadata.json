@@ -1,0 +1,33 @@
+{
+  "samplingSeed": 40401,
+  "positions": 1200,
+  "source": "one random quiet man position per selected generated game; both sides at least five men",
+  "probe": "P2 evaluation and original search without null pruning; depth scores are search estimates, not perfect values",
+  "marginRule": "97.5th percentile of shallow minus deep, plus 100 search units, rounded up to next 100",
+  "oneManUnits": 2000,
+  "pairs": {
+    "6": {
+      "shallowDepth": 2,
+      "deepDepth": 6,
+      "finitePositions": 1199,
+      "excludedMateScale": 1,
+      "errorQuantile975": 1440.3999999999987,
+      "margin": 1600,
+      "observedExceedance": 0.019182652210175146,
+      "rmse": 761.2648045098945,
+      "scoreFileSHA256": "2a6c7a52085b408786c7a8dbde1f86e1d27fceb14d7171c65132e54fb77f7b06"
+    },
+    "7": {
+      "shallowDepth": 3,
+      "deepDepth": 7,
+      "finitePositions": 1199,
+      "excludedMateScale": 1,
+      "errorQuantile975": 1307.8499999999992,
+      "margin": 1500,
+      "observedExceedance": 0.020850708924103418,
+      "rmse": 662.4612359030742,
+      "scoreFileSHA256": "c0c9eb0506166e97998be858dec925d7fba1244c1ef89fd9705da9bc9772ad2d"
+    }
+  },
+  "positionFileSHA256": "3b026b814e42e402d00e3647d4c1f0ed93a7f36f4f2a8e0aba44141ae184a48b"
+}

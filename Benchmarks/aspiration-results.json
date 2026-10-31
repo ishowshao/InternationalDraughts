@@ -1,0 +1,14 @@
+{
+  "depth4FailHigh" : 293,
+  "depth4FailLow" : 237,
+  "depth6NarrowNodes" : 19999633,
+  "depth6NarrowSeconds" : 4.5519821419999937,
+  "depth6ScoreDifferencesWithSelectivePruning" : 15,
+  "depth6SpeedRatio" : 1.0317940803556016,
+  "depth6WideNodes" : 20658910,
+  "depth6WideSeconds" : 4.6967082280000048,
+  "identicalDepth4Scores" : 1199,
+  "independentDepth4MinimaxChecks" : 0,
+  "positions" : 1200,
+  "strictDepthCache" : false
+}

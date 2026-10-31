@@ -1,0 +1,38 @@
+{
+  "frozenUTC": "2026-10-31T04:24:19.671952+00:00",
+  "experiment": "two-phase 5x4 residual model with embedded P1 prior; original search and king model",
+  "budgetSeconds": 0.3,
+  "pairs": 10,
+  "startPair": 0,
+  "openingPlies": 6,
+  "scan": {
+    "commit": "7aae17e7b7bfc47744601afb1ee7655e18983ce5",
+    "book": false,
+    "bb-size": 0,
+    "threads": 1,
+    "tt-size": 24
+  },
+  "sha256": {
+    "InternationalDraughts/StrongAI.swift": "ce028eb755453d77d115789983a9f89ed0a71e4081cfc21a3040d28a505d4e6d",
+    "InternationalDraughts/PatternEvaluation.swift": "2afe0c5cb09cca376c704a67de36af8a04bd895a0d678315149b5007fb082425",
+    "InternationalDraughts/DraughtsPatterns.bin": "30f23c8c9a9585d6b6f93ad549367ba6a43423b629bcef566e54e3da6c45b48b",
+    "InternationalDraughts/KingEvaluation.swift": "4606a7b97d481cdd91c3201ae82a2ff34a8cba1277be408b6483ac9cad4415ca",
+    "InternationalDraughts/KingEvaluation.bin": "307f6de06664b68dc52620a5348d589709c586a39edc3229d677a77f7b488e29",
+    "Benchmarks/main.swift": "3e9cadf900ed591a8e8bf1e4bb71f48e866f696c7566d330ecc791665a361a93",
+    "Benchmarks/ScanOpponent.swift": "68fd25d1d44f8f1b62a9015a8bc72b786f7039fdd91ce8f79c3f2f4b17384d46",
+    "build/ai-benchmark": "d195efb38b9f82e8861030858078867c44c017a8a4ed3d32632a7973929600fc",
+    "build/scan-original/src/scan": "c65003b59bbd53f228ecd958321d3ddae5ed4f02b904488ebb8c65ed705909c9",
+    "InternationalDraughts/PhasePatternEvaluation.swift": "780bf6d2db90575fbded8216ad65acf4b022b20c9360dc7fbe9020efc4ae9b23",
+    "InternationalDraughts/PhasePatterns.bin": "55d9813b96388cda511b584d14c6d91bd2ffb2ed55c493ab389bca29ab45ec44",
+    "Benchmarks/run.sh": "88792de09f2a3f1636b7896e059467f880bd89091242f93f37f93a557fa8b311",
+    "InternationalDraughts/PhaseWidePatternEvaluation.swift": "6c95648e8988e4a7c85d811842a6379441a6951a7f45aab224aea09ac1bb3fbf",
+    "InternationalDraughts/PhaseWidePatterns.bin": "32dd684d86a676a6e52cfc100f6d073090ff36c6bd3fcf71f4658aee720c12d6"
+  },
+  "status": "not adopted; below P1/P2 development score",
+  "result": {
+    "win": 3,
+    "draw": 3,
+    "loss": 14
+  },
+  "scorePercent": 22.5
+}

@@ -1,0 +1,38 @@
+{
+  "frozenUTC": "2026-10-31T04:11:47.976298+00:00",
+  "experiment": "two-phase 5x4 man model; original search; learned king model with original features",
+  "budgetSeconds": 0.3,
+  "pairs": 10,
+  "startPair": 0,
+  "openingPlies": 6,
+  "scan": {
+    "commit": "7aae17e7b7bfc47744601afb1ee7655e18983ce5",
+    "book": false,
+    "bb-size": 0,
+    "threads": 1,
+    "tt-size": 24
+  },
+  "sha256": {
+    "InternationalDraughts/StrongAI.swift": "ce028eb755453d77d115789983a9f89ed0a71e4081cfc21a3040d28a505d4e6d",
+    "InternationalDraughts/PatternEvaluation.swift": "2afe0c5cb09cca376c704a67de36af8a04bd895a0d678315149b5007fb082425",
+    "InternationalDraughts/DraughtsPatterns.bin": "30f23c8c9a9585d6b6f93ad549367ba6a43423b629bcef566e54e3da6c45b48b",
+    "InternationalDraughts/KingEvaluation.swift": "4606a7b97d481cdd91c3201ae82a2ff34a8cba1277be408b6483ac9cad4415ca",
+    "InternationalDraughts/KingEvaluation.bin": "307f6de06664b68dc52620a5348d589709c586a39edc3229d677a77f7b488e29",
+    "Benchmarks/main.swift": "b3a2be8d969b8dc39a6d0cc5a058ea5415a4e02f981f6423ea96bb9a7dccf4a0",
+    "Benchmarks/ScanOpponent.swift": "68fd25d1d44f8f1b62a9015a8bc72b786f7039fdd91ce8f79c3f2f4b17384d46",
+    "build/ai-benchmark": "86ab6c32d6ea1d3fca55c2dee4a330f2ad5f4ee1d880f7a026134d536b1832a4",
+    "build/scan-original/src/scan": "c65003b59bbd53f228ecd958321d3ddae5ed4f02b904488ebb8c65ed705909c9",
+    "InternationalDraughts/PhasePatternEvaluation.swift": "780bf6d2db90575fbded8216ad65acf4b022b20c9360dc7fbe9020efc4ae9b23",
+    "InternationalDraughts/PhasePatterns.bin": "55d9813b96388cda511b584d14c6d91bd2ffb2ed55c493ab389bca29ab45ec44",
+    "Benchmarks/run.sh": "88792de09f2a3f1636b7896e059467f880bd89091242f93f37f93a557fa8b311",
+    "InternationalDraughts/PhaseWidePatternEvaluation.swift": "6c95648e8988e4a7c85d811842a6379441a6951a7f45aab224aea09ac1bb3fbf",
+    "InternationalDraughts/PhaseWidePatterns.bin": "0ed5bf77cda732ab06e2135df4adfecbf8fa2119ecb7e95100b3e667126e9109"
+  },
+  "status": "development reference; below goal",
+  "result": {
+    "win": 3,
+    "draw": 4,
+    "loss": 13
+  },
+  "scorePercent": 25.0
+}

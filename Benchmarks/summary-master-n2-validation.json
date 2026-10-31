@@ -1,0 +1,26 @@
+{
+  "independent": {
+    "draw": 9,
+    "loss": 25,
+    "win": 6
+  },
+  "independentGames": 40,
+  "independentScorePercent": 26.25,
+  "development": {
+    "draw": 3,
+    "loss": 13,
+    "win": 4
+  },
+  "developmentGames": 20,
+  "developmentScorePercent": 27.5,
+  "combined": {
+    "draw": 12,
+    "loss": 38,
+    "win": 10
+  },
+  "combinedGames": 60,
+  "combinedScorePercent": 26.666666666666668,
+  "bothTargetsPassed": false,
+  "nullProbes": 2853805,
+  "nullCutoffs": 2532546
+}

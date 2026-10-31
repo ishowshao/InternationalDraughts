@@ -43,14 +43,26 @@ func verify() {
     let fallback = AdvancedAI.chooseMove(board: Engine.initialBoard(), color: .white, timeLimit: 0)
     precondition(fallback.completedDepth == 0 && fallback.move != nil)
 }
+if CommandLine.arguments.contains("--cold-master") {
+    let start = DispatchTime.now().uptimeNanoseconds
+    let result = StrongAI.chooseMove(board: Engine.initialBoard(), color: .white)
+    let elapsed = Double(DispatchTime.now().uptimeNanoseconds - start) / 1e9
+    precondition(result.move != nil)
+    print("cold master seconds=\(elapsed) depth=\(result.completedDepth) nodes=\(result.nodes) probes=\(result.nullProbes) cutoffs=\(result.nullCutoffs)")
+    exit(0)
+}
 verify()
 verifyStrong()
 if CommandLine.arguments.contains("--verify-only") { print("Verification passed"); exit(0) }
 let fixed = CommandLine.arguments.contains("--fixed")
 let environment = ProcessInfo.processInfo.environment
 let candidateSeconds = Double(environment["CANDIDATE_SECONDS"] ?? "0.3")!
-let strongCandidate = environment["CANDIDATE"] == "strong"
+let v1Candidate = environment["CANDIDATE"] == "master-v1"
+let strongCandidate = environment["CANDIDATE"] == "strong" || v1Candidate
+let v1Opponent = environment["OPPONENT"] == "master-v1"
 let candidateDepth = Int(environment["CANDIDATE_DEPTH"] ?? (strongCandidate ? "32" : "12"))!
+let scanOpponent = environment["OPPONENT"] == "scan"
+let scan = scanOpponent ? ScanOpponent(directory: environment["SCAN_DIRECTORY"] ?? FileManager.default.currentDirectoryPath + "/build/scan-original") : nil
 let advancedOpponent = environment["OPPONENT"] == "advanced"
 let opponentSeconds = Double(environment["OPPONENT_SECONDS"] ?? "0.3")!
 precondition(candidateSeconds > 0 && candidateSeconds.isFinite && candidateDepth > 0)
@@ -74,7 +86,9 @@ for opening in startPair..<(startPair + count) {
         turn = turn.opponent
     }
     for newColor in [PieceColor.white, .black] {
+        let candidateSession = StrongAI.Session()
         var board = initial, side = turn
+        scan?.newGame(initial, turn)
         var random = SeededRandom(state: UInt64(9000 + opening))
         var seen = [position(board, side): 1]
         var quietKings = 0
@@ -94,9 +108,12 @@ for opening in startPair..<(startPair + count) {
             let move: Move
             if side == newColor {
                 let result: StrongAI.Result
-                if strongCandidate {
+                if v1Candidate {
+                    let old = MasterV1.chooseMove(board: board, color: side, maxDepth: candidateDepth, timeLimit: candidateSeconds)
+                    result = StrongAI.Result(move: old.move, completedDepth: old.completedDepth, nodes: old.nodes)
+                } else if strongCandidate {
                     result = StrongAI.chooseMove(board: board, color: side, maxDepth: fixed ? 6 : candidateDepth,
-                                                 timeLimit: fixed ? nil : candidateSeconds)
+                                                 timeLimit: fixed ? nil : candidateSeconds, session: candidateSession)
                 } else {
                     let original = AdvancedAI.chooseMove(board: board, color: side, maxDepth: fixed ? 6 : candidateDepth,
                                                          timeLimit: fixed ? nil : candidateSeconds)
@@ -107,10 +124,22 @@ for opening in startPair..<(startPair + count) {
                 newSeconds += seconds; newMax = max(newMax, seconds); newCount += 1
                 if legal.count > 1 { depths.append(result.completedDepth) }
                 decisions.append(["candidate": true, "legalMoves": legal.count,
-                    "depth": result.completedDepth, "nodes": result.nodes, "seconds": seconds])
+                    "depth": result.completedDepth, "nodes": result.nodes, "seconds": seconds,
+                    "nullProbes": result.nullProbes, "nullCutoffs": result.nullCutoffs,
+                    "probCutProbes": result.probCutProbes, "probCutCutoffs": result.probCutCutoffs,
+                    "reusedScores": result.reusedScores,
+                    "aspirationFailLow": result.aspirationFailLow, "aspirationFailHigh": result.aspirationFailHigh,
+                    "doubleReductions": result.doubleReductions, "doubleResearches": result.doubleResearches])
             } else {
                 var opponentDepth = 0, opponentNodes = 0
-                if advancedOpponent {
+                var opponentInfo = ""
+                if let scan {
+                    let result = scan.choose(legal: legal, seconds: opponentSeconds)
+                    move = result.move; opponentDepth = result.depth; opponentNodes = result.nodes; opponentInfo = result.info
+                } else if v1Opponent {
+                    let result = MasterV1.chooseMove(board: board, color: side, maxDepth: 32, timeLimit: opponentSeconds)
+                    move = result.move!; opponentDepth = result.completedDepth; opponentNodes = result.nodes
+                } else if advancedOpponent {
                     let result = AdvancedAI.chooseMove(board: board, color: side, maxDepth: 12,
                                                        timeLimit: opponentSeconds)
                     move = result.move!
@@ -121,11 +150,12 @@ for opening in startPair..<(startPair + count) {
                 let seconds = Double(DispatchTime.now().uptimeNanoseconds - start) / 1e9
                 oldSeconds += seconds; oldMax = max(oldMax, seconds); oldCount += 1
                 decisions.append(["candidate": false, "legalMoves": legal.count,
-                    "depth": opponentDepth, "nodes": opponentNodes, "seconds": seconds])
+                    "depth": opponentDepth, "nodes": opponentNodes, "seconds": seconds, "info": opponentInfo])
             }
             precondition(legal.contains { $0.path == move.path && $0.captures == move.captures })
             quietKings = board[move.from]!.king && move.captures.isEmpty ? quietKings + 1 : 0
             paths.append(move.path)
+            scan?.record(move)
             board = Engine.applyMove(board: board, move: move); side = side.opponent
             if Engine.legalMoves(board: board, color: side).isEmpty {
                 outcome = side == newColor ? "loss" : "win"; reason = "no legal moves"; break
@@ -135,12 +165,12 @@ for opening in startPair..<(startPair + count) {
             if quietKings >= 50 { outcome = "draw"; reason = "25 king-only moves each without capture"; break }
         }
         let game: [String: Any] = [
-            "candidate": strongCandidate ? "strong" : "advanced",
+            "candidate": v1Candidate ? "master-v1" : strongCandidate ? "strong" : "advanced",
             "candidateBudgetSeconds": fixed ? -1 : candidateSeconds,
             "candidateMaxDepth": fixed ? 6 : candidateDepth,
-            "opponent": advancedOpponent ? "advanced" : "legacy",
-            "opponentBudgetSeconds": advancedOpponent ? opponentSeconds : -1,
-            "opponentMaxDepth": advancedOpponent ? 12 : 6,
+            "opponent": v1Opponent ? "master-v1" : scanOpponent ? "scan-3.1" : advancedOpponent ? "advanced" : "legacy",
+            "opponentBudgetSeconds": (advancedOpponent || scanOpponent || v1Opponent) ? opponentSeconds : -1,
+            "opponentMaxDepth": v1Opponent ? 32 : scanOpponent ? -1 : advancedOpponent ? 12 : 6,
             "openingPlies": openingPlies, "decisions": decisions, "opening": opening, "openingPaths": openingPaths,
             "newColor": newColor == .white ? "white" : "black", "outcome": outcome,
             "reason": reason, "plies": paths.count, "moves": paths,
@@ -153,13 +183,88 @@ for opening in startPair..<(startPair + count) {
 }
 
 
+scan?.close()
+
 // Differential tests deliberately include synthetic king-heavy positions, not only openings.
 func verifyStrong() {
+    let session = StrongAI.Session()
+    let startBoard = Engine.initialBoard()
+    let first = StrongAI.chooseMove(board: startBoard, color: .white, maxDepth: 4, timeLimit: nil, session: session)
+    let repeated = StrongAI.chooseMove(board: startBoard, color: .white, maxDepth: 4, timeLimit: nil, session: session)
+    let fresh = StrongAI.chooseMove(board: startBoard, color: .white, maxDepth: 4, timeLimit: nil, session: StrongAI.Session())
+    precondition(first.reusedScores == 0 && repeated.reusedScores > 0 && fresh.reusedScores == 0)
+    precondition(Engine.legalMoves(board: startBoard, color: .white).contains { $0.path == repeated.move?.path })
+    precondition(StrongAI.chooseMove(board: Array(repeating: nil, count: 100), color: .white, session: session).move == nil)
+    precondition(PhaseWidePatternEvaluation.isAvailable, "Missing phase pattern evaluation")
+    let phaseWideFixtures = try! JSONSerialization.jsonObject(with: Data(contentsOf: URL(fileURLWithPath: "Benchmarks/training/phasewide/golden.json"))) as! [[String: Any]]
+    for fixture in phaseWideFixtures {
+        var white: UInt64 = 0, black: UInt64 = 0
+        for (s, c) in (fixture["position"] as! String).dropFirst().enumerated() {
+            if c == "w" { white |= UInt64(1) << s }
+            if c == "b" { black |= UInt64(1) << s }
+        }
+        let value = PhaseWidePatternEvaluation.evaluate(white: white, black: black)!
+        precondition(value == (fixture["score"] as! Int), "Phase inference differs from independent projection")
+        func rotate(_ bits: UInt64) -> UInt64 {
+            (0..<50).reduce(0) { $0 | (bits & (UInt64(1) << $1) != 0 ? UInt64(1) << (49 - $1) : 0) }
+        }
+        precondition(PhaseWidePatternEvaluation.evaluate(white: rotate(black), black: rotate(white)) == -value)
+    }
+    precondition(PhasePatternEvaluation.isAvailable, "Missing phase pattern evaluation")
+    let phaseFixtures = try! JSONSerialization.jsonObject(with: Data(contentsOf: URL(fileURLWithPath: "Benchmarks/training/phase/golden.json"))) as! [[String: Any]]
+    for fixture in phaseFixtures {
+        var white: UInt64 = 0, black: UInt64 = 0
+        for (s, c) in (fixture["position"] as! String).dropFirst().enumerated() {
+            if c == "w" { white |= UInt64(1) << s }
+            if c == "b" { black |= UInt64(1) << s }
+        }
+        let value = PhasePatternEvaluation.evaluate(white: white, black: black)!
+        precondition(value == (fixture["score"] as! Int), "Phase inference differs from independent projection")
+        func rotate(_ bits: UInt64) -> UInt64 {
+            (0..<50).reduce(0) { $0 | (bits & (UInt64(1) << $1) != 0 ? UInt64(1) << (49 - $1) : 0) }
+        }
+        precondition(PhasePatternEvaluation.evaluate(white: rotate(black), black: rotate(white)) == -value)
+    }
+    precondition(WidePatternEvaluation.isAvailable, "Missing wide pattern evaluation")
+    let wideFixtures = try! JSONSerialization.jsonObject(with: Data(contentsOf: URL(fileURLWithPath: "Benchmarks/training/wide/golden.json"))) as! [[String: Any]]
+    for fixture in wideFixtures {
+        var white: UInt64 = 0, black: UInt64 = 0
+        for (s, c) in (fixture["position"] as! String).dropFirst().enumerated() {
+            if c == "w" { white |= UInt64(1) << s }
+            if c == "b" { black |= UInt64(1) << s }
+        }
+        let value = WidePatternEvaluation.evaluate(white: white, black: black)!
+        precondition(value == (fixture["score"] as! Int), "Wide inference differs from independent projection")
+        func rotate(_ bits: UInt64) -> UInt64 {
+            (0..<50).reduce(0) { $0 | (bits & (UInt64(1) << $1) != 0 ? UInt64(1) << (49 - $1) : 0) }
+        }
+        precondition(WidePatternEvaluation.evaluate(white: rotate(black), black: rotate(white)) == -value)
+    }
     precondition(PatternEvaluation.isAvailable, "Missing learned evaluation resource")
+    precondition(KingEvaluation.isAvailable, "Missing learned king evaluation resource")
+    let fixtures = try! JSONSerialization.jsonObject(with: Data(contentsOf: URL(fileURLWithPath: "Benchmarks/training/king/golden.json"))) as! [[String: Any]]
+    for fixture in fixtures {
+        let text = fixture["position"] as! String
+        var white: UInt64 = 0, black: UInt64 = 0, kings: UInt64 = 0
+        for (s, c) in text.dropFirst().enumerated() {
+            let bit = UInt64(1) << s
+            if c == "w" || c == "W" { white |= bit }
+            if c == "b" || c == "B" { black |= bit }
+            if c == "W" || c == "B" { kings |= bit }
+        }
+        let value = KingEvaluation.evaluate(white: white, black: black, kings: kings)!
+        precondition(abs(value - (fixture["score"] as! Int)) <= 1, "King inference differs from Python projection")
+    }
     func check(_ board: Board, _ color: PieceColor) {
         let p = StrongAI.Position(board, color)
         let expected = Engine.legalMoves(board: board, color: color)
         let actual = p.moves()
+        let captures = p.moves(capturesOnly: true)
+        let expectedCaptures = expected.filter { !$0.captures.isEmpty }
+        precondition(Set(captures.map { "\($0.from):\($0.to):\($0.captured)" }) == Set(expectedCaptures.map { m in
+            let c = StrongAI.CompactMove(m); return "\(c.from):\(c.to):\(c.captured)"
+        }), "capture-only generation mismatch")
+        if expectedCaptures.isEmpty { precondition(p.hasQuietMove() == !expected.isEmpty, "quiet mobility mismatch") }
         func key(_ m: StrongAI.CompactMove) -> String { "\(m.from):\(m.to):\(m.captured)" }
         precondition(Set(actual.map(key)) == Set(expected.map { key(StrongAI.CompactMove($0)) }), "move generation mismatch")
         for m in expected {
@@ -168,6 +273,11 @@ func verifyStrong() {
     }
     var rng = SeededRandom(state: 0x51a7)
     var board = Engine.initialBoard(), color = PieceColor.white
+    for _ in 0..<10000 {
+        let white = rng.next() & ((1 << 50) - 1)
+        let black = rng.next() & ((1 << 50) - 1) & ~white
+        precondition(PatternEvaluation.evaluate(white: white, black: black) == PatternEvaluationV1.evaluate(white: white, black: black), "Folded pattern evaluator changed score")
+    }
     for _ in 0..<1500 {
         check(board, color)
         let legal = Engine.legalMoves(board: board, color: color)

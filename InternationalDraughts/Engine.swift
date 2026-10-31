@@ -298,12 +298,12 @@ enum Engine {
     }
 
     /// Choose the AI's move for the requested color. Returns nil if no move is available.
-    static func chooseAIMove(board: Board, difficulty: Difficulty, color: PieceColor = .black) -> Move? {
+    static func chooseAIMove(board: Board, difficulty: Difficulty, color: PieceColor = .black, masterSession: StrongAI.Session? = nil) -> Move? {
         if difficulty == .hard {
             return AdvancedAI.chooseMove(board: board, color: color).move
         }
         if difficulty == .master {
-            return StrongAI.chooseMove(board: board, color: color).move
+            return StrongAI.chooseMove(board: board, color: color, session: masterSession).move
         }
         let moves = legalMoves(board: board, color: color)
         if moves.isEmpty { return nil }

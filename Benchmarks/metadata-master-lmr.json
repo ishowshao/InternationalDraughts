@@ -1,0 +1,56 @@
+{
+  "frozenUTC": "2026-10-31T07:10:28.494082+00:00",
+  "experiment": "N8: N6 P2 model/search plus two-ply late quiet reduction only depth>=6, rank>=7, man-only and at least 5 pieces each",
+  "budgetSeconds": 0.3,
+  "pairs": 10,
+  "startPair": 0,
+  "openingPlies": 6,
+  "scan": {
+    "commit": "7aae17e7b7bfc47744601afb1ee7655e18983ce5",
+    "book": false,
+    "bb-size": 0,
+    "threads": 1,
+    "tt-size": 24
+  },
+  "sha256": {
+    "InternationalDraughts/StrongAI.swift": "8236cd2919176de10fdcb6845655214c58e9c7bbf14f85ebc162c32d908c4e08",
+    "InternationalDraughts/PatternEvaluation.swift": "2afe0c5cb09cca376c704a67de36af8a04bd895a0d678315149b5007fb082425",
+    "InternationalDraughts/DraughtsPatterns.bin": "30f23c8c9a9585d6b6f93ad549367ba6a43423b629bcef566e54e3da6c45b48b",
+    "InternationalDraughts/KingEvaluation.swift": "4606a7b97d481cdd91c3201ae82a2ff34a8cba1277be408b6483ac9cad4415ca",
+    "InternationalDraughts/KingEvaluation.bin": "307f6de06664b68dc52620a5348d589709c586a39edc3229d677a77f7b488e29",
+    "Benchmarks/main.swift": "79668faf6a094b818a00fecf2d9825142e363b0d0e7111f2818a379db8765953",
+    "Benchmarks/ScanOpponent.swift": "68fd25d1d44f8f1b62a9015a8bc72b786f7039fdd91ce8f79c3f2f4b17384d46",
+    "build/ai-benchmark": "45496725e091c31cb22fca6646bb5fe26a8af60287f56126ffe097e35783d083",
+    "build/scan-original/src/scan": "c65003b59bbd53f228ecd958321d3ddae5ed4f02b904488ebb8c65ed705909c9",
+    "Benchmarks/run.sh": "6b48eaaa21ec3bf2752109aae7f7bfa54232dcd9dfc2b008570d6da52c0f33b4",
+    "InternationalDraughts/PhaseWidePatternEvaluation.swift": "6c95648e8988e4a7c85d811842a6379441a6951a7f45aab224aea09ac1bb3fbf",
+    "InternationalDraughts/PhaseWidePatterns.bin": "0ed5bf77cda732ab06e2135df4adfecbf8fa2119ecb7e95100b3e667126e9109",
+    "InternationalDraughts/Engine.swift": "eeb860ad7aa40ea541fd022b1b88bf093a7aad584ecc39189d7bae1a9397e0d9",
+    "InternationalDraughtsTests/StrongAITests.swift": "d1ff0bbd1c4dbf401a1c0687d8f0435719280e17d267df5c44f9b9c911bb9640",
+    "InternationalDraughts/ViewController.swift": "1ab1766f7e41aedb39356d614068c98ab6166e401adb85c7fd6967d580cde6ac",
+    "InternationalDraughtsUITests/InternationalDraughtsUITests.swift": "5e44e6601cf123c599b18c69edd684e4a4f6eec8308b330fa2f5940397092fb0"
+  },
+  "status": "development complete; frozen hashes verified",
+  "validation": {
+    "CLI": "build/master-lmr-verify.log",
+    "unitPassed": 18,
+    "uiPassed": 2,
+    "configuration": "Release",
+    "resultBundle": "build/MasterLMR-Tests.xcresult",
+    "derivedData": "build/MasterLMR-DerivedData"
+  },
+  "masterTTEntries": 262144,
+  "masterPersistentSession": true,
+  "masterKingScoreCache": false,
+  "appResourcesVerified": true,
+  "result": {
+    "loss": 10,
+    "draw": 6,
+    "win": 4
+  },
+  "scorePercent": 35.0,
+  "runtimeCounters": {
+    "doubleReductions": 1166219,
+    "doubleResearches": 10881
+  }
+}

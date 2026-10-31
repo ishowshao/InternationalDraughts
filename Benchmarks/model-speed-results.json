@@ -1,0 +1,9 @@
+{
+  "evaluationsPerModel" : 7200000,
+  "P1Checksum" : -3548778000,
+  "P1Seconds" : 0.24141233400000003,
+  "P2Checksum" : -3576588000,
+  "P2Seconds" : 0.43597345999999998,
+  "speedRatio" : 1.805928689625278,
+  "warmModelLookupOnly" : true
+}

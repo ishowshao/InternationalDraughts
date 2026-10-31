@@ -1,0 +1,17 @@
+{
+  "declaredUTC": "2026-10-31T05:51:32.127264+00:00",
+  "candidate": "N5",
+  "purpose": "Fresh independent confirmation; do not tune against these outcomes",
+  "pairs": 20,
+  "startPair": 2000,
+  "openingPlies": 6,
+  "bothColors": true,
+  "budgetSecondsBoth": 0.3,
+  "opponent": "unmodified Scan 3.1",
+  "book": false,
+  "bb-size": 0,
+  "threads": 1,
+  "target": "Independent40 score >30%, development20+independent40 combined score >30%",
+  "decision": "N5 tied best development score 27.5%; freeze equivalent faster search and evaluate generalization instead of repeatedly adapting to development openings",
+  "previousIndependentSet": "1000-1019 used by N2, excluded from this new validation"
+}

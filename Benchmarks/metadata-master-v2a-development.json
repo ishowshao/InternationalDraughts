@@ -1,0 +1,15 @@
+{
+  "label": "v2a-development-before-session-cache",
+  "candidate": "exact folded evaluation, capture-origin bitmasks, 262144-entry per-move TT, verified LMR",
+  "pairs": [
+    30,
+    35
+  ],
+  "openingPlies": 8,
+  "seconds": 0.3,
+  "sourceSHA256": {
+    "StrongAI.swift": "6b137c0bea561a45d353e265e512dd394a362d8ef0ad40c69ff1db31ddccc829",
+    "PatternEvaluation.swift": "2afe0c5cb09cca376c704a67de36af8a04bd895a0d678315149b5007fb082425",
+    "main.swift": "e1e88606075dcb229af6af6f12348c63aaa3e0ed3902e46232c3b53088bd72d6"
+  }
+}
