@@ -1,0 +1,1 @@
+PASS: 5000 rule positions, backup sign, initial legal actions, visit accounting, board encoding, side switch, parallel selection

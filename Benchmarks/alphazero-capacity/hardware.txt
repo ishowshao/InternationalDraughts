@@ -1,0 +1,16 @@
+      Model Name: MacBook Pro
+      Model Identifier: Mac15,8
+      Chip: Apple M3 Max
+      Total Number of Cores: 16 (12 Performance and 4 Efficiency)
+      Memory: 128 GB
+      Chipset Model: Apple M3 Max
+      Total Number of Cores: 40
+      Metal Support: Metal 4
+ProductName:		macOS
+ProductVersion:		27.0.1
+BuildVersion:		26A434
+Now drawing from 'AC Power'
+ -InternalBattery-0 (id=37027939)	100%; charged; 0:00 remaining present: true
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded

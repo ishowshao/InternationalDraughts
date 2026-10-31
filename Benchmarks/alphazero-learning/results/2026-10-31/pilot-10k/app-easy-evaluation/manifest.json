@@ -1,0 +1,11 @@
+{
+  "model_hash": "c9b17efbe0827df8ccc40177e553a7521b6e817b9ff4f65d9ad06aee81987db8",
+  "engine_sha256": "eeb860ad7aa40ea541fd022b1b88bf093a7aad584ecc39189d7bae1a9397e0d9",
+  "native_sha256": "2e7499c757b7a5d8a173d0f294538dcefd8b454af55f6ce1fd23a4337e3ae832",
+  "suite_hash": "6a365d2ce187e92bec64dbe156efb787f533ca25326d4ec8373ac6017c286eed",
+  "opponent": "Engine.chooseAIMove(difficulty: .easy), compiled verbatim; original random tie-break",
+  "simulations": 128,
+  "pairs": 64,
+  "max_plies": 240,
+  "bridge": "\nimport Foundation\n@_cdecl(\"az_baseline\") public func appEasy(_ depth:Int32,_ choices:UnsafeMutablePointer<Int32>) {\n    precondition(depth == 2)\n    for i in games.indices where enabled[i] {\n        let p=games[i].root.pos\n        var board=Board(repeating:nil,count:100)\n        for sq in 0..<50 {\n            let bit:UInt64=1<<sq\n            if p.white & bit != 0 {board[StrongAI.index(sq)]=Piece(color:.white,king:p.kings & bit != 0)}\n            if p.black & bit != 0 {board[StrongAI.index(sq)]=Piece(color:.black,king:p.kings & bit != 0)}\n        }\n        guard let move=Engine.chooseAIMove(board:board,difficulty:.easy,color:p.blackTurn ? .black:.white),\n              let index=games[i].root.moves.firstIndex(of:StrongAI.CompactMove(move)) else {\n            fatalError(\"App Easy move does not match native legal moves\")\n        }\n        choices[i]=Int32(index)\n    }\n}\n"
+}

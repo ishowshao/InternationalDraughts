@@ -1,0 +1,1590 @@
+{
+  "seed": 2026110101,
+  "openings": [
+    [
+      5,
+      0,
+      8,
+      6,
+      0,
+      0
+    ],
+    [
+      1,
+      8,
+      9,
+      1,
+      3,
+      7,
+      3,
+      0
+    ],
+    [
+      0,
+      8,
+      3,
+      0,
+      1,
+      1,
+      0,
+      0,
+      5,
+      5
+    ],
+    [
+      1,
+      0,
+      0,
+      2,
+      1,
+      6,
+      8,
+      8,
+      1,
+      0,
+      0,
+      7
+    ],
+    [
+      8,
+      5,
+      0,
+      0,
+      0,
+      8
+    ],
+    [
+      1,
+      1,
+      2,
+      4,
+      0,
+      1,
+      1,
+      0
+    ],
+    [
+      4,
+      6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      9,
+      0,
+      0
+    ],
+    [
+      5,
+      4,
+      0,
+      0,
+      4,
+      0,
+      1,
+      9,
+      6,
+      0,
+      3,
+      0
+    ],
+    [
+      2,
+      6,
+      7,
+      0,
+      5,
+      7
+    ],
+    [
+      7,
+      8,
+      2,
+      0,
+      0,
+      7,
+      1,
+      0
+    ],
+    [
+      1,
+      6,
+      3,
+      9,
+      0,
+      7,
+      11,
+      6,
+      0,
+      0
+    ],
+    [
+      3,
+      6,
+      5,
+      1,
+      5,
+      0,
+      9,
+      7,
+      0,
+      0,
+      2,
+      10
+    ],
+    [
+      8,
+      4,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      6,
+      5,
+      0,
+      4,
+      0,
+      3,
+      8
+    ],
+    [
+      5,
+      3,
+      5,
+      0,
+      3,
+      0,
+      2,
+      7,
+      0,
+      7
+    ],
+    [
+      2,
+      2,
+      0,
+      0,
+      0,
+      5,
+      1,
+      0,
+      0,
+      0,
+      0,
+      4
+    ]
+  ],
+  "tactics": [
+    {
+      "board": [
+        8589934592,
+        786432,
+        0,
+        1
+      ],
+      "depth": 3,
+      "winning_indices": [
+        1,
+        2
+      ],
+      "legal_count": 4
+    },
+    {
+      "board": [
+        17179869184,
+        8590000128,
+        0,
+        1
+      ],
+      "depth": 3,
+      "winning_indices": [
+        0,
+        1
+      ],
+      "legal_count": 4
+    },
+    {
+      "board": [
+        262148,
+        32768,
+        4,
+        0
+      ],
+      "depth": 3,
+      "winning_indices": [
+        0,
+        1,
+        2,
+        4,
+        9,
+        10
+      ],
+      "legal_count": 11
+    },
+    {
+      "board": [
+        8389632,
+        68719476736,
+        8388608,
+        0
+      ],
+      "depth": 3,
+      "winning_indices": [
+        12
+      ],
+      "legal_count": 15
+    },
+    {
+      "board": [
+        32768,
+        70368752566272,
+        70368744177664,
+        1
+      ],
+      "depth": 3,
+      "winning_indices": [
+        6
+      ],
+      "legal_count": 8
+    },
+    {
+      "board": [
+        33554432,
+        8796093026304,
+        4096,
+        1
+      ],
+      "depth": 3,
+      "winning_indices": [
+        0,
+        6,
+        13
+      ],
+      "legal_count": 15
+    },
+    {
+      "board": [
+        512,
+        35184372088832,
+        35184372088832,
+        0
+      ],
+      "depth": 3,
+      "winning_indices": [
+        1
+      ],
+      "legal_count": 2
+    },
+    {
+      "board": [
+        140737488355328,
+        39582418599936,
+        35184372088832,
+        1
+      ],
+      "depth": 3,
+      "winning_indices": [
+        4
+      ],
+      "legal_count": 10
+    },
+    {
+      "board": [
+        17592186044424,
+        65536,
+        8,
+        0
+      ],
+      "depth": 3,
+      "winning_indices": [
+        4
+      ],
+      "legal_count": 10
+    },
+    {
+      "board": [
+        562949953421312,
+        8589934592,
+        0,
+        0
+      ],
+      "depth": 3,
+      "winning_indices": [
+        0
+      ],
+      "legal_count": 2
+    },
+    {
+      "board": [
+        16777216,
+        4294967300,
+        4294967296,
+        1
+      ],
+      "depth": 3,
+      "winning_indices": [
+        0,
+        1,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13
+      ],
+      "legal_count": 17
+    },
+    {
+      "board": [
+        16777216,
+        549755813888,
+        549755813888,
+        1
+      ],
+      "depth": 3,
+      "winning_indices": [
+        1
+      ],
+      "legal_count": 11
+    },
+    {
+      "board": [
+        16777344,
+        131072,
+        16777344,
+        0
+      ],
+      "depth": 3,
+      "winning_indices": [
+        6
+      ],
+      "legal_count": 20
+    },
+    {
+      "board": [
+        16777216,
+        139264,
+        8192,
+        1
+      ],
+      "depth": 3,
+      "winning_indices": [
+        0,
+        1,
+        12,
+        13
+      ],
+      "legal_count": 14
+    },
+    {
+      "board": [
+        64,
+        16777216,
+        64,
+        0
+      ],
+      "depth": 3,
+      "winning_indices": [
+        1,
+        8
+      ],
+      "legal_count": 11
+    },
+    {
+      "board": [
+        2,
+        8192,
+        2,
+        0
+      ],
+      "depth": 3,
+      "winning_indices": [
+        6
+      ],
+      "legal_count": 9
+    },
+    {
+      "board": [
+        131072,
+        1152,
+        0,
+        1
+      ],
+      "depth": 3,
+      "winning_indices": [
+        2
+      ],
+      "legal_count": 4
+    },
+    {
+      "board": [
+        17179869184,
+        1,
+        1,
+        1
+      ],
+      "depth": 3,
+      "winning_indices": [
+        6
+      ],
+      "legal_count": 9
+    },
+    {
+      "board": [
+        4294967424,
+        256,
+        4294967296,
+        0
+      ],
+      "depth": 3,
+      "winning_indices": [
+        2,
+        9
+      ],
+      "legal_count": 17
+    },
+    {
+      "board": [
+        16384,
+        274877907200,
+        274877906944,
+        1
+      ],
+      "depth": 3,
+      "winning_indices": [
+        1,
+        3
+      ],
+      "legal_count": 15
+    },
+    {
+      "board": [
+        34359738368,
+        2098176,
+        2097152,
+        1
+      ],
+      "depth": 3,
+      "winning_indices": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "legal_count": 14
+    },
+    {
+      "board": [
+        35184372088832,
+        5497558138880,
+        0,
+        1
+      ],
+      "depth": 3,
+      "winning_indices": [
+        0,
+        1
+      ],
+      "legal_count": 3
+    },
+    {
+      "board": [
+        16,
+        35184376283136,
+        35184376283152,
+        1
+      ],
+      "depth": 3,
+      "winning_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        18
+      ],
+      "legal_count": 19
+    },
+    {
+      "board": [
+        67108864,
+        562949961809920,
+        562949961809920,
+        1
+      ],
+      "depth": 3,
+      "winning_indices": [
+        2,
+        8,
+        18
+      ],
+      "legal_count": 22
+    },
+    {
+      "board": [
+        268435456,
+        8192,
+        8192,
+        1
+      ],
+      "depth": 3,
+      "winning_indices": [
+        4
+      ],
+      "legal_count": 13
+    },
+    {
+      "board": [
+        134217728,
+        6144,
+        0,
+        1
+      ],
+      "depth": 3,
+      "winning_indices": [
+        1,
+        2
+      ],
+      "legal_count": 4
+    },
+    {
+      "board": [
+        68719476736,
+        8,
+        8,
+        1
+      ],
+      "depth": 3,
+      "winning_indices": [
+        4
+      ],
+      "legal_count": 9
+    },
+    {
+      "board": [
+        2147483648,
+        33554432,
+        0,
+        0
+      ],
+      "depth": 3,
+      "winning_indices": [
+        0
+      ],
+      "legal_count": 2
+    },
+    {
+      "board": [
+        67108864,
+        516,
+        516,
+        1
+      ],
+      "depth": 3,
+      "winning_indices": [
+        2,
+        9,
+        14
+      ],
+      "legal_count": 20
+    },
+    {
+      "board": [
+        17592186044416,
+        33554432,
+        33554432,
+        1
+      ],
+      "depth": 3,
+      "winning_indices": [
+        2
+      ],
+      "legal_count": 9
+    },
+    {
+      "board": [
+        2097152,
+        4,
+        2097152,
+        0
+      ],
+      "depth": 3,
+      "winning_indices": [
+        4
+      ],
+      "legal_count": 15
+    },
+    {
+      "board": [
+        34359738368,
+        35184372088896,
+        35184372088896,
+        1
+      ],
+      "depth": 3,
+      "winning_indices": [
+        5,
+        12
+      ],
+      "legal_count": 20
+    },
+    {
+      "board": [
+        2097152,
+        17448304640,
+        268435456,
+        1
+      ],
+      "depth": 3,
+      "winning_indices": [
+        2
+      ],
+      "legal_count": 16
+    },
+    {
+      "board": [
+        34359740416,
+        16777216,
+        34359738368,
+        0
+      ],
+      "depth": 3,
+      "winning_indices": [
+        6
+      ],
+      "legal_count": 11
+    },
+    {
+      "board": [
+        1,
+        4096,
+        1,
+        0
+      ],
+      "depth": 3,
+      "winning_indices": [
+        4
+      ],
+      "legal_count": 9
+    },
+    {
+      "board": [
+        17592186044416,
+        68719477760,
+        68719477760,
+        1
+      ],
+      "depth": 3,
+      "winning_indices": [
+        1,
+        9,
+        15
+      ],
+      "legal_count": 24
+    },
+    {
+      "board": [
+        128,
+        562949986975744,
+        562949953421440,
+        1
+      ],
+      "depth": 3,
+      "winning_indices": [
+        6
+      ],
+      "legal_count": 10
+    },
+    {
+      "board": [
+        2147483648,
+        32768,
+        0,
+        0
+      ],
+      "depth": 3,
+      "winning_indices": [
+        0
+      ],
+      "legal_count": 2
+    },
+    {
+      "board": [
+        566935683072,
+        16384,
+        549755813888,
+        0
+      ],
+      "depth": 3,
+      "winning_indices": [
+        2
+      ],
+      "legal_count": 11
+    },
+    {
+      "board": [
+        1099511628032,
+        34359738368,
+        0,
+        0
+      ],
+      "depth": 3,
+      "winning_indices": [
+        2
+      ],
+      "legal_count": 3
+    },
+    {
+      "board": [
+        4294967296,
+        16,
+        4294967296,
+        0
+      ],
+      "depth": 3,
+      "winning_indices": [
+        0,
+        8
+      ],
+      "legal_count": 15
+    },
+    {
+      "board": [
+        137438953472,
+        16,
+        16,
+        1
+      ],
+      "depth": 3,
+      "winning_indices": [
+        4
+      ],
+      "legal_count": 9
+    },
+    {
+      "board": [
+        140737488355840,
+        68719476736,
+        0,
+        0
+      ],
+      "depth": 3,
+      "winning_indices": [
+        1
+      ],
+      "legal_count": 4
+    },
+    {
+      "board": [
+        33554432,
+        35185445830656,
+        35184372088832,
+        1
+      ],
+      "depth": 3,
+      "winning_indices": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "legal_count": 11
+    },
+    {
+      "board": [
+        272,
+        8,
+        272,
+        0
+      ],
+      "depth": 3,
+      "winning_indices": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18
+      ],
+      "legal_count": 19
+    },
+    {
+      "board": [
+        2050,
+        549755813888,
+        2,
+        0
+      ],
+      "depth": 3,
+      "winning_indices": [
+        1
+      ],
+      "legal_count": 11
+    },
+    {
+      "board": [
+        16384,
+        70368744179712,
+        70368744179712,
+        1
+      ],
+      "depth": 3,
+      "winning_indices": [
+        8,
+        13
+      ],
+      "legal_count": 21
+    },
+    {
+      "board": [
+        32768,
+        128,
+        128,
+        1
+      ],
+      "depth": 3,
+      "winning_indices": [
+        0,
+        3
+      ],
+      "legal_count": 11
+    },
+    {
+      "board": [
+        33558528,
+        1,
+        33554432,
+        0
+      ],
+      "depth": 5,
+      "winning_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "legal_count": 11
+    },
+    {
+      "board": [
+        8589934592,
+        281475043819520,
+        281475043819520,
+        1
+      ],
+      "depth": 5,
+      "winning_indices": [
+        4,
+        11,
+        16,
+        17
+      ],
+      "legal_count": 18
+    },
+    {
+      "board": [
+        137438953472,
+        549755813888,
+        549755813888,
+        1
+      ],
+      "depth": 5,
+      "winning_indices": [
+        3,
+        8
+      ],
+      "legal_count": 11
+    },
+    {
+      "board": [
+        70368744177672,
+        1048576,
+        8,
+        0
+      ],
+      "depth": 5,
+      "winning_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10
+      ],
+      "legal_count": 11
+    },
+    {
+      "board": [
+        73014444032,
+        2048,
+        68719476736,
+        0
+      ],
+      "depth": 5,
+      "winning_indices": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ],
+      "legal_count": 15
+    },
+    {
+      "board": [
+        1099511627776,
+        65536,
+        65536,
+        1
+      ],
+      "depth": 5,
+      "winning_indices": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "legal_count": 13
+    },
+    {
+      "board": [
+        274878431232,
+        536870912,
+        524288,
+        0
+      ],
+      "depth": 5,
+      "winning_indices": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "legal_count": 13
+    },
+    {
+      "board": [
+        1073807360,
+        128,
+        0,
+        0
+      ],
+      "depth": 5,
+      "winning_indices": [
+        1
+      ],
+      "legal_count": 4
+    },
+    {
+      "board": [
+        1048577,
+        512,
+        1,
+        0
+      ],
+      "depth": 5,
+      "winning_indices": [
+        4,
+        5
+      ],
+      "legal_count": 11
+    },
+    {
+      "board": [
+        140737505132544,
+        70373039144960,
+        70368744177664,
+        1
+      ],
+      "depth": 5,
+      "winning_indices": [
+        1
+      ],
+      "legal_count": 6
+    },
+    {
+      "board": [
+        32896,
+        1073745920,
+        32896,
+        0
+      ],
+      "depth": 5,
+      "winning_indices": [
+        0,
+        1
+      ],
+      "legal_count": 4
+    },
+    {
+      "board": [
+        16,
+        2,
+        16,
+        0
+      ],
+      "depth": 5,
+      "winning_indices": [
+        3
+      ],
+      "legal_count": 9
+    },
+    {
+      "board": [
+        1073741824,
+        268435456,
+        1073741824,
+        0
+      ],
+      "depth": 5,
+      "winning_indices": [
+        2,
+        10
+      ],
+      "legal_count": 11
+    },
+    {
+      "board": [
+        1099511627776,
+        281474976710656,
+        281474976710656,
+        1
+      ],
+      "depth": 5,
+      "winning_indices": [
+        0,
+        1,
+        2,
+        4,
+        5
+      ],
+      "legal_count": 9
+    },
+    {
+      "board": [
+        2199023288320,
+        536870912,
+        32768,
+        0
+      ],
+      "depth": 5,
+      "winning_indices": [
+        0,
+        1,
+        7,
+        8
+      ],
+      "legal_count": 11
+    },
+    {
+      "board": [
+        274877907008,
+        1048576,
+        64,
+        0
+      ],
+      "depth": 5,
+      "winning_indices": [
+        3,
+        5,
+        6
+      ],
+      "legal_count": 13
+    },
+    {
+      "board": [
+        563018672898048,
+        8,
+        562949953421312,
+        0
+      ],
+      "depth": 5,
+      "winning_indices": [
+        5
+      ],
+      "legal_count": 11
+    },
+    {
+      "board": [
+        1,
+        2097152,
+        1,
+        0
+      ],
+      "depth": 5,
+      "winning_indices": [
+        4
+      ],
+      "legal_count": 9
+    },
+    {
+      "board": [
+        2199023255552,
+        4398046511104,
+        0,
+        1
+      ],
+      "depth": 5,
+      "winning_indices": [
+        1
+      ],
+      "legal_count": 2
+    },
+    {
+      "board": [
+        64,
+        128,
+        0,
+        0
+      ],
+      "depth": 5,
+      "winning_indices": [
+        0
+      ],
+      "legal_count": 2
+    },
+    {
+      "board": [
+        4398046511104,
+        4,
+        4398046511104,
+        0
+      ],
+      "depth": 5,
+      "winning_indices": [
+        2,
+        7
+      ],
+      "legal_count": 11
+    },
+    {
+      "board": [
+        536870912,
+        1049088,
+        0,
+        1
+      ],
+      "depth": 5,
+      "winning_indices": [
+        0,
+        2,
+        3
+      ],
+      "legal_count": 4
+    },
+    {
+      "board": [
+        281474976710656,
+        35184372088840,
+        35184372088832,
+        1
+      ],
+      "depth": 5,
+      "winning_indices": [
+        5
+      ],
+      "legal_count": 11
+    },
+    {
+      "board": [
+        134217728,
+        9216,
+        0,
+        1
+      ],
+      "depth": 5,
+      "winning_indices": [
+        1,
+        2
+      ],
+      "legal_count": 4
+    },
+    {
+      "board": [
+        1099511627776,
+        8796093284352,
+        8796093022208,
+        1
+      ],
+      "depth": 5,
+      "winning_indices": [
+        4,
+        5,
+        11
+      ],
+      "legal_count": 13
+    },
+    {
+      "board": [
+        138512695296,
+        4096,
+        0,
+        0
+      ],
+      "depth": 5,
+      "winning_indices": [
+        3
+      ],
+      "legal_count": 4
+    },
+    {
+      "board": [
+        536870912,
+        16,
+        16,
+        1
+      ],
+      "depth": 5,
+      "winning_indices": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "legal_count": 9
+    },
+    {
+      "board": [
+        131072,
+        562949953421320,
+        562949953421312,
+        1
+      ],
+      "depth": 5,
+      "winning_indices": [
+        7,
+        8,
+        10
+      ],
+      "legal_count": 11
+    },
+    {
+      "board": [
+        4406636445696,
+        1073741824,
+        4406636445696,
+        0
+      ],
+      "depth": 5,
+      "winning_indices": [
+        0,
+        1,
+        8,
+        11,
+        12,
+        17
+      ],
+      "legal_count": 19
+    },
+    {
+      "board": [
+        8589934592,
+        1073741824,
+        1073741824,
+        1
+      ],
+      "depth": 5,
+      "winning_indices": [
+        4
+      ],
+      "legal_count": 11
+    },
+    {
+      "board": [
+        274886295552,
+        65536,
+        8388608,
+        0
+      ],
+      "depth": 5,
+      "winning_indices": [
+        8
+      ],
+      "legal_count": 15
+    },
+    {
+      "board": [
+        4224,
+        1024,
+        0,
+        0
+      ],
+      "depth": 5,
+      "winning_indices": [
+        1
+      ],
+      "legal_count": 3
+    },
+    {
+      "board": [
+        2199040032768,
+        131072,
+        16777216,
+        0
+      ],
+      "depth": 5,
+      "winning_indices": [
+        1,
+        6,
+        10
+      ],
+      "legal_count": 11
+    },
+    {
+      "board": [
+        549755813888,
+        1024,
+        549755813888,
+        0
+      ],
+      "depth": 5,
+      "winning_indices": [
+        3,
+        4,
+        8,
+        9
+      ],
+      "legal_count": 11
+    },
+    {
+      "board": [
+        2147483648,
+        17592186044420,
+        17592186044416,
+        1
+      ],
+      "depth": 5,
+      "winning_indices": [
+        6,
+        7,
+        10
+      ],
+      "legal_count": 11
+    },
+    {
+      "board": [
+        4398583382016,
+        8598323200,
+        545259520,
+        0
+      ],
+      "depth": 5,
+      "winning_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "legal_count": 5
+    },
+    {
+      "board": [
+        8,
+        134217728,
+        8,
+        0
+      ],
+      "depth": 5,
+      "winning_indices": [
+        4,
+        8
+      ],
+      "legal_count": 9
+    },
+    {
+      "board": [
+        2097152,
+        35184380477440,
+        35184372088832,
+        1
+      ],
+      "depth": 5,
+      "winning_indices": [
+        6
+      ],
+      "legal_count": 11
+    },
+    {
+      "board": [
+        68786585600,
+        65540,
+        65540,
+        1
+      ],
+      "depth": 5,
+      "winning_indices": [
+        2
+      ],
+      "legal_count": 18
+    },
+    {
+      "board": [
+        140737488355584,
+        64,
+        140737488355328,
+        0
+      ],
+      "depth": 5,
+      "winning_indices": [
+        7
+      ],
+      "legal_count": 11
+    },
+    {
+      "board": [
+        268435456,
+        282574488338432,
+        281474976710656,
+        1
+      ],
+      "depth": 5,
+      "winning_indices": [
+        0,
+        4,
+        10
+      ],
+      "legal_count": 11
+    },
+    {
+      "board": [
+        145135534866432,
+        262144,
+        140737488355328,
+        0
+      ],
+      "depth": 5,
+      "winning_indices": [
+        0,
+        1,
+        2
+      ],
+      "legal_count": 6
+    },
+    {
+      "board": [
+        1099511627776,
+        8388864,
+        8388608,
+        1
+      ],
+      "depth": 5,
+      "winning_indices": [
+        2,
+        3,
+        10,
+        11
+      ],
+      "legal_count": 15
+    },
+    {
+      "board": [
+        8192,
+        4224,
+        0,
+        1
+      ],
+      "depth": 5,
+      "winning_indices": [
+        2
+      ],
+      "legal_count": 3
+    },
+    {
+      "board": [
+        274945015808,
+        140874927308800,
+        140874927308800,
+        1
+      ],
+      "depth": 5,
+      "winning_indices": [
+        0,
+        1,
+        2
+      ],
+      "legal_count": 5
+    },
+    {
+      "board": [
+        16777216,
+        4,
+        16777216,
+        0
+      ],
+      "depth": 5,
+      "winning_indices": [
+        3
+      ],
+      "legal_count": 8
+    },
+    {
+      "board": [
+        16777728,
+        4,
+        16777216,
+        0
+      ],
+      "depth": 5,
+      "winning_indices": [
+        0,
+        5,
+        6
+      ],
+      "legal_count": 10
+    },
+    {
+      "board": [
+        8796093022208,
+        1073741824,
+        8796093022208,
+        0
+      ],
+      "depth": 5,
+      "winning_indices": [
+        1,
+        2
+      ],
+      "legal_count": 11
+    }
+  ],
+  "tactical_goal": "find a move forcing a terminal win within 3 or 5 plies; shallower wins excluded"
+}

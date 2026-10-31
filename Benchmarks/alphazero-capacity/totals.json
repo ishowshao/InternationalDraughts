@@ -1,0 +1,10 @@
+{
+  "configurations": 7,
+  "completed_games": 1506,
+  "moves": 210240,
+  "simulations": 34799616,
+  "selfplay_seconds": 1459.7073030397296,
+  "training_seconds": 160.09730854048394,
+  "terminal_training_positions": 159417,
+  "truncated_games": 0
+}

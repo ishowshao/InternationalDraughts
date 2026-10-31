@@ -1,0 +1,9190 @@
+[
+  {
+    "suite": "registered",
+    "solver": false,
+    "correct": 28,
+    "total": 48,
+    "solved_wins": 0,
+    "solved_outside_test_horizon": 0,
+    "rows": [
+      {
+        "index": 0,
+        "depth": 3,
+        "chosen": 3,
+        "correct": true,
+        "visits": [
+          3,
+          34,
+          32,
+          46,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "index": 1,
+        "depth": 3,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          2,
+          96,
+          2,
+          1,
+          0,
+          1,
+          2,
+          0,
+          12,
+          5,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          2,
+          0
+        ]
+      },
+      {
+        "index": 2,
+        "depth": 3,
+        "chosen": 7,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          120,
+          0,
+          0,
+          1,
+          2,
+          0,
+          0,
+          2
+        ]
+      },
+      {
+        "index": 3,
+        "depth": 3,
+        "chosen": 3,
+        "correct": true,
+        "visits": [
+          7,
+          2,
+          2,
+          110,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "index": 4,
+        "depth": 3,
+        "chosen": 1,
+        "correct": false,
+        "visits": [
+          27,
+          32,
+          2,
+          13,
+          2,
+          2,
+          3,
+          24,
+          4,
+          8,
+          10
+        ]
+      },
+      {
+        "index": 5,
+        "depth": 3,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          122,
+          2,
+          3
+        ]
+      },
+      {
+        "index": 6,
+        "depth": 3,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          60,
+          0,
+          11,
+          1,
+          44,
+          4,
+          5,
+          0,
+          0,
+          2
+        ]
+      },
+      {
+        "index": 7,
+        "depth": 3,
+        "chosen": 9,
+        "correct": false,
+        "visits": [
+          12,
+          11,
+          12,
+          12,
+          16,
+          2,
+          2,
+          13,
+          5,
+          31,
+          11
+        ]
+      },
+      {
+        "index": 8,
+        "depth": 3,
+        "chosen": 8,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          111,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          7,
+          0
+        ]
+      },
+      {
+        "index": 9,
+        "depth": 3,
+        "chosen": 5,
+        "correct": true,
+        "visits": [
+          5,
+          1,
+          6,
+          6,
+          0,
+          99,
+          2,
+          2,
+          6
+        ]
+      },
+      {
+        "index": 10,
+        "depth": 3,
+        "chosen": 2,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          118,
+          2,
+          3,
+          0,
+          2,
+          0,
+          2
+        ]
+      },
+      {
+        "index": 11,
+        "depth": 3,
+        "chosen": 4,
+        "correct": false,
+        "visits": [
+          2,
+          4,
+          3,
+          0,
+          58,
+          1,
+          1,
+          0,
+          0,
+          0,
+          57,
+          1
+        ]
+      },
+      {
+        "index": 12,
+        "depth": 3,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          5,
+          80,
+          40,
+          2
+        ]
+      },
+      {
+        "index": 13,
+        "depth": 3,
+        "chosen": 3,
+        "correct": true,
+        "visits": [
+          0,
+          3,
+          3,
+          110,
+          2,
+          0,
+          3,
+          2,
+          4
+        ]
+      },
+      {
+        "index": 14,
+        "depth": 3,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          116,
+          11
+        ]
+      },
+      {
+        "index": 15,
+        "depth": 3,
+        "chosen": 3,
+        "correct": true,
+        "visits": [
+          2,
+          0,
+          1,
+          67,
+          28,
+          0,
+          1,
+          0,
+          9,
+          2,
+          1,
+          6,
+          8,
+          2
+        ]
+      },
+      {
+        "index": 16,
+        "depth": 3,
+        "chosen": 19,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          33,
+          0,
+          0,
+          29,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          55,
+          0,
+          3
+        ]
+      },
+      {
+        "index": 17,
+        "depth": 3,
+        "chosen": 8,
+        "correct": true,
+        "visits": [
+          22,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          102,
+          1
+        ]
+      },
+      {
+        "index": 18,
+        "depth": 3,
+        "chosen": 25,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          4,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          28,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          94,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 19,
+        "depth": 3,
+        "chosen": 3,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          114,
+          1,
+          4,
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 20,
+        "depth": 3,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          61,
+          26,
+          0,
+          0,
+          20,
+          14,
+          6
+        ]
+      },
+      {
+        "index": 21,
+        "depth": 3,
+        "chosen": 1,
+        "correct": false,
+        "visits": [
+          31,
+          47,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          8,
+          37
+        ]
+      },
+      {
+        "index": 22,
+        "depth": 3,
+        "chosen": 9,
+        "correct": true,
+        "visits": [
+          0,
+          2,
+          0,
+          0,
+          1,
+          0,
+          3,
+          0,
+          6,
+          108,
+          0,
+          6,
+          1
+        ]
+      },
+      {
+        "index": 23,
+        "depth": 3,
+        "chosen": 10,
+        "correct": false,
+        "visits": [
+          6,
+          1,
+          0,
+          3,
+          2,
+          5,
+          0,
+          0,
+          0,
+          3,
+          107
+        ]
+      },
+      {
+        "index": 24,
+        "depth": 5,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          16,
+          111
+        ]
+      },
+      {
+        "index": 25,
+        "depth": 5,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          55,
+          38,
+          0,
+          1,
+          0,
+          1,
+          1,
+          31
+        ]
+      },
+      {
+        "index": 26,
+        "depth": 5,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          44,
+          63,
+          20,
+          0
+        ]
+      },
+      {
+        "index": 27,
+        "depth": 5,
+        "chosen": 1,
+        "correct": false,
+        "visits": [
+          38,
+          46,
+          21,
+          22
+        ]
+      },
+      {
+        "index": 28,
+        "depth": 5,
+        "chosen": 6,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          12,
+          4,
+          4,
+          25,
+          35,
+          0,
+          0,
+          11,
+          12,
+          3,
+          0,
+          4,
+          17
+        ]
+      },
+      {
+        "index": 29,
+        "depth": 5,
+        "chosen": 8,
+        "correct": true,
+        "visits": [
+          0,
+          2,
+          2,
+          4,
+          3,
+          5,
+          4,
+          0,
+          107
+        ]
+      },
+      {
+        "index": 30,
+        "depth": 5,
+        "chosen": 10,
+        "correct": false,
+        "visits": [
+          21,
+          25,
+          8,
+          0,
+          0,
+          0,
+          5,
+          18,
+          0,
+          0,
+          50
+        ]
+      },
+      {
+        "index": 31,
+        "depth": 5,
+        "chosen": 1,
+        "correct": false,
+        "visits": [
+          51,
+          76
+        ]
+      },
+      {
+        "index": 32,
+        "depth": 5,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          16,
+          33,
+          16,
+          11,
+          0,
+          16,
+          16,
+          15,
+          1,
+          0,
+          3
+        ]
+      },
+      {
+        "index": 33,
+        "depth": 5,
+        "chosen": 4,
+        "correct": false,
+        "visits": [
+          4,
+          5,
+          17,
+          0,
+          88,
+          6,
+          0,
+          3,
+          0,
+          4
+        ]
+      },
+      {
+        "index": 34,
+        "depth": 5,
+        "chosen": 10,
+        "correct": false,
+        "visits": [
+          4,
+          0,
+          10,
+          0,
+          1,
+          1,
+          0,
+          0,
+          18,
+          8,
+          85
+        ]
+      },
+      {
+        "index": 35,
+        "depth": 5,
+        "chosen": 10,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          22,
+          0,
+          0,
+          0,
+          6,
+          0,
+          71,
+          5,
+          0,
+          0,
+          23
+        ]
+      },
+      {
+        "index": 36,
+        "depth": 5,
+        "chosen": 7,
+        "correct": true,
+        "visits": [
+          2,
+          2,
+          3,
+          0,
+          0,
+          1,
+          0,
+          115,
+          1,
+          0,
+          3
+        ]
+      },
+      {
+        "index": 37,
+        "depth": 5,
+        "chosen": 3,
+        "correct": false,
+        "visits": [
+          6,
+          3,
+          5,
+          65,
+          10,
+          10,
+          5,
+          1,
+          3,
+          1,
+          6,
+          3,
+          9
+        ]
+      },
+      {
+        "index": 38,
+        "depth": 5,
+        "chosen": 2,
+        "correct": false,
+        "visits": [
+          9,
+          0,
+          50,
+          41,
+          1,
+          2,
+          2,
+          0,
+          0,
+          1,
+          0,
+          0,
+          21
+        ]
+      },
+      {
+        "index": 39,
+        "depth": 5,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          109,
+          6,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          2,
+          6
+        ]
+      },
+      {
+        "index": 40,
+        "depth": 5,
+        "chosen": 6,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          101,
+          0,
+          6,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0
+        ]
+      },
+      {
+        "index": 41,
+        "depth": 5,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          126,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 42,
+        "depth": 5,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          40,
+          87
+        ]
+      },
+      {
+        "index": 43,
+        "depth": 5,
+        "chosen": 4,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          2,
+          0,
+          125
+        ]
+      },
+      {
+        "index": 44,
+        "depth": 5,
+        "chosen": 4,
+        "correct": true,
+        "visits": [
+          3,
+          4,
+          12,
+          32,
+          37,
+          2,
+          8,
+          4,
+          25
+        ]
+      },
+      {
+        "index": 45,
+        "depth": 5,
+        "chosen": 6,
+        "correct": true,
+        "visits": [
+          8,
+          6,
+          3,
+          0,
+          0,
+          0,
+          93,
+          0,
+          5,
+          6,
+          0,
+          0,
+          6
+        ]
+      },
+      {
+        "index": 46,
+        "depth": 5,
+        "chosen": 2,
+        "correct": false,
+        "visits": [
+          41,
+          8,
+          76,
+          2
+        ]
+      },
+      {
+        "index": 47,
+        "depth": 5,
+        "chosen": 10,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          78,
+          12,
+          0,
+          0,
+          4,
+          4,
+          0,
+          11,
+          18
+        ]
+      }
+    ]
+  },
+  {
+    "suite": "registered",
+    "solver": true,
+    "correct": 29,
+    "total": 48,
+    "solved_wins": 35,
+    "solved_outside_test_horizon": 7,
+    "rows": [
+      {
+        "index": 0,
+        "depth": 3,
+        "chosen": 3,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 1,
+        "depth": 3,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 2,
+        "depth": 3,
+        "chosen": 7,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 3,
+        "depth": 3,
+        "chosen": 3,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 4,
+        "depth": 3,
+        "chosen": 1,
+        "correct": false,
+        "visits": [
+          29,
+          33,
+          2,
+          14,
+          2,
+          2,
+          3,
+          18,
+          4,
+          9,
+          11
+        ]
+      },
+      {
+        "index": 5,
+        "depth": 3,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          127,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 6,
+        "depth": 3,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          54,
+          0,
+          16,
+          1,
+          14,
+          15,
+          14,
+          2,
+          0,
+          11
+        ]
+      },
+      {
+        "index": 7,
+        "depth": 3,
+        "chosen": 9,
+        "correct": false,
+        "visits": [
+          13,
+          10,
+          10,
+          11,
+          15,
+          2,
+          2,
+          12,
+          10,
+          29,
+          13
+        ]
+      },
+      {
+        "index": 8,
+        "depth": 3,
+        "chosen": 8,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 9,
+        "depth": 3,
+        "chosen": 5,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 10,
+        "depth": 3,
+        "chosen": 2,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 11,
+        "depth": 3,
+        "chosen": 4,
+        "correct": false,
+        "visits": [
+          2,
+          5,
+          12,
+          0,
+          65,
+          1,
+          1,
+          0,
+          0,
+          0,
+          40,
+          1
+        ]
+      },
+      {
+        "index": 12,
+        "depth": 3,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          0,
+          127,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 13,
+        "depth": 3,
+        "chosen": 3,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 14,
+        "depth": 3,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          127,
+          0
+        ]
+      },
+      {
+        "index": 15,
+        "depth": 3,
+        "chosen": 3,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 16,
+        "depth": 3,
+        "chosen": 19,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 17,
+        "depth": 3,
+        "chosen": 8,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0
+        ]
+      },
+      {
+        "index": 18,
+        "depth": 3,
+        "chosen": 25,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 19,
+        "depth": 3,
+        "chosen": 3,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 20,
+        "depth": 3,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 21,
+        "depth": 3,
+        "chosen": 1,
+        "correct": false,
+        "visits": [
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 22,
+        "depth": 3,
+        "chosen": 9,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 23,
+        "depth": 3,
+        "chosen": 10,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127
+        ]
+      },
+      {
+        "index": 24,
+        "depth": 5,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          0,
+          127
+        ]
+      },
+      {
+        "index": 25,
+        "depth": 5,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          48,
+          43,
+          0,
+          1,
+          1,
+          3,
+          1,
+          30
+        ]
+      },
+      {
+        "index": 26,
+        "depth": 5,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          0,
+          127,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 27,
+        "depth": 5,
+        "chosen": 1,
+        "correct": false,
+        "visits": [
+          38,
+          46,
+          21,
+          22
+        ]
+      },
+      {
+        "index": 28,
+        "depth": 5,
+        "chosen": 6,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          12,
+          4,
+          4,
+          26,
+          33,
+          0,
+          0,
+          11,
+          12,
+          6,
+          0,
+          4,
+          15
+        ]
+      },
+      {
+        "index": 29,
+        "depth": 5,
+        "chosen": 8,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127
+        ]
+      },
+      {
+        "index": 30,
+        "depth": 5,
+        "chosen": 10,
+        "correct": false,
+        "visits": [
+          22,
+          25,
+          9,
+          0,
+          0,
+          0,
+          5,
+          18,
+          0,
+          0,
+          48
+        ]
+      },
+      {
+        "index": 31,
+        "depth": 5,
+        "chosen": 1,
+        "correct": false,
+        "visits": [
+          52,
+          75
+        ]
+      },
+      {
+        "index": 32,
+        "depth": 5,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          22,
+          25,
+          14,
+          12,
+          0,
+          12,
+          17,
+          21,
+          1,
+          0,
+          3
+        ]
+      },
+      {
+        "index": 33,
+        "depth": 5,
+        "chosen": 4,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 34,
+        "depth": 5,
+        "chosen": 10,
+        "correct": false,
+        "visits": [
+          4,
+          0,
+          9,
+          0,
+          1,
+          1,
+          0,
+          0,
+          18,
+          8,
+          86
+        ]
+      },
+      {
+        "index": 35,
+        "depth": 5,
+        "chosen": 10,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 36,
+        "depth": 5,
+        "chosen": 7,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 37,
+        "depth": 5,
+        "chosen": 4,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 38,
+        "depth": 5,
+        "chosen": 2,
+        "correct": false,
+        "visits": [
+          10,
+          0,
+          62,
+          34,
+          1,
+          3,
+          2,
+          0,
+          0,
+          1,
+          0,
+          0,
+          14
+        ]
+      },
+      {
+        "index": 39,
+        "depth": 5,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 40,
+        "depth": 5,
+        "chosen": 6,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 41,
+        "depth": 5,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 42,
+        "depth": 5,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          0,
+          127
+        ]
+      },
+      {
+        "index": 43,
+        "depth": 5,
+        "chosen": 4,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          127
+        ]
+      },
+      {
+        "index": 44,
+        "depth": 5,
+        "chosen": 4,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 45,
+        "depth": 5,
+        "chosen": 6,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 46,
+        "depth": 5,
+        "chosen": 2,
+        "correct": false,
+        "visits": [
+          41,
+          8,
+          76,
+          2
+        ]
+      },
+      {
+        "index": 47,
+        "depth": 5,
+        "chosen": 10,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "suite": "diagnostic",
+    "solver": false,
+    "correct": 63,
+    "total": 96,
+    "solved_wins": 0,
+    "solved_outside_test_horizon": 0,
+    "rows": [
+      {
+        "index": 0,
+        "depth": 3,
+        "chosen": 2,
+        "correct": true,
+        "visits": [
+          3,
+          49,
+          71,
+          4
+        ]
+      },
+      {
+        "index": 1,
+        "depth": 3,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          50,
+          61,
+          15,
+          1
+        ]
+      },
+      {
+        "index": 2,
+        "depth": 3,
+        "chosen": 9,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          24,
+          0,
+          0,
+          5,
+          5,
+          48,
+          45
+        ]
+      },
+      {
+        "index": 3,
+        "depth": 3,
+        "chosen": 12,
+        "correct": true,
+        "visits": [
+          2,
+          5,
+          1,
+          0,
+          0,
+          0,
+          4,
+          6,
+          12,
+          0,
+          0,
+          0,
+          97,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 4,
+        "depth": 3,
+        "chosen": 6,
+        "correct": true,
+        "visits": [
+          3,
+          4,
+          0,
+          3,
+          0,
+          0,
+          116,
+          1
+        ]
+      },
+      {
+        "index": 5,
+        "depth": 3,
+        "chosen": 13,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          117,
+          7
+        ]
+      },
+      {
+        "index": 6,
+        "depth": 3,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          4,
+          123
+        ]
+      },
+      {
+        "index": 7,
+        "depth": 3,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          107,
+          1,
+          1,
+          10,
+          2,
+          1,
+          0,
+          1,
+          1,
+          3
+        ]
+      },
+      {
+        "index": 8,
+        "depth": 3,
+        "chosen": 9,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          2,
+          0,
+          1,
+          0,
+          14,
+          0,
+          6,
+          104
+        ]
+      },
+      {
+        "index": 9,
+        "depth": 3,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          119,
+          8
+        ]
+      },
+      {
+        "index": 10,
+        "depth": 3,
+        "chosen": 13,
+        "correct": true,
+        "visits": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          119,
+          0,
+          0,
+          6
+        ]
+      },
+      {
+        "index": 11,
+        "depth": 3,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          4,
+          87,
+          5,
+          0,
+          3,
+          9,
+          3,
+          5,
+          1,
+          7,
+          3
+        ]
+      },
+      {
+        "index": 12,
+        "depth": 3,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          78,
+          26,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          20
+        ]
+      },
+      {
+        "index": 13,
+        "depth": 3,
+        "chosen": 12,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          1,
+          0,
+          0,
+          91,
+          32
+        ]
+      },
+      {
+        "index": 14,
+        "depth": 3,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          8,
+          108,
+          0,
+          2,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "index": 15,
+        "depth": 3,
+        "chosen": 6,
+        "correct": true,
+        "visits": [
+          5,
+          1,
+          6,
+          2,
+          0,
+          0,
+          106,
+          0,
+          7
+        ]
+      },
+      {
+        "index": 16,
+        "depth": 3,
+        "chosen": 2,
+        "correct": true,
+        "visits": [
+          1,
+          2,
+          111,
+          13
+        ]
+      },
+      {
+        "index": 17,
+        "depth": 3,
+        "chosen": 6,
+        "correct": true,
+        "visits": [
+          15,
+          1,
+          1,
+          1,
+          4,
+          0,
+          76,
+          0,
+          29
+        ]
+      },
+      {
+        "index": 18,
+        "depth": 3,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          108,
+          19,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 19,
+        "depth": 3,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          0,
+          121,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          3,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 20,
+        "depth": 3,
+        "chosen": 6,
+        "correct": true,
+        "visits": [
+          1,
+          45,
+          0,
+          0,
+          0,
+          1,
+          69,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          8
+        ]
+      },
+      {
+        "index": 21,
+        "depth": 3,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          80,
+          43,
+          4
+        ]
+      },
+      {
+        "index": 22,
+        "depth": 3,
+        "chosen": 11,
+        "correct": true,
+        "visits": [
+          2,
+          0,
+          0,
+          0,
+          1,
+          2,
+          0,
+          1,
+          1,
+          0,
+          0,
+          111,
+          2,
+          0,
+          5,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 23,
+        "depth": 3,
+        "chosen": 3,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          0,
+          119,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      },
+      {
+        "index": 24,
+        "depth": 3,
+        "chosen": 4,
+        "correct": true,
+        "visits": [
+          6,
+          9,
+          0,
+          6,
+          63,
+          1,
+          5,
+          5,
+          1,
+          1,
+          0,
+          14,
+          16
+        ]
+      },
+      {
+        "index": 25,
+        "depth": 3,
+        "chosen": 2,
+        "correct": true,
+        "visits": [
+          8,
+          15,
+          103,
+          1
+        ]
+      },
+      {
+        "index": 26,
+        "depth": 3,
+        "chosen": 7,
+        "correct": false,
+        "visits": [
+          23,
+          5,
+          3,
+          20,
+          3,
+          2,
+          13,
+          41,
+          17
+        ]
+      },
+      {
+        "index": 27,
+        "depth": 3,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          116,
+          11
+        ]
+      },
+      {
+        "index": 28,
+        "depth": 3,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          65,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          44,
+          0,
+          2,
+          5,
+          4,
+          0,
+          0,
+          0,
+          0,
+          3,
+          2
+        ]
+      },
+      {
+        "index": 29,
+        "depth": 3,
+        "chosen": 2,
+        "correct": true,
+        "visits": [
+          1,
+          1,
+          73,
+          4,
+          11,
+          14,
+          9,
+          4,
+          10
+        ]
+      },
+      {
+        "index": 30,
+        "depth": 3,
+        "chosen": 6,
+        "correct": false,
+        "visits": [
+          2,
+          0,
+          23,
+          0,
+          0,
+          0,
+          57,
+          0,
+          0,
+          33,
+          4,
+          2,
+          1,
+          1,
+          4
+        ]
+      },
+      {
+        "index": 31,
+        "depth": 3,
+        "chosen": 3,
+        "correct": false,
+        "visits": [
+          0,
+          6,
+          4,
+          90,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          17,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 32,
+        "depth": 3,
+        "chosen": 14,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          7,
+          1,
+          0,
+          93,
+          26
+        ]
+      },
+      {
+        "index": 33,
+        "depth": 3,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          108,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          9
+        ]
+      },
+      {
+        "index": 34,
+        "depth": 3,
+        "chosen": 4,
+        "correct": true,
+        "visits": [
+          11,
+          0,
+          4,
+          0,
+          86,
+          20,
+          1,
+          0,
+          5
+        ]
+      },
+      {
+        "index": 35,
+        "depth": 3,
+        "chosen": 15,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          111,
+          5,
+          3,
+          0,
+          0,
+          0,
+          0,
+          5,
+          3
+        ]
+      },
+      {
+        "index": 36,
+        "depth": 3,
+        "chosen": 9,
+        "correct": false,
+        "visits": [
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          29,
+          4,
+          2,
+          71
+        ]
+      },
+      {
+        "index": 37,
+        "depth": 3,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          108,
+          19
+        ]
+      },
+      {
+        "index": 38,
+        "depth": 3,
+        "chosen": 7,
+        "correct": false,
+        "visits": [
+          2,
+          4,
+          0,
+          5,
+          0,
+          1,
+          0,
+          108,
+          0,
+          5,
+          2
+        ]
+      },
+      {
+        "index": 39,
+        "depth": 3,
+        "chosen": 2,
+        "correct": true,
+        "visits": [
+          3,
+          3,
+          121
+        ]
+      },
+      {
+        "index": 40,
+        "depth": 3,
+        "chosen": 8,
+        "correct": true,
+        "visits": [
+          5,
+          0,
+          0,
+          0,
+          3,
+          6,
+          0,
+          0,
+          93,
+          0,
+          12,
+          6,
+          0,
+          0,
+          2
+        ]
+      },
+      {
+        "index": 41,
+        "depth": 3,
+        "chosen": 4,
+        "correct": true,
+        "visits": [
+          15,
+          11,
+          7,
+          9,
+          41,
+          2,
+          13,
+          13,
+          16
+        ]
+      },
+      {
+        "index": 42,
+        "depth": 3,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          5,
+          121,
+          0,
+          1
+        ]
+      },
+      {
+        "index": 43,
+        "depth": 3,
+        "chosen": 10,
+        "correct": true,
+        "visits": [
+          5,
+          9,
+          0,
+          1,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          110
+        ]
+      },
+      {
+        "index": 44,
+        "depth": 3,
+        "chosen": 18,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          39,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16,
+          0,
+          0,
+          72
+        ]
+      },
+      {
+        "index": 45,
+        "depth": 3,
+        "chosen": 9,
+        "correct": false,
+        "visits": [
+          16,
+          2,
+          7,
+          7,
+          0,
+          3,
+          6,
+          2,
+          22,
+          34,
+          28
+        ]
+      },
+      {
+        "index": 46,
+        "depth": 3,
+        "chosen": 8,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          6,
+          4,
+          6,
+          0,
+          7,
+          5,
+          85,
+          0,
+          0,
+          2,
+          3,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 47,
+        "depth": 3,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          111,
+          4,
+          1,
+          1,
+          0,
+          1,
+          4,
+          1,
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "index": 48,
+        "depth": 5,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          20,
+          72,
+          0,
+          0,
+          0,
+          0,
+          21,
+          0,
+          0,
+          0,
+          14
+        ]
+      },
+      {
+        "index": 49,
+        "depth": 5,
+        "chosen": 8,
+        "correct": false,
+        "visits": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          16,
+          0,
+          90,
+          5,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          14
+        ]
+      },
+      {
+        "index": 50,
+        "depth": 5,
+        "chosen": 9,
+        "correct": false,
+        "visits": [
+          4,
+          2,
+          8,
+          0,
+          10,
+          27,
+          23,
+          4,
+          5,
+          32,
+          12
+        ]
+      },
+      {
+        "index": 51,
+        "depth": 5,
+        "chosen": 9,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          20,
+          72,
+          33
+        ]
+      },
+      {
+        "index": 52,
+        "depth": 5,
+        "chosen": 3,
+        "correct": true,
+        "visits": [
+          34,
+          6,
+          0,
+          62,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          19
+        ]
+      },
+      {
+        "index": 53,
+        "depth": 5,
+        "chosen": 6,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          1,
+          4,
+          5,
+          0,
+          114,
+          1,
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      },
+      {
+        "index": 54,
+        "depth": 5,
+        "chosen": 3,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          113,
+          0,
+          5,
+          0,
+          0,
+          0,
+          4,
+          3,
+          2,
+          0
+        ]
+      },
+      {
+        "index": 55,
+        "depth": 5,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          68,
+          0,
+          32,
+          27
+        ]
+      },
+      {
+        "index": 56,
+        "depth": 5,
+        "chosen": 5,
+        "correct": true,
+        "visits": [
+          11,
+          0,
+          0,
+          0,
+          0,
+          90,
+          0,
+          0,
+          0,
+          8,
+          18
+        ]
+      },
+      {
+        "index": 57,
+        "depth": 5,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          3,
+          100,
+          2,
+          18,
+          1,
+          3
+        ]
+      },
+      {
+        "index": 58,
+        "depth": 5,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          114,
+          6,
+          5,
+          2
+        ]
+      },
+      {
+        "index": 59,
+        "depth": 5,
+        "chosen": 3,
+        "correct": true,
+        "visits": [
+          11,
+          9,
+          2,
+          39,
+          13,
+          8,
+          4,
+          16,
+          25
+        ]
+      },
+      {
+        "index": 60,
+        "depth": 5,
+        "chosen": 10,
+        "correct": true,
+        "visits": [
+          4,
+          2,
+          0,
+          3,
+          0,
+          0,
+          4,
+          0,
+          2,
+          2,
+          110
+        ]
+      },
+      {
+        "index": 61,
+        "depth": 5,
+        "chosen": 4,
+        "correct": true,
+        "visits": [
+          19,
+          1,
+          4,
+          1,
+          80,
+          13,
+          4,
+          0,
+          5
+        ]
+      },
+      {
+        "index": 62,
+        "depth": 5,
+        "chosen": 8,
+        "correct": true,
+        "visits": [
+          2,
+          0,
+          7,
+          0,
+          0,
+          2,
+          0,
+          13,
+          94,
+          5,
+          4
+        ]
+      },
+      {
+        "index": 63,
+        "depth": 5,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          43,
+          20,
+          0,
+          32,
+          0,
+          0,
+          15,
+          0,
+          0,
+          0,
+          0,
+          17,
+          0
+        ]
+      },
+      {
+        "index": 64,
+        "depth": 5,
+        "chosen": 1,
+        "correct": false,
+        "visits": [
+          13,
+          90,
+          6,
+          0,
+          3,
+          0,
+          0,
+          2,
+          0,
+          6,
+          7
+        ]
+      },
+      {
+        "index": 65,
+        "depth": 5,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          50,
+          6,
+          1,
+          1,
+          16,
+          27,
+          3,
+          1,
+          22
+        ]
+      },
+      {
+        "index": 66,
+        "depth": 5,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          82,
+          45
+        ]
+      },
+      {
+        "index": 67,
+        "depth": 5,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          110,
+          17
+        ]
+      },
+      {
+        "index": 68,
+        "depth": 5,
+        "chosen": 8,
+        "correct": false,
+        "visits": [
+          22,
+          4,
+          0,
+          0,
+          14,
+          3,
+          0,
+          1,
+          47,
+          32,
+          4
+        ]
+      },
+      {
+        "index": 69,
+        "depth": 5,
+        "chosen": 3,
+        "correct": true,
+        "visits": [
+          3,
+          45,
+          31,
+          48
+        ]
+      },
+      {
+        "index": 70,
+        "depth": 5,
+        "chosen": 4,
+        "correct": false,
+        "visits": [
+          1,
+          3,
+          0,
+          6,
+          81,
+          7,
+          7,
+          0,
+          4,
+          10,
+          8
+        ]
+      },
+      {
+        "index": 71,
+        "depth": 5,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          2,
+          119,
+          1,
+          5
+        ]
+      },
+      {
+        "index": 72,
+        "depth": 5,
+        "chosen": 11,
+        "correct": true,
+        "visits": [
+          12,
+          12,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          67,
+          32
+        ]
+      },
+      {
+        "index": 73,
+        "depth": 5,
+        "chosen": 2,
+        "correct": false,
+        "visits": [
+          24,
+          12,
+          58,
+          33
+        ]
+      },
+      {
+        "index": 74,
+        "depth": 5,
+        "chosen": 2,
+        "correct": true,
+        "visits": [
+          20,
+          4,
+          72,
+          8,
+          4,
+          6,
+          4,
+          5,
+          4
+        ]
+      },
+      {
+        "index": 75,
+        "depth": 5,
+        "chosen": 7,
+        "correct": true,
+        "visits": [
+          4,
+          9,
+          1,
+          1,
+          5,
+          8,
+          2,
+          65,
+          9,
+          6,
+          17
+        ]
+      },
+      {
+        "index": 76,
+        "depth": 5,
+        "chosen": 17,
+        "correct": true,
+        "visits": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          2,
+          122,
+          0
+        ]
+      },
+      {
+        "index": 77,
+        "depth": 5,
+        "chosen": 6,
+        "correct": false,
+        "visits": [
+          15,
+          1,
+          1,
+          1,
+          1,
+          1,
+          44,
+          24,
+          5,
+          4,
+          30
+        ]
+      },
+      {
+        "index": 78,
+        "depth": 5,
+        "chosen": 10,
+        "correct": false,
+        "visits": [
+          2,
+          0,
+          0,
+          0,
+          4,
+          2,
+          4,
+          0,
+          0,
+          0,
+          109,
+          0,
+          1,
+          4,
+          1
+        ]
+      },
+      {
+        "index": 79,
+        "depth": 5,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          29,
+          80,
+          18
+        ]
+      },
+      {
+        "index": 80,
+        "depth": 5,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          2,
+          91,
+          0,
+          7,
+          0,
+          2,
+          0,
+          0,
+          21,
+          2,
+          2
+        ]
+      },
+      {
+        "index": 81,
+        "depth": 5,
+        "chosen": 4,
+        "correct": true,
+        "visits": [
+          5,
+          0,
+          1,
+          0,
+          83,
+          0,
+          25,
+          6,
+          0,
+          7,
+          0
+        ]
+      },
+      {
+        "index": 82,
+        "depth": 5,
+        "chosen": 10,
+        "correct": true,
+        "visits": [
+          18,
+          3,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          103
+        ]
+      },
+      {
+        "index": 83,
+        "depth": 5,
+        "chosen": 3,
+        "correct": true,
+        "visits": [
+          34,
+          12,
+          16,
+          44,
+          21
+        ]
+      },
+      {
+        "index": 84,
+        "depth": 5,
+        "chosen": 8,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          1,
+          0,
+          3,
+          4,
+          4,
+          4,
+          111
+        ]
+      },
+      {
+        "index": 85,
+        "depth": 5,
+        "chosen": 4,
+        "correct": false,
+        "visits": [
+          10,
+          23,
+          2,
+          9,
+          55,
+          3,
+          4,
+          1,
+          8,
+          4,
+          8
+        ]
+      },
+      {
+        "index": 86,
+        "depth": 5,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          71,
+          0,
+          0,
+          0,
+          0,
+          14,
+          0,
+          0,
+          9,
+          0,
+          0,
+          17,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16
+        ]
+      },
+      {
+        "index": 87,
+        "depth": 5,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          89,
+          35,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3
+        ]
+      },
+      {
+        "index": 88,
+        "depth": 5,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          111,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0,
+          9,
+          1,
+          0,
+          2
+        ]
+      },
+      {
+        "index": 89,
+        "depth": 5,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          76,
+          45,
+          1,
+          1,
+          0,
+          4
+        ]
+      },
+      {
+        "index": 90,
+        "depth": 5,
+        "chosen": 5,
+        "correct": false,
+        "visits": [
+          2,
+          2,
+          0,
+          1,
+          1,
+          104,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          13,
+          1,
+          1
+        ]
+      },
+      {
+        "index": 91,
+        "depth": 5,
+        "chosen": 1,
+        "correct": false,
+        "visits": [
+          23,
+          53,
+          51
+        ]
+      },
+      {
+        "index": 92,
+        "depth": 5,
+        "chosen": 4,
+        "correct": false,
+        "visits": [
+          23,
+          50,
+          1,
+          0,
+          53
+        ]
+      },
+      {
+        "index": 93,
+        "depth": 5,
+        "chosen": 1,
+        "correct": false,
+        "visits": [
+          4,
+          50,
+          2,
+          0,
+          3,
+          1,
+          32,
+          35
+        ]
+      },
+      {
+        "index": 94,
+        "depth": 5,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          93,
+          13,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          16
+        ]
+      },
+      {
+        "index": 95,
+        "depth": 5,
+        "chosen": 2,
+        "correct": true,
+        "visits": [
+          12,
+          2,
+          77,
+          0,
+          0,
+          9,
+          1,
+          4,
+          12,
+          5,
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "suite": "diagnostic",
+    "solver": true,
+    "correct": 65,
+    "total": 96,
+    "solved_wins": 72,
+    "solved_outside_test_horizon": 11,
+    "rows": [
+      {
+        "index": 0,
+        "depth": 3,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          0,
+          127,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 1,
+        "depth": 3,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          0,
+          127,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 2,
+        "depth": 3,
+        "chosen": 9,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0
+        ]
+      },
+      {
+        "index": 3,
+        "depth": 3,
+        "chosen": 12,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 4,
+        "depth": 3,
+        "chosen": 6,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0
+        ]
+      },
+      {
+        "index": 5,
+        "depth": 3,
+        "chosen": 13,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0
+        ]
+      },
+      {
+        "index": 6,
+        "depth": 3,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          0,
+          127
+        ]
+      },
+      {
+        "index": 7,
+        "depth": 3,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 8,
+        "depth": 3,
+        "chosen": 9,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127
+        ]
+      },
+      {
+        "index": 9,
+        "depth": 3,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          127,
+          0
+        ]
+      },
+      {
+        "index": 10,
+        "depth": 3,
+        "chosen": 13,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 11,
+        "depth": 3,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 12,
+        "depth": 3,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          70,
+          28,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          26
+        ]
+      },
+      {
+        "index": 13,
+        "depth": 3,
+        "chosen": 12,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0
+        ]
+      },
+      {
+        "index": 14,
+        "depth": 3,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 15,
+        "depth": 3,
+        "chosen": 6,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 16,
+        "depth": 3,
+        "chosen": 2,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          127,
+          0
+        ]
+      },
+      {
+        "index": 17,
+        "depth": 3,
+        "chosen": 6,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 18,
+        "depth": 3,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 19,
+        "depth": 3,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 20,
+        "depth": 3,
+        "chosen": 6,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 21,
+        "depth": 3,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          127,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 22,
+        "depth": 3,
+        "chosen": 11,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 23,
+        "depth": 3,
+        "chosen": 3,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 24,
+        "depth": 3,
+        "chosen": 4,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 25,
+        "depth": 3,
+        "chosen": 2,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          127,
+          0
+        ]
+      },
+      {
+        "index": 26,
+        "depth": 3,
+        "chosen": 7,
+        "correct": false,
+        "visits": [
+          29,
+          7,
+          4,
+          18,
+          3,
+          2,
+          12,
+          32,
+          20
+        ]
+      },
+      {
+        "index": 27,
+        "depth": 3,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          127,
+          0
+        ]
+      },
+      {
+        "index": 28,
+        "depth": 3,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 29,
+        "depth": 3,
+        "chosen": 2,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 30,
+        "depth": 3,
+        "chosen": 9,
+        "correct": false,
+        "visits": [
+          2,
+          0,
+          23,
+          8,
+          0,
+          0,
+          33,
+          1,
+          0,
+          47,
+          4,
+          2,
+          1,
+          2,
+          4
+        ]
+      },
+      {
+        "index": 31,
+        "depth": 3,
+        "chosen": 3,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 32,
+        "depth": 3,
+        "chosen": 4,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 33,
+        "depth": 3,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 34,
+        "depth": 3,
+        "chosen": 4,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 35,
+        "depth": 3,
+        "chosen": 15,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 36,
+        "depth": 3,
+        "chosen": 6,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 37,
+        "depth": 3,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          127,
+          0
+        ]
+      },
+      {
+        "index": 38,
+        "depth": 3,
+        "chosen": 7,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 39,
+        "depth": 3,
+        "chosen": 2,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          127
+        ]
+      },
+      {
+        "index": 40,
+        "depth": 3,
+        "chosen": 8,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 41,
+        "depth": 3,
+        "chosen": 4,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 42,
+        "depth": 3,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          0,
+          127,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 43,
+        "depth": 3,
+        "chosen": 10,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127
+        ]
+      },
+      {
+        "index": 44,
+        "depth": 3,
+        "chosen": 18,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127
+        ]
+      },
+      {
+        "index": 45,
+        "depth": 3,
+        "chosen": 9,
+        "correct": false,
+        "visits": [
+          17,
+          2,
+          7,
+          8,
+          0,
+          3,
+          6,
+          2,
+          18,
+          35,
+          29
+        ]
+      },
+      {
+        "index": 46,
+        "depth": 3,
+        "chosen": 8,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 47,
+        "depth": 3,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 48,
+        "depth": 5,
+        "chosen": 6,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 49,
+        "depth": 5,
+        "chosen": 8,
+        "correct": false,
+        "visits": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          18,
+          0,
+          91,
+          5,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11
+        ]
+      },
+      {
+        "index": 50,
+        "depth": 5,
+        "chosen": 5,
+        "correct": false,
+        "visits": [
+          7,
+          2,
+          8,
+          0,
+          11,
+          27,
+          21,
+          5,
+          6,
+          27,
+          13
+        ]
+      },
+      {
+        "index": 51,
+        "depth": 5,
+        "chosen": 9,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0
+        ]
+      },
+      {
+        "index": 52,
+        "depth": 5,
+        "chosen": 3,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 53,
+        "depth": 5,
+        "chosen": 6,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 54,
+        "depth": 5,
+        "chosen": 3,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 55,
+        "depth": 5,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          74,
+          0,
+          28,
+          25
+        ]
+      },
+      {
+        "index": 56,
+        "depth": 5,
+        "chosen": 5,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 57,
+        "depth": 5,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          0,
+          127,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 58,
+        "depth": 5,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          127,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 59,
+        "depth": 5,
+        "chosen": 8,
+        "correct": false,
+        "visits": [
+          12,
+          10,
+          2,
+          26,
+          13,
+          9,
+          4,
+          21,
+          30
+        ]
+      },
+      {
+        "index": 60,
+        "depth": 5,
+        "chosen": 10,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127
+        ]
+      },
+      {
+        "index": 61,
+        "depth": 5,
+        "chosen": 4,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 62,
+        "depth": 5,
+        "chosen": 8,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 63,
+        "depth": 5,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          51,
+          21,
+          0,
+          20,
+          0,
+          0,
+          17,
+          0,
+          0,
+          0,
+          0,
+          18,
+          0
+        ]
+      },
+      {
+        "index": 64,
+        "depth": 5,
+        "chosen": 1,
+        "correct": false,
+        "visits": [
+          13,
+          90,
+          6,
+          0,
+          3,
+          0,
+          0,
+          2,
+          0,
+          6,
+          7
+        ]
+      },
+      {
+        "index": 65,
+        "depth": 5,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          50,
+          12,
+          1,
+          1,
+          14,
+          23,
+          3,
+          1,
+          22
+        ]
+      },
+      {
+        "index": 66,
+        "depth": 5,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          0,
+          127
+        ]
+      },
+      {
+        "index": 67,
+        "depth": 5,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          127,
+          0
+        ]
+      },
+      {
+        "index": 68,
+        "depth": 5,
+        "chosen": 8,
+        "correct": false,
+        "visits": [
+          31,
+          4,
+          0,
+          0,
+          15,
+          3,
+          0,
+          1,
+          34,
+          34,
+          5
+        ]
+      },
+      {
+        "index": 69,
+        "depth": 5,
+        "chosen": 3,
+        "correct": true,
+        "visits": [
+          3,
+          42,
+          31,
+          51
+        ]
+      },
+      {
+        "index": 70,
+        "depth": 5,
+        "chosen": 1,
+        "correct": false,
+        "visits": [
+          1,
+          42,
+          0,
+          7,
+          35,
+          7,
+          7,
+          0,
+          5,
+          13,
+          10
+        ]
+      },
+      {
+        "index": 71,
+        "depth": 5,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          0,
+          127,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 72,
+        "depth": 5,
+        "chosen": 11,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0
+        ]
+      },
+      {
+        "index": 73,
+        "depth": 5,
+        "chosen": 2,
+        "correct": false,
+        "visits": [
+          24,
+          12,
+          60,
+          31
+        ]
+      },
+      {
+        "index": 74,
+        "depth": 5,
+        "chosen": 2,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 75,
+        "depth": 5,
+        "chosen": 7,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 76,
+        "depth": 5,
+        "chosen": 17,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0
+        ]
+      },
+      {
+        "index": 77,
+        "depth": 5,
+        "chosen": 6,
+        "correct": false,
+        "visits": [
+          15,
+          1,
+          1,
+          1,
+          1,
+          1,
+          65,
+          21,
+          5,
+          3,
+          13
+        ]
+      },
+      {
+        "index": 78,
+        "depth": 5,
+        "chosen": 10,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 79,
+        "depth": 5,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          0,
+          127,
+          0
+        ]
+      },
+      {
+        "index": 80,
+        "depth": 5,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 81,
+        "depth": 5,
+        "chosen": 4,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 82,
+        "depth": 5,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          46,
+          4,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          27,
+          0,
+          46
+        ]
+      },
+      {
+        "index": 83,
+        "depth": 5,
+        "chosen": 3,
+        "correct": true,
+        "visits": [
+          34,
+          12,
+          16,
+          44,
+          21
+        ]
+      },
+      {
+        "index": 84,
+        "depth": 5,
+        "chosen": 8,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127
+        ]
+      },
+      {
+        "index": 85,
+        "depth": 5,
+        "chosen": 4,
+        "correct": false,
+        "visits": [
+          11,
+          31,
+          3,
+          9,
+          40,
+          3,
+          6,
+          1,
+          9,
+          5,
+          9
+        ]
+      },
+      {
+        "index": 86,
+        "depth": 5,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          67,
+          0,
+          0,
+          0,
+          0,
+          16,
+          0,
+          0,
+          12,
+          0,
+          0,
+          18,
+          0,
+          0,
+          0,
+          0,
+          0,
+          14
+        ]
+      },
+      {
+        "index": 87,
+        "depth": 5,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 88,
+        "depth": 5,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 89,
+        "depth": 5,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          0,
+          127,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 90,
+        "depth": 5,
+        "chosen": 5,
+        "correct": false,
+        "visits": [
+          2,
+          3,
+          0,
+          1,
+          1,
+          99,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          17,
+          1,
+          1
+        ]
+      },
+      {
+        "index": 91,
+        "depth": 5,
+        "chosen": 2,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          127
+        ]
+      },
+      {
+        "index": 92,
+        "depth": 5,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          35,
+          65,
+          1,
+          1,
+          25
+        ]
+      },
+      {
+        "index": 93,
+        "depth": 5,
+        "chosen": 7,
+        "correct": false,
+        "visits": [
+          13,
+          29,
+          2,
+          0,
+          3,
+          1,
+          33,
+          46
+        ]
+      },
+      {
+        "index": 94,
+        "depth": 5,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          58,
+          37,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          27
+        ]
+      },
+      {
+        "index": 95,
+        "depth": 5,
+        "chosen": 2,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "suite": "confirmation",
+    "solver": false,
+    "correct": 46,
+    "total": 96,
+    "solved_wins": 0,
+    "solved_outside_test_horizon": 0,
+    "rows": [
+      {
+        "index": 0,
+        "depth": 3,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          2,
+          113,
+          2,
+          3,
+          1,
+          6
+        ]
+      },
+      {
+        "index": 1,
+        "depth": 3,
+        "chosen": 3,
+        "correct": true,
+        "visits": [
+          10,
+          17,
+          9,
+          91
+        ]
+      },
+      {
+        "index": 2,
+        "depth": 3,
+        "chosen": 5,
+        "correct": false,
+        "visits": [
+          1,
+          19,
+          1,
+          2,
+          1,
+          28,
+          24,
+          1,
+          0,
+          1,
+          0,
+          18,
+          27,
+          1,
+          3
+        ]
+      },
+      {
+        "index": 3,
+        "depth": 3,
+        "chosen": 2,
+        "correct": true,
+        "visits": [
+          2,
+          2,
+          89,
+          3,
+          1,
+          5,
+          10,
+          2,
+          2,
+          2,
+          1,
+          1,
+          3,
+          1,
+          3
+        ]
+      },
+      {
+        "index": 4,
+        "depth": 3,
+        "chosen": 4,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          113,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11,
+          2
+        ]
+      },
+      {
+        "index": 5,
+        "depth": 3,
+        "chosen": 3,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          69,
+          2,
+          0,
+          0,
+          0,
+          29,
+          0,
+          0,
+          0,
+          0,
+          18,
+          9
+        ]
+      },
+      {
+        "index": 6,
+        "depth": 3,
+        "chosen": 8,
+        "correct": false,
+        "visits": [
+          0,
+          3,
+          9,
+          9,
+          0,
+          0,
+          5,
+          0,
+          92,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9
+        ]
+      },
+      {
+        "index": 7,
+        "depth": 3,
+        "chosen": 16,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          3,
+          43,
+          80
+        ]
+      },
+      {
+        "index": 8,
+        "depth": 3,
+        "chosen": 22,
+        "correct": false,
+        "visits": [
+          0,
+          22,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          91,
+          0,
+          0,
+          12
+        ]
+      },
+      {
+        "index": 9,
+        "depth": 3,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          3,
+          85,
+          1,
+          4,
+          6,
+          3,
+          3,
+          3,
+          7,
+          9,
+          3
+        ]
+      },
+      {
+        "index": 10,
+        "depth": 3,
+        "chosen": 15,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          21,
+          0,
+          0,
+          1,
+          83,
+          0
+        ]
+      },
+      {
+        "index": 11,
+        "depth": 3,
+        "chosen": 14,
+        "correct": true,
+        "visits": [
+          1,
+          2,
+          1,
+          5,
+          7,
+          4,
+          1,
+          6,
+          0,
+          1,
+          1,
+          0,
+          1,
+          3,
+          88,
+          2,
+          1,
+          3
+        ]
+      },
+      {
+        "index": 12,
+        "depth": 3,
+        "chosen": 8,
+        "correct": false,
+        "visits": [
+          1,
+          0,
+          2,
+          3,
+          0,
+          0,
+          0,
+          2,
+          105,
+          0,
+          0,
+          4,
+          0,
+          1,
+          3,
+          6,
+          0
+        ]
+      },
+      {
+        "index": 13,
+        "depth": 3,
+        "chosen": 10,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          123,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "index": 14,
+        "depth": 3,
+        "chosen": 2,
+        "correct": true,
+        "visits": [
+          0,
+          6,
+          51,
+          23,
+          0,
+          0,
+          0,
+          3,
+          25,
+          19
+        ]
+      },
+      {
+        "index": 15,
+        "depth": 3,
+        "chosen": 2,
+        "correct": false,
+        "visits": [
+          4,
+          10,
+          77,
+          8,
+          6,
+          4,
+          3,
+          2,
+          4,
+          1,
+          8
+        ]
+      },
+      {
+        "index": 16,
+        "depth": 3,
+        "chosen": 5,
+        "correct": true,
+        "visits": [
+          8,
+          3,
+          1,
+          0,
+          0,
+          110,
+          2,
+          0,
+          3
+        ]
+      },
+      {
+        "index": 17,
+        "depth": 3,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          115,
+          12
+        ]
+      },
+      {
+        "index": 18,
+        "depth": 3,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          3,
+          120,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 19,
+        "depth": 3,
+        "chosen": 14,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          0,
+          7,
+          20,
+          14,
+          1,
+          2,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          81
+        ]
+      },
+      {
+        "index": 20,
+        "depth": 3,
+        "chosen": 4,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          0,
+          1,
+          116,
+          0,
+          1,
+          1,
+          1,
+          4,
+          3
+        ]
+      },
+      {
+        "index": 21,
+        "depth": 3,
+        "chosen": 9,
+        "correct": true,
+        "visits": [
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          119,
+          2
+        ]
+      },
+      {
+        "index": 22,
+        "depth": 3,
+        "chosen": 14,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          0,
+          1,
+          9,
+          0,
+          5,
+          47,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          64
+        ]
+      },
+      {
+        "index": 23,
+        "depth": 3,
+        "chosen": 4,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          13,
+          35,
+          45,
+          9,
+          9,
+          0,
+          1,
+          0,
+          0,
+          12,
+          0,
+          0,
+          3
+        ]
+      },
+      {
+        "index": 24,
+        "depth": 3,
+        "chosen": 3,
+        "correct": true,
+        "visits": [
+          2,
+          3,
+          1,
+          99,
+          9,
+          4,
+          2,
+          4,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "index": 25,
+        "depth": 3,
+        "chosen": 8,
+        "correct": true,
+        "visits": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          116,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      },
+      {
+        "index": 26,
+        "depth": 3,
+        "chosen": 7,
+        "correct": false,
+        "visits": [
+          15,
+          7,
+          5,
+          1,
+          0,
+          0,
+          1,
+          49,
+          24,
+          0,
+          25
+        ]
+      },
+      {
+        "index": 27,
+        "depth": 3,
+        "chosen": 6,
+        "correct": false,
+        "visits": [
+          3,
+          0,
+          3,
+          0,
+          0,
+          0,
+          109,
+          7,
+          0,
+          5,
+          0
+        ]
+      },
+      {
+        "index": 28,
+        "depth": 3,
+        "chosen": 3,
+        "correct": true,
+        "visits": [
+          15,
+          18,
+          4,
+          31,
+          15,
+          7,
+          9,
+          16,
+          12
+        ]
+      },
+      {
+        "index": 29,
+        "depth": 3,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          103,
+          5,
+          4,
+          1,
+          0,
+          4,
+          1,
+          0,
+          3,
+          6
+        ]
+      },
+      {
+        "index": 30,
+        "depth": 3,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          14,
+          113
+        ]
+      },
+      {
+        "index": 31,
+        "depth": 3,
+        "chosen": 1,
+        "correct": false,
+        "visits": [
+          9,
+          88,
+          6,
+          0,
+          0,
+          4,
+          14,
+          6
+        ]
+      },
+      {
+        "index": 32,
+        "depth": 3,
+        "chosen": 21,
+        "correct": true,
+        "visits": [
+          14,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          106
+        ]
+      },
+      {
+        "index": 33,
+        "depth": 3,
+        "chosen": 3,
+        "correct": true,
+        "visits": [
+          1,
+          2,
+          1,
+          123
+        ]
+      },
+      {
+        "index": 34,
+        "depth": 3,
+        "chosen": 9,
+        "correct": true,
+        "visits": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          7,
+          5,
+          111,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "index": 35,
+        "depth": 3,
+        "chosen": 10,
+        "correct": true,
+        "visits": [
+          2,
+          0,
+          14,
+          3,
+          0,
+          19,
+          20,
+          0,
+          28,
+          0,
+          41
+        ]
+      },
+      {
+        "index": 36,
+        "depth": 3,
+        "chosen": 4,
+        "correct": false,
+        "visits": [
+          4,
+          0,
+          0,
+          8,
+          89,
+          2,
+          1,
+          1,
+          18,
+          0,
+          4,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 37,
+        "depth": 3,
+        "chosen": 12,
+        "correct": true,
+        "visits": [
+          21,
+          16,
+          1,
+          6,
+          0,
+          6,
+          7,
+          0,
+          3,
+          0,
+          24,
+          11,
+          32,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 38,
+        "depth": 3,
+        "chosen": 1,
+        "correct": false,
+        "visits": [
+          13,
+          99,
+          1,
+          0,
+          0,
+          11,
+          0,
+          0,
+          1,
+          0,
+          2
+        ]
+      },
+      {
+        "index": 39,
+        "depth": 3,
+        "chosen": 6,
+        "correct": false,
+        "visits": [
+          2,
+          5,
+          3,
+          11,
+          13,
+          2,
+          35,
+          2,
+          32,
+          8,
+          14
+        ]
+      },
+      {
+        "index": 40,
+        "depth": 3,
+        "chosen": 1,
+        "correct": false,
+        "visits": [
+          0,
+          119,
+          4,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 41,
+        "depth": 3,
+        "chosen": 15,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          70,
+          53
+        ]
+      },
+      {
+        "index": 42,
+        "depth": 3,
+        "chosen": 4,
+        "correct": true,
+        "visits": [
+          4,
+          8,
+          5,
+          0,
+          102,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8
+        ]
+      },
+      {
+        "index": 43,
+        "depth": 3,
+        "chosen": 4,
+        "correct": false,
+        "visits": [
+          3,
+          3,
+          5,
+          2,
+          26,
+          3,
+          4,
+          24,
+          1,
+          4,
+          20,
+          8,
+          24
+        ]
+      },
+      {
+        "index": 44,
+        "depth": 3,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          122,
+          5
+        ]
+      },
+      {
+        "index": 45,
+        "depth": 3,
+        "chosen": 7,
+        "correct": true,
+        "visits": [
+          1,
+          2,
+          2,
+          2,
+          1,
+          1,
+          3,
+          115
+        ]
+      },
+      {
+        "index": 46,
+        "depth": 3,
+        "chosen": 4,
+        "correct": false,
+        "visits": [
+          1,
+          1,
+          0,
+          0,
+          114,
+          1,
+          1,
+          3,
+          1,
+          3,
+          2
+        ]
+      },
+      {
+        "index": 47,
+        "depth": 3,
+        "chosen": 23,
+        "correct": false,
+        "visits": [
+          0,
+          1,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          43,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          31,
+          0,
+          0,
+          0,
+          50,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 48,
+        "depth": 5,
+        "chosen": 1,
+        "correct": false,
+        "visits": [
+          15,
+          86,
+          6,
+          0,
+          0,
+          7,
+          3,
+          3,
+          0,
+          0,
+          7,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 49,
+        "depth": 5,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          29,
+          74,
+          5,
+          19
+        ]
+      },
+      {
+        "index": 50,
+        "depth": 5,
+        "chosen": 3,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          118,
+          2,
+          1,
+          1,
+          0,
+          5
+        ]
+      },
+      {
+        "index": 51,
+        "depth": 5,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          33,
+          1,
+          2,
+          1,
+          29,
+          32,
+          22,
+          1,
+          6
+        ]
+      },
+      {
+        "index": 52,
+        "depth": 5,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          113,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          9,
+          3
+        ]
+      },
+      {
+        "index": 53,
+        "depth": 5,
+        "chosen": 1,
+        "correct": false,
+        "visits": [
+          19,
+          29,
+          6,
+          0,
+          0,
+          2,
+          11,
+          8,
+          10,
+          1,
+          27,
+          7,
+          7
+        ]
+      },
+      {
+        "index": 54,
+        "depth": 5,
+        "chosen": 7,
+        "correct": false,
+        "visits": [
+          10,
+          0,
+          0,
+          0,
+          40,
+          8,
+          10,
+          59
+        ]
+      },
+      {
+        "index": 55,
+        "depth": 5,
+        "chosen": 12,
+        "correct": false,
+        "visits": [
+          17,
+          11,
+          7,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          34,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          19,
+          0,
+          18,
+          19,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 56,
+        "depth": 5,
+        "chosen": 6,
+        "correct": true,
+        "visits": [
+          7,
+          0,
+          2,
+          0,
+          16,
+          0,
+          83,
+          3,
+          9,
+          7,
+          0
+        ]
+      },
+      {
+        "index": 57,
+        "depth": 5,
+        "chosen": 4,
+        "correct": true,
+        "visits": [
+          15,
+          10,
+          9,
+          3,
+          48,
+          1,
+          10,
+          13,
+          5,
+          5,
+          8
+        ]
+      },
+      {
+        "index": 58,
+        "depth": 5,
+        "chosen": 1,
+        "correct": false,
+        "visits": [
+          26,
+          30,
+          0,
+          2,
+          21,
+          2,
+          3,
+          14,
+          29
+        ]
+      },
+      {
+        "index": 59,
+        "depth": 5,
+        "chosen": 10,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          7,
+          0,
+          1,
+          0,
+          0,
+          0,
+          3,
+          43,
+          73
+        ]
+      },
+      {
+        "index": 60,
+        "depth": 5,
+        "chosen": 10,
+        "correct": false,
+        "visits": [
+          36,
+          0,
+          0,
+          0,
+          0,
+          14,
+          0,
+          0,
+          0,
+          38,
+          39
+        ]
+      },
+      {
+        "index": 61,
+        "depth": 5,
+        "chosen": 5,
+        "correct": false,
+        "visits": [
+          11,
+          1,
+          7,
+          5,
+          12,
+          58,
+          8,
+          1,
+          4,
+          0,
+          4,
+          5,
+          11
+        ]
+      },
+      {
+        "index": 62,
+        "depth": 5,
+        "chosen": 9,
+        "correct": false,
+        "visits": [
+          41,
+          5,
+          0,
+          0,
+          3,
+          0,
+          6,
+          11,
+          15,
+          46
+        ]
+      },
+      {
+        "index": 63,
+        "depth": 5,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          99,
+          28
+        ]
+      },
+      {
+        "index": 64,
+        "depth": 5,
+        "chosen": 2,
+        "correct": true,
+        "visits": [
+          0,
+          4,
+          108,
+          2,
+          2,
+          0,
+          5,
+          1,
+          0,
+          4,
+          1
+        ]
+      },
+      {
+        "index": 65,
+        "depth": 5,
+        "chosen": 3,
+        "correct": false,
+        "visits": [
+          9,
+          8,
+          53,
+          57
+        ]
+      },
+      {
+        "index": 66,
+        "depth": 5,
+        "chosen": 7,
+        "correct": false,
+        "visits": [
+          38,
+          26,
+          3,
+          0,
+          2,
+          0,
+          2,
+          56
+        ]
+      },
+      {
+        "index": 67,
+        "depth": 5,
+        "chosen": 10,
+        "correct": true,
+        "visits": [
+          21,
+          7,
+          2,
+          2,
+          23,
+          1,
+          21,
+          22,
+          1,
+          0,
+          27
+        ]
+      },
+      {
+        "index": 68,
+        "depth": 5,
+        "chosen": 3,
+        "correct": true,
+        "visits": [
+          2,
+          2,
+          3,
+          104,
+          2,
+          3,
+          3,
+          4,
+          4
+        ]
+      },
+      {
+        "index": 69,
+        "depth": 5,
+        "chosen": 3,
+        "correct": false,
+        "visits": [
+          4,
+          15,
+          21,
+          87
+        ]
+      },
+      {
+        "index": 70,
+        "depth": 5,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          80,
+          0,
+          1,
+          0,
+          4,
+          0,
+          1,
+          4,
+          2,
+          0,
+          2,
+          33
+        ]
+      },
+      {
+        "index": 71,
+        "depth": 5,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          88,
+          7,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          21,
+          8
+        ]
+      },
+      {
+        "index": 72,
+        "depth": 5,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          111,
+          1,
+          0,
+          4,
+          3,
+          3,
+          1,
+          1,
+          3
+        ]
+      },
+      {
+        "index": 73,
+        "depth": 5,
+        "chosen": 4,
+        "correct": false,
+        "visits": [
+          10,
+          5,
+          27,
+          21,
+          28,
+          7,
+          4,
+          10,
+          15
+        ]
+      },
+      {
+        "index": 74,
+        "depth": 5,
+        "chosen": 4,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          0,
+          19,
+          45,
+          41,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          7,
+          9,
+          6
+        ]
+      },
+      {
+        "index": 75,
+        "depth": 5,
+        "chosen": 10,
+        "correct": true,
+        "visits": [
+          12,
+          7,
+          6,
+          7,
+          6,
+          6,
+          1,
+          1,
+          3,
+          9,
+          69
+        ]
+      },
+      {
+        "index": 76,
+        "depth": 5,
+        "chosen": 1,
+        "correct": false,
+        "visits": [
+          2,
+          45,
+          3,
+          16,
+          13,
+          28,
+          2,
+          4,
+          14
+        ]
+      },
+      {
+        "index": 77,
+        "depth": 5,
+        "chosen": 8,
+        "correct": true,
+        "visits": [
+          0,
+          3,
+          2,
+          2,
+          5,
+          0,
+          0,
+          33,
+          36,
+          13,
+          33
+        ]
+      },
+      {
+        "index": 78,
+        "depth": 5,
+        "chosen": 9,
+        "correct": false,
+        "visits": [
+          4,
+          2,
+          0,
+          6,
+          9,
+          3,
+          11,
+          0,
+          27,
+          65
+        ]
+      },
+      {
+        "index": 79,
+        "depth": 5,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          96,
+          12,
+          0,
+          0,
+          0,
+          8,
+          2,
+          5,
+          4
+        ]
+      },
+      {
+        "index": 80,
+        "depth": 5,
+        "chosen": 10,
+        "correct": false,
+        "visits": [
+          10,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          4,
+          55,
+          57
+        ]
+      },
+      {
+        "index": 81,
+        "depth": 5,
+        "chosen": 8,
+        "correct": true,
+        "visits": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          120,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      },
+      {
+        "index": 82,
+        "depth": 5,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          99,
+          1,
+          2,
+          25
+        ]
+      },
+      {
+        "index": 83,
+        "depth": 5,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          63,
+          37,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          4,
+          18,
+          3
+        ]
+      },
+      {
+        "index": 84,
+        "depth": 5,
+        "chosen": 15,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0,
+          0,
+          104,
+          7
+        ]
+      },
+      {
+        "index": 85,
+        "depth": 5,
+        "chosen": 10,
+        "correct": true,
+        "visits": [
+          6,
+          0,
+          12,
+          1,
+          5,
+          1,
+          0,
+          5,
+          4,
+          0,
+          93
+        ]
+      },
+      {
+        "index": 86,
+        "depth": 5,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          41,
+          75,
+          3,
+          3,
+          5
+        ]
+      },
+      {
+        "index": 87,
+        "depth": 5,
+        "chosen": 15,
+        "correct": true,
+        "visits": [
+          1,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          116,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 88,
+        "depth": 5,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          40,
+          47,
+          0,
+          40
+        ]
+      },
+      {
+        "index": 89,
+        "depth": 5,
+        "chosen": 7,
+        "correct": false,
+        "visits": [
+          4,
+          11,
+          11,
+          13,
+          13,
+          5,
+          9,
+          46,
+          15
+        ]
+      },
+      {
+        "index": 90,
+        "depth": 5,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          69,
+          58
+        ]
+      },
+      {
+        "index": 91,
+        "depth": 5,
+        "chosen": 4,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          0,
+          2,
+          91,
+          3,
+          0,
+          0,
+          0,
+          31
+        ]
+      },
+      {
+        "index": 92,
+        "depth": 5,
+        "chosen": 8,
+        "correct": false,
+        "visits": [
+          4,
+          3,
+          2,
+          1,
+          1,
+          12,
+          26,
+          0,
+          66,
+          12
+        ]
+      },
+      {
+        "index": 93,
+        "depth": 5,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          97,
+          30
+        ]
+      },
+      {
+        "index": 94,
+        "depth": 5,
+        "chosen": 1,
+        "correct": false,
+        "visits": [
+          8,
+          98,
+          2,
+          0,
+          0,
+          0,
+          0,
+          11,
+          3,
+          2,
+          3
+        ]
+      },
+      {
+        "index": 95,
+        "depth": 5,
+        "chosen": 2,
+        "correct": false,
+        "visits": [
+          2,
+          27,
+          58,
+          2,
+          2,
+          0,
+          5,
+          1,
+          2,
+          21,
+          1,
+          4,
+          0,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "suite": "confirmation",
+    "solver": true,
+    "correct": 48,
+    "total": 96,
+    "solved_wins": 67,
+    "solved_outside_test_horizon": 19,
+    "rows": [
+      {
+        "index": 0,
+        "depth": 3,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          0,
+          127,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 1,
+        "depth": 3,
+        "chosen": 3,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          127
+        ]
+      },
+      {
+        "index": 2,
+        "depth": 3,
+        "chosen": 8,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 3,
+        "depth": 3,
+        "chosen": 2,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 4,
+        "depth": 3,
+        "chosen": 4,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 5,
+        "depth": 3,
+        "chosen": 3,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 6,
+        "depth": 3,
+        "chosen": 8,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 7,
+        "depth": 3,
+        "chosen": 16,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127
+        ]
+      },
+      {
+        "index": 8,
+        "depth": 3,
+        "chosen": 22,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 9,
+        "depth": 3,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 10,
+        "depth": 3,
+        "chosen": 15,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0
+        ]
+      },
+      {
+        "index": 11,
+        "depth": 3,
+        "chosen": 14,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 12,
+        "depth": 3,
+        "chosen": 8,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 13,
+        "depth": 3,
+        "chosen": 10,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 14,
+        "depth": 3,
+        "chosen": 2,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 15,
+        "depth": 3,
+        "chosen": 6,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 16,
+        "depth": 3,
+        "chosen": 5,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 17,
+        "depth": 3,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          127,
+          0
+        ]
+      },
+      {
+        "index": 18,
+        "depth": 3,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 19,
+        "depth": 3,
+        "chosen": 14,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127
+        ]
+      },
+      {
+        "index": 20,
+        "depth": 3,
+        "chosen": 4,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 21,
+        "depth": 3,
+        "chosen": 9,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0
+        ]
+      },
+      {
+        "index": 22,
+        "depth": 3,
+        "chosen": 7,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 23,
+        "depth": 3,
+        "chosen": 4,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          12,
+          16,
+          55,
+          10,
+          12,
+          0,
+          1,
+          0,
+          0,
+          18,
+          0,
+          0,
+          3
+        ]
+      },
+      {
+        "index": 24,
+        "depth": 3,
+        "chosen": 3,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 25,
+        "depth": 3,
+        "chosen": 8,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 26,
+        "depth": 3,
+        "chosen": 7,
+        "correct": false,
+        "visits": [
+          16,
+          8,
+          5,
+          1,
+          0,
+          0,
+          1,
+          43,
+          25,
+          0,
+          28
+        ]
+      },
+      {
+        "index": 27,
+        "depth": 3,
+        "chosen": 6,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 28,
+        "depth": 3,
+        "chosen": 3,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 29,
+        "depth": 3,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 30,
+        "depth": 3,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          0,
+          127
+        ]
+      },
+      {
+        "index": 31,
+        "depth": 3,
+        "chosen": 1,
+        "correct": false,
+        "visits": [
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 32,
+        "depth": 3,
+        "chosen": 21,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127
+        ]
+      },
+      {
+        "index": 33,
+        "depth": 3,
+        "chosen": 3,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          127
+        ]
+      },
+      {
+        "index": 34,
+        "depth": 3,
+        "chosen": 9,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 35,
+        "depth": 3,
+        "chosen": 5,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 36,
+        "depth": 3,
+        "chosen": 4,
+        "correct": false,
+        "visits": [
+          4,
+          0,
+          0,
+          8,
+          70,
+          4,
+          1,
+          1,
+          34,
+          0,
+          5,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 37,
+        "depth": 3,
+        "chosen": 12,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 38,
+        "depth": 3,
+        "chosen": 1,
+        "correct": false,
+        "visits": [
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 39,
+        "depth": 3,
+        "chosen": 6,
+        "correct": false,
+        "visits": [
+          2,
+          5,
+          3,
+          11,
+          13,
+          2,
+          35,
+          2,
+          32,
+          8,
+          14
+        ]
+      },
+      {
+        "index": 40,
+        "depth": 3,
+        "chosen": 1,
+        "correct": false,
+        "visits": [
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 41,
+        "depth": 3,
+        "chosen": 15,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0
+        ]
+      },
+      {
+        "index": 42,
+        "depth": 3,
+        "chosen": 4,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 43,
+        "depth": 3,
+        "chosen": 4,
+        "correct": false,
+        "visits": [
+          2,
+          3,
+          5,
+          2,
+          26,
+          3,
+          4,
+          24,
+          1,
+          4,
+          21,
+          8,
+          24
+        ]
+      },
+      {
+        "index": 44,
+        "depth": 3,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          127,
+          0
+        ]
+      },
+      {
+        "index": 45,
+        "depth": 3,
+        "chosen": 7,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127
+        ]
+      },
+      {
+        "index": 46,
+        "depth": 3,
+        "chosen": 4,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 47,
+        "depth": 3,
+        "chosen": 23,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 48,
+        "depth": 5,
+        "chosen": 1,
+        "correct": false,
+        "visits": [
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 49,
+        "depth": 5,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          0,
+          127,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 50,
+        "depth": 5,
+        "chosen": 3,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 51,
+        "depth": 5,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          34,
+          1,
+          2,
+          1,
+          31,
+          34,
+          17,
+          1,
+          6
+        ]
+      },
+      {
+        "index": 52,
+        "depth": 5,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 53,
+        "depth": 5,
+        "chosen": 1,
+        "correct": false,
+        "visits": [
+          19,
+          29,
+          8,
+          0,
+          0,
+          2,
+          12,
+          8,
+          11,
+          1,
+          22,
+          7,
+          8
+        ]
+      },
+      {
+        "index": 54,
+        "depth": 5,
+        "chosen": 7,
+        "correct": false,
+        "visits": [
+          10,
+          0,
+          0,
+          0,
+          40,
+          8,
+          10,
+          59
+        ]
+      },
+      {
+        "index": 55,
+        "depth": 5,
+        "chosen": 19,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 56,
+        "depth": 5,
+        "chosen": 6,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 57,
+        "depth": 5,
+        "chosen": 4,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 58,
+        "depth": 5,
+        "chosen": 1,
+        "correct": false,
+        "visits": [
+          28,
+          30,
+          0,
+          2,
+          19,
+          2,
+          3,
+          14,
+          29
+        ]
+      },
+      {
+        "index": 59,
+        "depth": 5,
+        "chosen": 10,
+        "correct": false,
+        "visits": [
+          5,
+          0,
+          8,
+          0,
+          1,
+          0,
+          0,
+          0,
+          3,
+          44,
+          66
+        ]
+      },
+      {
+        "index": 60,
+        "depth": 5,
+        "chosen": 10,
+        "correct": false,
+        "visits": [
+          36,
+          0,
+          0,
+          0,
+          0,
+          14,
+          0,
+          0,
+          0,
+          38,
+          39
+        ]
+      },
+      {
+        "index": 61,
+        "depth": 5,
+        "chosen": 5,
+        "correct": false,
+        "visits": [
+          11,
+          4,
+          7,
+          6,
+          12,
+          33,
+          9,
+          15,
+          5,
+          0,
+          6,
+          7,
+          12
+        ]
+      },
+      {
+        "index": 62,
+        "depth": 5,
+        "chosen": 9,
+        "correct": false,
+        "visits": [
+          37,
+          5,
+          0,
+          0,
+          3,
+          0,
+          6,
+          11,
+          17,
+          48
+        ]
+      },
+      {
+        "index": 63,
+        "depth": 5,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          127,
+          0
+        ]
+      },
+      {
+        "index": 64,
+        "depth": 5,
+        "chosen": 2,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 65,
+        "depth": 5,
+        "chosen": 3,
+        "correct": false,
+        "visits": [
+          9,
+          8,
+          53,
+          57
+        ]
+      },
+      {
+        "index": 66,
+        "depth": 5,
+        "chosen": 7,
+        "correct": false,
+        "visits": [
+          38,
+          26,
+          3,
+          0,
+          2,
+          0,
+          2,
+          56
+        ]
+      },
+      {
+        "index": 67,
+        "depth": 5,
+        "chosen": 6,
+        "correct": false,
+        "visits": [
+          22,
+          10,
+          2,
+          2,
+          22,
+          1,
+          24,
+          23,
+          1,
+          0,
+          20
+        ]
+      },
+      {
+        "index": 68,
+        "depth": 5,
+        "chosen": 3,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 69,
+        "depth": 5,
+        "chosen": 2,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          127,
+          0
+        ]
+      },
+      {
+        "index": 70,
+        "depth": 5,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          80,
+          0,
+          1,
+          0,
+          4,
+          0,
+          1,
+          4,
+          2,
+          0,
+          2,
+          33
+        ]
+      },
+      {
+        "index": 71,
+        "depth": 5,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          83,
+          7,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          24,
+          8
+        ]
+      },
+      {
+        "index": 72,
+        "depth": 5,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 73,
+        "depth": 5,
+        "chosen": 4,
+        "correct": false,
+        "visits": [
+          13,
+          5,
+          23,
+          15,
+          25,
+          7,
+          13,
+          11,
+          15
+        ]
+      },
+      {
+        "index": 74,
+        "depth": 5,
+        "chosen": 4,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          0,
+          21,
+          45,
+          41,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          7,
+          7,
+          6
+        ]
+      },
+      {
+        "index": 75,
+        "depth": 5,
+        "chosen": 10,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127
+        ]
+      },
+      {
+        "index": 76,
+        "depth": 5,
+        "chosen": 1,
+        "correct": false,
+        "visits": [
+          2,
+          39,
+          3,
+          18,
+          15,
+          23,
+          2,
+          5,
+          20
+        ]
+      },
+      {
+        "index": 77,
+        "depth": 5,
+        "chosen": 7,
+        "correct": false,
+        "visits": [
+          0,
+          3,
+          2,
+          3,
+          5,
+          0,
+          0,
+          37,
+          25,
+          19,
+          33
+        ]
+      },
+      {
+        "index": 78,
+        "depth": 5,
+        "chosen": 9,
+        "correct": false,
+        "visits": [
+          6,
+          2,
+          0,
+          6,
+          15,
+          3,
+          12,
+          2,
+          30,
+          51
+        ]
+      },
+      {
+        "index": 79,
+        "depth": 5,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 80,
+        "depth": 5,
+        "chosen": 10,
+        "correct": false,
+        "visits": [
+          20,
+          0,
+          0,
+          0,
+          10,
+          1,
+          0,
+          0,
+          4,
+          45,
+          47
+        ]
+      },
+      {
+        "index": 81,
+        "depth": 5,
+        "chosen": 8,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 82,
+        "depth": 5,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          127,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 83,
+        "depth": 5,
+        "chosen": 0,
+        "correct": false,
+        "visits": [
+          63,
+          37,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          4,
+          18,
+          3
+        ]
+      },
+      {
+        "index": 84,
+        "depth": 5,
+        "chosen": 15,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0
+        ]
+      },
+      {
+        "index": 85,
+        "depth": 5,
+        "chosen": 10,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127
+        ]
+      },
+      {
+        "index": 86,
+        "depth": 5,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          0,
+          127,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 87,
+        "depth": 5,
+        "chosen": 15,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 88,
+        "depth": 5,
+        "chosen": 0,
+        "correct": true,
+        "visits": [
+          127,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 89,
+        "depth": 5,
+        "chosen": 3,
+        "correct": true,
+        "visits": [
+          0,
+          0,
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 90,
+        "depth": 5,
+        "chosen": 1,
+        "correct": false,
+        "visits": [
+          56,
+          71
+        ]
+      },
+      {
+        "index": 91,
+        "depth": 5,
+        "chosen": 4,
+        "correct": false,
+        "visits": [
+          0,
+          0,
+          0,
+          2,
+          90,
+          4,
+          0,
+          0,
+          0,
+          31
+        ]
+      },
+      {
+        "index": 92,
+        "depth": 5,
+        "chosen": 8,
+        "correct": false,
+        "visits": [
+          4,
+          3,
+          6,
+          1,
+          1,
+          14,
+          27,
+          0,
+          58,
+          13
+        ]
+      },
+      {
+        "index": 93,
+        "depth": 5,
+        "chosen": 1,
+        "correct": true,
+        "visits": [
+          0,
+          127
+        ]
+      },
+      {
+        "index": 94,
+        "depth": 5,
+        "chosen": 1,
+        "correct": false,
+        "visits": [
+          0,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 95,
+        "depth": 5,
+        "chosen": 2,
+        "correct": false,
+        "visits": [
+          5,
+          22,
+          40,
+          4,
+          6,
+          1,
+          6,
+          1,
+          5,
+          23,
+          1,
+          11,
+          0,
+          2
+        ]
+      }
+    ]
+  }
+]

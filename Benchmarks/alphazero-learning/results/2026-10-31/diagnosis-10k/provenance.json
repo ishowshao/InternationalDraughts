@@ -1,0 +1,9 @@
+{
+  "parent_manifest": "b72b90837aca0682c9513ec7b1b13101bdbcd588f4b3fbaccd14a7da3ae1176a",
+  "sources": {
+    "Benchmarks/alphazero-learning/diagnose_learning.py": "011d3704aec11e7007ce2ec226f58cf6a0f7907f743a645e228d289d4d5d1e0e",
+    "Benchmarks/alphazero-learning/continuation/search.py": "f75ee1dfdbdf032ed83c62cc3d75192211c28d5756aa4adc45896b85ab5fb4a9",
+    "Benchmarks/alphazero-learning/continuation/validate_search.py": "5e072e0d9aa5da9086bac4ef5839d24eab3cfd0138fea7d01de3491b31e95ee6",
+    "Benchmarks/alphazero-learning/continuation/check_certificates.py": "d94237685929505fc0d946d9a2cbced59a6a3746129ffa8184ecd4710c1df218"
+  }
+}

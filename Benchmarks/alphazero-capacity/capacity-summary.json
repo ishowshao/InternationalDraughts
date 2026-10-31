@@ -1,0 +1,65 @@
+[
+  {
+    "tag": "large-parallel128",
+    "conservative_measured_moves_per_second": 73.42348131894114,
+    "hours_100k_games_100_to_200_plies": [
+      52.637284084760225,
+      105.27456816952045
+    ],
+    "projected_games_per_day_150_plies": 30396.70506980505
+  },
+  {
+    "tag": "large",
+    "conservative_measured_moves_per_second": 61.41019393785727,
+    "hours_100k_games_100_to_200_plies": [
+      61.86858743975711,
+      123.73717487951421
+    ],
+    "projected_games_per_day_150_plies": 25861.26605133756
+  },
+  {
+    "tag": "small-512-parallel128",
+    "conservative_measured_moves_per_second": 67.89702263624145,
+    "hours_100k_games_100_to_200_plies": [
+      52.44308303003503,
+      104.88616606007005
+    ],
+    "projected_games_per_day_150_plies": 30509.26657160208
+  },
+  {
+    "tag": "small-512",
+    "conservative_measured_moves_per_second": 40.692308362127974,
+    "hours_100k_games_100_to_200_plies": [
+      86.34419536520295,
+      172.6883907304059
+    ],
+    "projected_games_per_day_150_plies": 18530.487118822653
+  },
+  {
+    "tag": "small-parallel128",
+    "conservative_measured_moves_per_second": 173.75832599952332,
+    "hours_100k_games_100_to_200_plies": [
+      21.20818891607938,
+      42.41637783215876
+    ],
+    "projected_games_per_day_150_plies": 75442.55694492284
+  },
+  {
+    "tag": "small-serial",
+    "conservative_measured_moves_per_second": 170.32217319811593,
+    "hours_100k_games_100_to_200_plies": [
+      21.598676590307456,
+      43.19735318061491
+    ],
+    "projected_games_per_day_150_plies": 74078.61279417509
+  },
+  {
+    "tag": "small-serial128",
+    "conservative_measured_moves_per_second": 258.27142713487564,
+    "hours_100k_games_100_to_200_plies": [
+      14.686109927162892,
+      29.372219854325785
+    ],
+    "projected_games_per_day_150_plies": 108946.48126259075
+  }
+]

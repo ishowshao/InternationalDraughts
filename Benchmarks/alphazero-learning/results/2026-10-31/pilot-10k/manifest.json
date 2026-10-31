@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "config": {
+    "schema": 1,
+    "profile": "pilot-10k",
+    "milestones": [
+      1000,
+      5000,
+      10000
+    ],
+    "wave_games": 128,
+    "simulations": 128,
+    "replay_positions": 100000,
+    "training_batch": 256,
+    "exposures_per_new_position": 4.0,
+    "learning_rate": 0.001,
+    "eval_pairs": 64,
+    "eval_batch_games": 64,
+    "puzzles": 48,
+    "seed": 20261031,
+    "exam_seed": 917263,
+    "max_game_plies": 240,
+    "network": [
+      4,
+      64
+    ],
+    "criteria_version": 1,
+    "description": "No teacher labels; fixed evaluation-only material baselines and exact bounded tactical proofs."
+  },
+  "sources": {
+    "Benchmarks/alphazero-learning/runner.py": "4d06aa24b644f0948e18d3a00e2662b0c45856ed99edc239c06e94f98b99b5c9",
+    "Benchmarks/alphazero-learning/runtime.py": "06dc197a921d439e9c39fc18d4ff677202aa9a15ed88f99510b655dd2107c985",
+    "Benchmarks/alphazero-learning/report.py": "9d3e46b18f766cf238dfd1b539abc9543a2de61316958ca760f3b5bb308d035c",
+    "Benchmarks/alphazero-learning/Native.swift": "2e7499c757b7a5d8a173d0f294538dcefd8b454af55f6ce1fd23a4337e3ae832",
+    "Benchmarks/alphazero-learning/build.py": "b7e814ed1a798c30b589e8bdd5f1467fda0f4cab75f35e4e12571b26d3bf96d9",
+    "Benchmarks/alphazero-capacity/benchmark.py": "fc64d839a484466e46bb5fbe19d69a3c904e7be093566d4f8cbd5736f1d7eb03",
+    "InternationalDraughts/Engine.swift": "eeb860ad7aa40ea541fd022b1b88bf093a7aad584ecc39189d7bae1a9397e0d9",
+    "InternationalDraughts/StrongAI.swift": "8236cd2919176de10fdcb6845655214c58e9c7bbf14f85ebc162c32d908c4e08"
+  },
+  "torch": "2.15.0",
+  "suite_hash": "6a365d2ce187e92bec64dbe156efb787f533ca25326d4ec8373ac6017c286eed",
+  "created": "2026-10-31T18:30:07+0800",
+  "manifest_hash": "b72b90837aca0682c9513ec7b1b13101bdbcd588f4b3fbaccd14a7da3ae1176a"
+}
