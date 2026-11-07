@@ -5,8 +5,8 @@
 - Platform: iOS
 - Bundle ID: `com.shshaoxia.InternationalDraughts`
 - SKU: `com.shshaoxia.InternationalDraughts`
-- Version: `1.5`
-- Build: `7`
+- Version: `1.6`
+- Build: `8`
 - Release: Automatic after approval
 - Primary locale: Simplified Chinese
 - Category: Games
@@ -57,7 +57,7 @@
 
 ### What's New
 
-新增“大师”难度，采用学习得到的棋形评估与更高效的搜索，带来更有挑战性的对局。增强“困难”AI，保留简单和中等难度，四档难度满足不同练习需求。所有 AI 均可离线运行。
+新增“给我们评分”入口，方便前往 App Store 分享评价。在完成多局游戏后，适时邀请评分，避免打断对局。
 
 ## English (U.S.) Store Listing
 
@@ -96,7 +96,7 @@ draughts,checkers,10x10,board game,strategy,AI,two player,offline,king,capture
 
 ### What's New
 
-Introducing Master difficulty, with a learned position evaluator and more efficient search for a stronger challenge. Hard difficulty also gains an improved AI, while Easy and Medium remain available. All four levels work offline.
+Added a convenient Rate This App link to share your review on the App Store. Occasional rating requests appear after completed games, without interrupting play.
 
 ## Review Information
 
@@ -104,7 +104,7 @@ Introducing Master difficulty, with a learned position evaluator and more effici
 - Demo account: Not applicable
 - Notes:
 
-This app does not require an account. Nearby two-player matches use Apple's local network and MultipeerConnectivity features. Reviewers can fully test the core game by playing against the built-in AI. To test nearby matches, run the app on two devices on the same local network, create a room on one device, then search and join from the other device. Version 1.5 adds Master difficulty and improves Hard difficulty. Select Master in the Difficulty control to try the strongest AI. All AI evaluation runs locally, including the bundled pattern tables; no account, network connection, model download, or third-party AI service is required. Nearby multiplayer remains unchanged.
+This app does not require an account. Nearby two-player matches use Apple's local network and MultipeerConnectivity features. Reviewers can fully test the core game by playing against the built-in AI. To test nearby matches, run the app on two devices on the same local network, create a room on one device, then search and join from the other device. Version 1.6 adds a Rate This App link below the rules and the native StoreKit rating request after three completed games, regardless of outcome. Requests are limited to once per app version and at least 120 days apart; actual presentation is controlled by StoreKit. Gameplay and AI are unchanged from version 1.5. All AI evaluation runs locally, including the bundled pattern tables; no account, network connection, model download, or third-party AI service is required. Nearby multiplayer remains unchanged.
 
 ## Privacy
 
@@ -189,3 +189,20 @@ Both `zh-Hans` and `en-US` use native simulator screenshots showing Master selec
 - Screenshots: two native screenshots per device group (iPhone, iPad, Duo cover) and localization (`zh-Hans`, `en-US`), 12 total; all processed successfully.
 - Validation: 13 Release unit tests passed; the bilingual Master selection/AI-reply UI test passed on iPhone 17 Pro Max, iPad Pro 13-inch (M5), and iPhone Duo. Signed archive and bundled model verified; upload succeeded.
 - Updated the new social-media age-rating fields to false to match the app's functionality.
+
+
+## Submission Record — 1.6 (8)
+
+- Submitted: 2026-11-07T14:11:06.268Z
+- App Store version ID: `7405e05f-8670-4c28-a138-de1057f2d12e`
+- Build ID: `7d64c9d2-611d-4763-b415-a7439fba4823`
+- Review submission ID: `b0993997-ebae-4cb6-bf76-09903e43ae86`
+- Build processing state: `VALID`
+- Version and review submission state: `WAITING_FOR_REVIEW`
+- Release type: `AFTER_APPROVAL`
+- Feature commit: `b277f99`; release branch: `release/1.6`; tag: `ios/v1.6-b8`.
+- Based on the published 1.5 source (`3326738`), excluding subsequent local AI experiments and training work. AI source and bundled model match 1.5.
+- Adds the localized review link and native StoreKit requests after three completed games, independent of outcome; at most once per version, with a 120-day cooldown. Pending requests are skipped after a restart, while inactive, or while another modal is presented.
+- Validation: 18 Release simulator tests passed (15 unit tests and 3 UI tests), including persisted prompt counters/cooldown, Simplified Chinese/Traditional Chinese/English entry visibility, gameplay and landscape regression. Localized screenshots visually inspected. Signed archive verified and upload succeeded.
+- StoreKit decides whether a production request displays a prompt; tests do not assert that a user submitted a rating.
+- Existing 12 App Store screenshots inherited and confirmed ACTIVE across both localizations and all three device groups.
