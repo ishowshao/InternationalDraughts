@@ -1,0 +1,56 @@
+{
+  "schema": 3,
+  "config": {
+    "schema": 3,
+    "profile": "v3-50k",
+    "milestones": [
+      1000,
+      5000,
+      10000,
+      20000,
+      30000,
+      40000,
+      50000
+    ],
+    "extra_rungs": {
+      "30000": 10000,
+      "50000": 30000
+    },
+    "wave_games": 128,
+    "simulations": 128,
+    "replay_positions": 1000000,
+    "training_batch": 256,
+    "exposures_per_new_position": 4.0,
+    "value_fraction": 0.25,
+    "q_weight": 0.5,
+    "q_ramp_games": 5000,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "eval_pairs": 64,
+    "ladder_pairs": 128,
+    "eval_batch_pairs": 32,
+    "seed": 2026111201,
+    "network": [
+      4,
+      64
+    ],
+    "canonical_input": true,
+    "solver_search": true
+  },
+  "sources": {
+    "Benchmarks/alphazero-learning/v3/train.py": "379e69580bbada19cbf646e39b1805c0df2c1e6fe9a0ea7817889fb59103d28b",
+    "Benchmarks/alphazero-learning/v2/runner.py": "a2f9d0edd22de8b7b89cf06e2ca320d4b0c2705ec63cee81634666ebdfac18db",
+    "Benchmarks/alphazero-learning/v2/model.py": "41dc3a97e1645ea3ae8e9bd096b42c49f5d2b03b29133364cb77026e8a5b07e3",
+    "Benchmarks/alphazero-learning/v2/metrics.py": "1b953cfd366f1939e79de2133636d0072248186342ab6897cdcef44df5361632",
+    "Benchmarks/alphazero-learning/runtime.py": "576f80f5f7e9f333403509632ce1e2e5a7c04890682481d9bdcf383030647ec8",
+    "Benchmarks/alphazero-learning/report.py": "9d3e46b18f766cf238dfd1b539abc9543a2de61316958ca760f3b5bb308d035c",
+    "Benchmarks/alphazero-learning/Native.swift": "2e7499c757b7a5d8a173d0f294538dcefd8b454af55f6ce1fd23a4337e3ae832",
+    "Benchmarks/alphazero-learning/continuation/search.py": "9c59a2bdc79aa65d0ddcf2d1123baef9ae9ec65c37b3808693acdfa0964d6a53",
+    "Benchmarks/alphazero-capacity/benchmark.py": "fc64d839a484466e46bb5fbe19d69a3c904e7be093566d4f8cbd5736f1d7eb03",
+    "InternationalDraughts/Engine.swift": "eeb860ad7aa40ea541fd022b1b88bf093a7aad584ecc39189d7bae1a9397e0d9",
+    "InternationalDraughts/StrongAI.swift": "8236cd2919176de10fdcb6845655214c58e9c7bbf14f85ebc162c32d908c4e08"
+  },
+  "torch": "2.15.0",
+  "suite_hash": "5b64792868ccdde2ad8161ff2a7e861d5e16ab4474df719af61c7faff37e256c",
+  "manifest_hash": "c7cbaf5beeffdbfa396154b31f9b0906f5ae41a40301abe4ed4ebc3a61d09334"
+}
