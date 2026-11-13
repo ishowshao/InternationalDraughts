@@ -1,0 +1,42 @@
+{
+  "objective": "Improve continued self-play learning beyond the 30k plateau; do not infer strength from training loss",
+  "parent": "runs/continuation-30k, committed 30000 games",
+  "phase_1": {
+    "purpose": "Rule-verified color symmetry diagnosis and equal-budget offline screening",
+    "updates_per_variant": 1024,
+    "batch_size": 256,
+    "learning_rates": [
+      0.001,
+      0.0003
+    ],
+    "augmentation": [
+      false,
+      true
+    ],
+    "augmentation_rule": "180-degree rotation plus color/turn exchange; side-to-move value and visit targets unchanged",
+    "development_seed": 2026110106,
+    "opening_pairs": 32,
+    "puzzles": 96,
+    "note": "Replay has already been seen; replay loss is not held-out generalization. Variant selection on these results is exploratory."
+  },
+  "phase_2": {
+    "purpose": "Test a selected promising change with further self-play and a matched compute control",
+    "additional_games_per_arm_initial_budget": 2000,
+    "keep_original_checkpoints": true,
+    "same_network_and_128_simulation_budget": true,
+    "freeze_candidate_before_confirmation": true,
+    "confirmation_seed": 2026110107,
+    "confirmation_opening_pairs": 64,
+    "confirmation_puzzles": 96,
+    "comparisons": [
+      "frozen 30k model",
+      "matched-budget control",
+      "candidate's frozen post-warmup start (isolate gain from new self-play games)",
+      "App Easy",
+      "material-4"
+    ],
+    "required_evidence": "Independent actual games demonstrate a meaningful strength gain, with tactical and truncation tradeoffs reported; reproducible training/resume and game-replay audit pass.",
+    "no_automatic_success": "Offline loss reduction, code correctness, or a single selected development score do not establish the goal. If the candidate fails, investigate the next evidenced cause rather than scaling unchanged.",
+    "confirmation_deduplication": "Exclude exact and color-rotated equivalents of all earlier development/exam puzzles"
+  }
+}

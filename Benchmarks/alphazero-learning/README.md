@@ -148,3 +148,42 @@ caffeinate -i build/alphazero-capacity/venv/bin/python -u Benchmarks/alphazero-l
 python3 Benchmarks/alphazero-learning/build.py
 build/alphazero-capacity/venv/bin/python Benchmarks/alphazero-learning/test_learning.py
 ```
+
+## 搜索效率优化
+
+`runtime.Boards` 默认开启唯一合法走法跳过搜索，以及每个 Boards 会话最多
+4,096 条的 LRU 网络评估缓存。实测 MPS 大批次下查表与拷贝开销超过节省的推理，
+所以默认仅对每次网络请求不超过 4 个局面时启用缓存（也覆盖自我对弈波次末尾）；
+大批次直接批量推理，统计在 `batch_bypass_rows`。可设置 `cache_max_batch=None`
+用于强制全批次缓存的性能对照，不推荐未经本机测量直接开启。
+缓存只保存网络输出，不合并搜索树节点；键包含
+模型身份和完整八平面输入（包括和棋、重复局面上下文），每次搜索开始检查
+参数与缓冲区版本，优化器更新或加载权重后自动失效。使用原地 `.data` 修改绕过
+PyTorch 版本追踪的外部代码需重新创建 Boards；现有训练器不使用这种修改方式。
+缓存随 Boards 释放，不写入模型或检查点。
+
+根局面只有一个合法走法时，保留原输入与唯一动作标签，最终胜负仍用于训练
+价值头；只跳过搜索，不丢弃样本。`pi` 此时保留 `simulations - 1` 的兼容标签质量，
+不是实际执行的访问次数。实际省略次数见 `search_stats`，网络请求/命中/评估数见
+`evaluation_cache.stats`。根噪声随机数仍按原数量消耗，以维持后续抽样序列。
+
+可用 `Boards(n, skip_forced=False, cache_capacity=0)` 关闭两项优化作对照。
+搜索树内部的强制走法仍正常推演；没有改子树复用或已证明结果提前停止策略。
+
+定向回归（依赖本地已完成的 34k 对照训练产物与 continuation dylib）：
+
+```sh
+build/alphazero-capacity/venv/bin/python Benchmarks/alphazero-learning/test_search_efficiency.py
+```
+
+该检查覆盖缓存隔离、完整上下文、容量上限、参数更新与权重加载失效、强制根与
+禁用槽位，以及两盘完整历史轨迹下四种模式的输入、访问标签、随机数与终局一致性。
+结果写入 `build/alphazero-search-efficiency/regression.json`。
+
+本机抽样验证：两盘完整历史轨迹的网络评估数从 20,786 降至 10,549，
+耗时从 19.61 秒降至 13.75 秒。另对 128 盘历史棋谱的中盘连续 8 步检查，
+访问标签仍逐项一致；网络评估从 131,072 降至 108,672，耗时 3.79 秒至 3.57 秒。
+后者走大批次直接推理路径。上述为短程单次测量，不是完整训练吞吐量或棋力结论。
+
+这些变更改变源码指纹；历史实验按其保存的源码快照解释，不改写旧 manifest，
+也不把新实现直接混入已经冻结的旧实验。当前暂停任务不会被自动恢复。

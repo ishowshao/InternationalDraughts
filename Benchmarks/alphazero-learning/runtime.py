@@ -2,6 +2,7 @@
 import os,sys,json,time,hashlib,ctypes as C
 from pathlib import Path
 import numpy as np
+from collections import OrderedDict
 ROOT=Path(__file__).resolve().parents[2]
 os.environ['DRAUGHTS_AZ_BUILD']=str(ROOT/'build/alphazero-learning')
 sys.path.insert(0,str(ROOT/'Benchmarks/alphazero-capacity'))
@@ -28,27 +29,99 @@ def new_model():return Net(4,64).to('mps')
 def load_model(path):
     model=new_model();model.load_state_dict(torch.load(path,map_location='cpu',weights_only=True));model.eval();return model
 
+class EvaluationCache:
+    """Bounded, per-search-session cache of full-input network outputs only.
+
+    Never merges tree nodes/history. Tensor versions invalidate cached outputs
+    after optimizer steps, checkpoint loads, or explicit parameter/buffer edits.
+    """
+    def __init__(self,capacity,max_batch=4):
+        self.capacity=capacity;self.max_batch=max_batch;self.entries=OrderedDict();self.versions={}
+        self.stats={'requested':0,'evaluated':0,'hits':0,'batch_duplicates':0,'invalidations':0,'batch_bypass_rows':0}
+    def prepare(self,model):
+        owner=getattr(model,'cache_model',model)
+        if not self.capacity or not isinstance(owner,torch.nn.Module):return None
+        version=tuple((id(t),t._version) for t in list(owner.parameters())+list(owner.buffers()))
+        if owner in self.versions and self.versions[owner]!=version:
+            for k in list(self.entries):
+                if k[0] is owner:del self.entries[k]
+            self.stats['invalidations']+=1
+        self.versions[owner]=version
+        return owner
+    def evaluate(self,model,owner,x):
+        self.stats['requested']+=len(x)
+        # On local MPS, large batches amortize inference well; Python cache
+        # lookup/copy/scatter costs more than the saved compute. Keep caching
+        # for small batches (including the tail of a selfplay wave).
+        bypass=owner is not None and self.max_batch is not None and len(x)>self.max_batch
+        if owner is None or bypass:
+            if bypass:self.stats['batch_bypass_rows']+=len(x)
+            with torch.inference_mode():p,v=model(torch.from_numpy(x).to('mps'))
+            self.stats['evaluated']+=len(x)
+            return p.cpu().numpy(),v.cpu().numpy()
+        outputs=[None]*len(x);missing=OrderedDict()
+        for i,row in enumerate(x):
+            key=(owner,row.tobytes()) # All eight planes, including draw/repetition context.
+            if key in self.entries:
+                outputs[i]=self.entries[key];self.entries.move_to_end(key);self.stats['hits']+=1
+            elif key in missing:
+                missing[key].append(i);self.stats['batch_duplicates']+=1
+            else:missing[key]=[i]
+        if missing:
+            indices=[positions[0] for positions in missing.values()]
+            with torch.inference_mode():p,v=model(torch.from_numpy(x[indices]).to('mps'))
+            p=p.cpu().numpy();v=v.cpu().numpy();self.stats['evaluated']+=len(indices)
+            for j,(key,positions) in enumerate(missing.items()):
+                value=(p[j].copy(),float(v[j]));self.entries[key]=value
+                for i in positions:outputs[i]=value
+                while len(self.entries)>self.capacity:self.entries.popitem(last=False)
+        return np.stack([o[0] for o in outputs]),np.asarray([o[1] for o in outputs],np.float32)
+
 class Boards:
-    def __init__(self,n):
+    def __init__(self,n,*,skip_forced=True,cache_capacity=4096,cache_max_batch=4):
+        if cache_capacity<0:raise ValueError('Negative cache capacity')
+        if cache_max_batch is not None and cache_max_batch<1:raise ValueError('Invalid cache batch limit')
         self.n=n;lib.az_init(n)
+        self.enabled=np.ones(n,bool);self.skip_forced=skip_forced
+        self.evaluation_cache=EvaluationCache(cache_capacity,cache_max_batch)
+        self.search_stats={'forced_roots_skipped':0,'forced_iterations_skipped':0}
         self.x=np.zeros((n,8,10,10),np.float32);self.active=np.zeros(n,np.int32)
         self.ids=np.full((n,256,21),-1,np.int32);self.pi=np.zeros((n,256),np.float32);self.meta=np.zeros((n,4),np.int32)
     def roots(self):
         self.ids.fill(-1);self.pi.fill(0);lib.az_roots(fp(self.x),ip(self.ids),fp(self.pi),ip(self.meta));return self.meta
-    def enable(self,mask):lib.az_enabled(ip(np.asarray(mask,np.int32)))
+    def enable(self,mask):
+        self.enabled=np.asarray(mask,bool).copy();lib.az_enabled(ip(self.enabled.astype(np.int32)))
     def search(self,groups,sims,rng=None):
         # Each group owns the WHOLE search for its real move, including opponent leaf turns.
-        for model,_ in groups:model.eval()
+        if sims<2:raise ValueError('Search needs at least two iterations')
+        owners=[]
+        for model,_ in groups:
+            model.eval();owners.append(self.evaluation_cache.prepare(model))
+        self.roots();original_enabled=self.enabled.copy()
+        covered=np.zeros(self.n,bool)
+        for _,mask in groups:covered|=mask
+        forced=original_enabled & covered & (self.meta[:,0]==1) & (self.meta[:,3]==2) & self.skip_forced
+        self.search_stats['forced_roots_skipped']+=int(forced.sum())
+        self.search_stats['forced_iterations_skipped']+=int(forced.sum())*sims
+        # Consume the same noise RNG draws even if every active root is forced.
+        noise=rng.gamma(1.1,1,size=(self.n,256)).astype(np.float32) if rng is not None else None
         logits=np.zeros((self.n,2550),np.float32);values=np.zeros(self.n,np.float32)
-        for j in range(sims):
-            lib.az_select(fp(self.x),ip(self.active),1)
-            for model,mask in groups:
-                idx=np.flatnonzero(mask & (self.active!=0))
-                if len(idx):
-                    with torch.inference_mode():p,v=model(torch.from_numpy(self.x[idx]).to('mps'));logits[idx]=p.cpu().numpy();values[idx]=v.cpu().numpy()
-            lib.az_expand(fp(logits),fp(values),1)
-            if j==0 and rng is not None:lib.az_noise(fp(rng.gamma(1.1,1,size=(self.n,256)).astype(np.float32)))
+        self.enable(original_enabled & ~forced)
+        try:
+            if self.enabled.any():
+                for j in range(sims):
+                    lib.az_select(fp(self.x),ip(self.active),1)
+                    for (model,mask),owner in zip(groups,owners):
+                        idx=np.flatnonzero(mask & (self.active!=0))
+                        if len(idx):
+                            p,v=self.evaluation_cache.evaluate(model,owner,self.x[idx]);logits[idx]=p;values[idx]=v
+                    lib.az_expand(fp(logits),fp(values),1)
+                    if j==0 and noise is not None:lib.az_noise(fp(noise))
+        finally:self.enable(original_enabled)
         self.roots()
+        # Compatibility target mass, NOT performed visits. Normalization gives
+        # the exact sole-action policy; final game outcomes still supervise value.
+        self.pi[forced,0]=sims-1
     def step(self,choices):
         result=np.zeros((self.n,3),np.int32);lib.az_step(ip(np.asarray(choices,np.int32)),ip(result));return result
     def prefixes(self,prefixes):

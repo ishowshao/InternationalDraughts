@@ -1,0 +1,21 @@
+{
+  "experiment": "Search budget and continued learning after symmetry correction",
+  "start": "plateau-study/candidate full checkpoint at 32000 games",
+  "arms": {"candidate": 512, "control": 128},
+  "additional_games_each": 2000,
+  "training": "Identical inherited model, optimizer and replay; 50% color symmetry augmentation, learning rate 0.0003, 100000-position replay, four sample exposures per new position",
+  "compute_accounting": "Equal game budgets and exposure rate, not equal compute or exactly equal gradient steps; report positions, updates, elapsed time and truncation for both arms",
+  "evaluation": {
+    "checkpoint": 34000,
+    "simulations_both_players": 128,
+    "fresh_opening_pairs_per_opponent": 512,
+    "primary_opponents": ["inherited-32000", "matched-128-control-34000"],
+    "primary_games_total": 2048,
+    "seed": 2026110122,
+    "deduplication": "Exclude all previous suite board/turn and color-rotated equivalents; deduplicate within suite",
+    "success": "Both primary comparisons must have conservative ci95 lower > 0.5 and pessimistic score >= 0.55",
+    "stopping": "Complete fixed sample; no early success stopping, no automatic extension, no pooling prior tests",
+    "secondary": "Report development tactical strict scores and tree-proven wins separately; no tactical labels in training"
+  },
+  "scope": "Tests whether stronger self-play search yields additional learned strength over a fixed 2000-game continuation; does not claim indefinite scaling or equal-compute efficiency"
+}

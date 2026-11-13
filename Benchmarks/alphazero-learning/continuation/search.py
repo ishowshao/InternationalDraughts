@@ -7,6 +7,8 @@ BUILD=rt.ROOT/'build/alphazero-continuation'
 ORIGINAL_SEARCH=rt.Boards.search
 class SearchModel:
     def __init__(self,model,solver=True):self.model=model;self.solver=solver
+    @property
+    def cache_model(self):return self.model
     def eval(self):self.model.eval();return self
     def __call__(self,x):return self.model(x)
 def install_control():
