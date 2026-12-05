@@ -1,6 +1,21 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "All opposing pieces were captured." : {"localizations": {"zh-Hans": {"stringUnit": {"state": "translated", "value": "对方的棋子已全部被吃。"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "對方的棋子已全部被吃。"}}}},
+    "The opponent has no legal move." : {"localizations": {"zh-Hans": {"stringUnit": {"state": "translated", "value": "对方已无棋可走。"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "對方已無棋可走。"}}}},
+    "The same position occurred three times with the same side to move." : {"localizations": {"zh-Hans": {"stringUnit": {"state": "translated", "value": "同一局面出现三次，且都轮到同一方走棋。"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "同一局面出現三次，且都輪到同一方走棋。"}}}},
+    "Each side made 25 king moves without a capture or a man moving." : {"localizations": {"zh-Hans": {"stringUnit": {"state": "translated", "value": "双方连续各走 25 步，期间只有王移动，且没有吃子。"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "雙方連續各走 25 步，期間只有王移動，且沒有吃子。"}}}},
+    "Each side played 5 more moves in the five-move ending." : {"localizations": {"zh-Hans": {"stringUnit": {"state": "translated", "value": "进入五步限着残局后，双方已各走满 5 步。"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "進入五步限著殘局後，雙方已各走滿 5 步。"}}}},
+    "Each side played 16 more moves in the sixteen-move ending." : {"localizations": {"zh-Hans": {"stringUnit": {"state": "translated", "value": "进入十六步限着残局后，双方已各走满 16 步。"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "進入十六步限著殘局後，雙方已各走滿 16 步。"}}}},
+    "White wins" : {"localizations": {"zh-Hans": {"stringUnit": {"state": "translated", "value": "白方胜"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "白方勝"}}}},
+    "Black wins" : {"localizations": {"zh-Hans": {"stringUnit": {"state": "translated", "value": "黑方胜"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "黑方勝"}}}},
+    "Previous" : {"localizations": {"zh-Hans": {"stringUnit": {"state": "translated", "value": "上一步"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "上一步"}}}},
+    "Next" : {"localizations": {"zh-Hans": {"stringUnit": {"state": "translated", "value": "下一步"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "下一步"}}}},
+    "Close replay" : {"localizations": {"zh-Hans": {"stringUnit": {"state": "translated", "value": "退出回看"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "退出回看"}}}},
+    "Review last game" : {"localizations": {"zh-Hans": {"stringUnit": {"state": "translated", "value": "回看上一局"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "回看上一局"}}}},
+    "Review this game" : {"localizations": {"zh-Hans": {"stringUnit": {"state": "translated", "value": "回看本局"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "回看本局"}}}},
+    "Move %d of %d" : {"localizations": {"zh-Hans": {"stringUnit": {"state": "translated", "value": "第 %1$d 步 / 共 %2$d 步"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "第 %1$d 步 / 共 %2$d 步"}}}},
+    "Starting position" : {"localizations": {"zh-Hans": {"stringUnit": {"state": "translated", "value": "开局局面"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "開局局面"}}}},
     "Rate this app" : {
       "localizations" : {
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "给我们评分" } },

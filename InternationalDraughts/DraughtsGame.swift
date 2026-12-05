@@ -1,4 +1,21 @@
 // Adjudication of a played game under FMJD Annex 1, articles 6.1–6.4.
+import Foundation
+
+enum GameEndReason {
+    case noPieces, blocked, repetition, quietKings, fiveMoves, sixteenMoves
+
+    var explanation: String {
+        switch self {
+        case .noPieces: return String(localized: "All opposing pieces were captured.")
+        case .blocked: return String(localized: "The opponent has no legal move.")
+        case .repetition: return String(localized: "The same position occurred three times with the same side to move.")
+        case .quietKings: return String(localized: "Each side made 25 king moves without a capture or a man moving.")
+        case .fiveMoves: return String(localized: "Each side played 5 more moves in the five-move ending.")
+        case .sixteenMoves: return String(localized: "Each side played 16 more moves in the sixteen-move ending.")
+        }
+    }
+}
+
 struct DraughtsGame {
     private struct Position: Hashable {
         let board: Board
@@ -9,6 +26,8 @@ struct DraughtsGame {
     private(set) var turn: PieceColor
     private(set) var status = GameStatus.playing
 
+    private(set) var endReason: GameEndReason?
+    private var endgameReason: GameEndReason?
     private var occurrences: [Position: Int]
     private var quietKingPlies = 0
     private var pliesPlayed = 0
@@ -18,7 +37,7 @@ struct DraughtsGame {
         self.board = board
         self.turn = turn
         occurrences = [Position(board: board, turn: turn): 1]
-        endgameDeadline = Self.endgameAllowance(board)
+        updateEndgameDeadline()
     }
 
     /// The caller selects a complete move from the engine's legal moves.
@@ -29,6 +48,7 @@ struct DraughtsGame {
         pliesPlayed += 1
 
         if Engine.legalMoves(board: board, color: turn).isEmpty {
+            endReason = board.contains { $0?.color == turn } ? .blocked : .noPieces
             status = piece.color == .white ? .whiteWin : .blackWin
             return true
         }
@@ -43,16 +63,25 @@ struct DraughtsGame {
         let position = Position(board: board, turn: turn)
         occurrences[position, default: 0] += 1
 
-        if let allowance = Self.endgameAllowance(board) {
-            // The move creating the ending is excluded. A capture can shorten
-            // the remaining time, but cannot extend an existing 16-move limit.
-            let deadline = pliesPlayed + allowance
-            endgameDeadline = min(endgameDeadline ?? deadline, deadline)
+        updateEndgameDeadline()
+        if occurrences[position] == 3 {
+            endReason = .repetition
+        } else if endgameDeadline == pliesPlayed {
+            endReason = endgameReason
+        } else if quietKingPlies == 50 {
+            endReason = .quietKings
         }
-        if occurrences[position] == 3 || quietKingPlies == 50 || endgameDeadline == pliesPlayed {
-            status = .draw
-        }
+        if endReason != nil { status = .draw }
         return true
+    }
+
+    private mutating func updateEndgameDeadline() {
+        guard let allowance = Self.endgameAllowance(board) else { return }
+        // The move creating the ending is excluded. A capture may shorten the deadline.
+        let deadline = pliesPlayed + allowance
+        if let existing = endgameDeadline, existing <= deadline { return }
+        endgameDeadline = deadline
+        endgameReason = allowance == 10 ? .fiveMoves : .sixteenMoves
     }
 
     /// Half-moves allowed after reaching a qualifying material balance.
