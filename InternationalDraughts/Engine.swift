@@ -15,7 +15,7 @@ enum PieceColor {
     var opponent: PieceColor { self == .white ? .black : .white }
 }
 
-struct Piece: Equatable {
+struct Piece: Hashable {
     var color: PieceColor
     var king: Bool
 }
