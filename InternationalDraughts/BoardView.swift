@@ -18,6 +18,8 @@ final class BoardView: UIView {
     var targets: Set<Int> = [] { didSet { setNeedsDisplay() } }
     /// Squares involved in the last move (for highlighting).
     var lastMove: Set<Int> = [] { didSet { setNeedsDisplay() } }
+    /// Ordered landings displayed when reviewing a move.
+    var replayPath: [Int] = [] { didSet { setNeedsDisplay() } }
     /// Origin squares the player may pick up (have a legal move).
     var movable: Set<Int> = [] { didSet { setNeedsDisplay() } }
     /// Rotate the board 180° so Black sits at the bottom (nearby-match guest).
@@ -122,6 +124,20 @@ final class BoardView: UIView {
                 selectionColor.setStroke()
                 path.stroke()
             }
+        }
+        // Connect successive landings in replay order, including a return to the origin.
+        if replayPath.count > 1 {
+            let route = UIBezierPath()
+            for (offset, square) in replayPath.enumerated() {
+                let display = modelIndex(forDisplayIndex: square)
+                let point = CGPoint(x: inner.minX + (CGFloat(Engine.colOf(display)) + 0.5) * cell,
+                                    y: inner.minY + (CGFloat(Engine.rowOf(display)) + 0.5) * cell)
+                if offset == 0 { route.move(to: point) } else { route.addLine(to: point) }
+            }
+            route.lineWidth = max(2, cell * 0.07)
+            route.lineJoinStyle = .round
+            selectionColor.setStroke()
+            route.stroke()
         }
     }
 

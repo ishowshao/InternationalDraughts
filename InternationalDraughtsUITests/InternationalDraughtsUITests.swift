@@ -47,6 +47,38 @@ final class InternationalDraughtsUITests: XCTestCase {
         add(attachment)
     }
 
+    func testReviewCompletedGameOnBoard() throws {
+        // A full legal game ending in a king's double capture.
+        let paths: [[Int]] = [
+            [63, 52], [38, 47], [72, 63], [30, 41], [52, 30], [32, 43], [61, 52], [43, 61],
+            [70, 52], [34, 43], [52, 34], [25, 43], [81, 70], [23, 34], [65, 54], [43, 65],
+            [74, 56, 38], [27, 49], [90, 81], [14, 25], [63, 52], [5, 14], [70, 61], [36, 45],
+            [67, 58], [49, 67], [78, 56], [45, 67], [76, 58], [25, 36], [87, 78], [36, 47],
+            [58, 36], [14, 23], [52, 43], [34, 52, 70], [78, 67], [16, 25], [36, 14, 32], [21, 43],
+            [96, 87], [12, 23], [83, 74], [10, 21], [30, 12, 34, 52], [1, 12], [92, 83], [70, 92],
+            [67, 58], [12, 23], [74, 63], [92, 74, 96, 78], [89, 67], [3, 12], [94, 83], [29, 38],
+            [83, 72], [23, 32], [98, 87], [32, 41], [52, 30], [18, 27], [63, 52], [12, 21],
+            [30, 12], [38, 47], [58, 36, 18], [9, 27], [12, 1], [7, 16], [1, 12], [27, 36],
+            [12, 56], [36, 45], [56, 34, 7],
+        ]
+        let record = try JSONSerialization.data(withJSONObject: ["paths": paths, "flipped": true])
+        let hex = record.map { String(format: "%02x", $0) }.joined()
+        let app = makeApp(arguments: ["-replay.lastCompleted.v1", "<" + hex + ">"])
+        app.launch()
+        XCTAssertTrue(app.buttons["openReplay"].waitForExistence(timeout: 8))
+        app.buttons["openReplay"].tap()
+        XCTAssertTrue(app.staticTexts["status"].label.contains("对方的棋子已全部被吃"))
+        XCTAssertTrue(app.staticTexts["replayStep"].label.contains("29×18×4"))
+        XCTAssertFalse(app.buttons["replayNext"].isEnabled)
+        attach(app, "replay-final-capture")
+        app.buttons["replayPrevious"].tap()
+        XCTAssertTrue(app.staticTexts["replayStep"].label.contains("第 74 步"))
+        app.buttons["replayNext"].tap()
+        XCTAssertTrue(app.staticTexts["replayStep"].label.contains("第 75 步"))
+        app.buttons["closeReplay"].tap()
+        XCTAssertEqual(app.staticTexts["status"].label, "你的回合（白方）")
+    }
+
     func testRatingEntryIsLocalizedAndReachable() throws {
         for (language, title) in [("zh-Hans", "给我们评分"), ("en", "Rate this app"), ("zh-Hant", "給我們評分")] {
             let app = makeApp(language: language)
@@ -235,7 +267,7 @@ final class InternationalDraughtsUITests: XCTestCase {
         let app = makeApp(language: "en")
         app.launch()
 
-        XCTAssertTrue(app.staticTexts["International Draughts"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["status"].waitForExistence(timeout: 5))
         XCTAssertEqual(app.staticTexts["status"].label, "Your turn (White)")
         XCTAssertTrue(app.buttons["New Game"].exists)
         XCTAssertTrue(app.buttons["Create Room"].exists)
@@ -246,7 +278,7 @@ final class InternationalDraughtsUITests: XCTestCase {
         let app = makeApp(language: "zh-Hant")
         app.launch()
 
-        XCTAssertTrue(app.staticTexts["國際跳棋"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["status"].waitForExistence(timeout: 5))
         XCTAssertEqual(app.staticTexts["status"].label, "你的回合（白方）")
         XCTAssertTrue(app.buttons["新遊戲"].exists)
     }
@@ -255,7 +287,7 @@ final class InternationalDraughtsUITests: XCTestCase {
         let app = makeApp(language: "fr")
         app.launch()
 
-        XCTAssertTrue(app.staticTexts["International Draughts"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["status"].waitForExistence(timeout: 5))
         XCTAssertEqual(app.staticTexts["status"].label, "Your turn (White)")
     }
 

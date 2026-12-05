@@ -5,8 +5,8 @@
 - Platform: iOS
 - Bundle ID: `com.shshaoxia.InternationalDraughts`
 - SKU: `com.shshaoxia.InternationalDraughts`
-- Version: `1.6`
-- Build: `8`
+- Version: `1.7`
+- Build: `9`
 - Release: Automatic after approval
 - Primary locale: Simplified Chinese
 - Category: Games
@@ -45,7 +45,8 @@
 主要功能：
 
 - 10x10 国际跳棋棋盘
-- 标准吃子、连跳、飞王和升王规则
+- 标准吃子、连跳、飞王、升王及自动判和规则
+- 终局原因说明及最近一局棋谱回放
 - 四档 AI 难度，包含更强的大师挑战
 - 附近双人对战
 - iPhone 和 iPad 自适应布局
@@ -57,7 +58,7 @@
 
 ### What's New
 
-新增“给我们评分”入口，方便前往 App Store 分享评价。在完成多局游戏后，适时邀请评分，避免打断对局。
+修复单王对单王等残局漏判和棋的问题。对局结束后可查看判定原因，并在棋盘上逐步回看，包括完整的连跳路线。最近一盘下完的棋会保存在本机，重新打开也能回看。
 
 ## English (U.S.) Store Listing
 
@@ -84,7 +85,8 @@ When another device is nearby, create or find a room for a local two-player matc
 Key features:
 
 - Full 10x10 International Draughts board
-- Standard captures, multi-jumps, flying kings, and promotion
+- Standard captures, multi-jumps, flying kings, promotion, and automatic draws
+- Game-ending explanations and on-device replay of the last completed match
 - Four AI difficulty levels, including the stronger Master challenge
 - Nearby two-player matches
 - Adaptive iPhone and iPad layouts
@@ -96,7 +98,7 @@ draughts,checkers,10x10,board game,strategy,AI,two player,offline,king,capture
 
 ### What's New
 
-Added a convenient Rate This App link to share your review on the App Store. Occasional rating requests appear after completed games, without interrupting play.
+Games now end automatically under the official draw rules, including lone king against lone king. See why the game ended and replay each move on the board, including every landing in a multi-jump. Your last completed game stays on your device for replay.
 
 ## Review Information
 
@@ -104,7 +106,7 @@ Added a convenient Rate This App link to share your review on the App Store. Occ
 - Demo account: Not applicable
 - Notes:
 
-This app does not require an account. Nearby two-player matches use Apple's local network and MultipeerConnectivity features. Reviewers can fully test the core game by playing against the built-in AI. To test nearby matches, run the app on two devices on the same local network, create a room on one device, then search and join from the other device. Version 1.6 adds a Rate This App link below the rules and the native StoreKit rating request after three completed games, regardless of outcome. Requests are limited to once per app version and at least 120 days apart; actual presentation is controlled by StoreKit. Gameplay and AI are unchanged from version 1.5. All AI evaluation runs locally, including the bundled pattern tables; no account, network connection, model download, or third-party AI service is required. Nearby multiplayer remains unchanged.
+This app does not require an account. Nearby two-player matches use Apple's local network and MultipeerConnectivity features. Reviewers can fully test the core game by playing against the built-in AI. To test nearby matches, run the app on two devices on the same local network, create a room on one device, then search and join from the other device. Version 1.7 adds automatic draw adjudication. After completing a game, tap Review this game and use Previous and Next. Restart the app and tap Review last game to replay the same match. Replays are stored locally.
 
 ## Privacy
 

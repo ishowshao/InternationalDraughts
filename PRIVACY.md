@@ -8,6 +8,9 @@ device near you and exchange game moves for that match. The app does not send
 game data to a server and does not include advertising, analytics, account
 registration, or third-party tracking SDKs.
 
+The most recent completed game is saved on your device for move-by-move replay.
+The record contains the moves and board orientation.
+
 If you choose not to grant local network permission, you can still play local
 games against the built-in AI opponent.
 

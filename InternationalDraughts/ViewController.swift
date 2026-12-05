@@ -40,6 +40,16 @@ class ViewController: UIViewController {
     // Current selection / in-progress capture sequence (path of squares).
     private var selected: Int?
     private var partialPath: [Int] = []
+    private var moveHistory: [[Int]] = []
+    private var recentReplay = GameReplay.load()
+    private var replayIndex: Int?
+    private let replayButton = UIButton(configuration: .bordered())
+    private let replayControls = UIStackView()
+    private let liveControls = UIStackView()
+    private let stepLabel = UILabel()
+    private let previousButton = UIButton(configuration: .bordered())
+    private let nextButton = UIButton(configuration: .bordered())
+
     private var lastMove: [Int] = []
 
     // Invalidates in-flight AI searches when a new game starts mid-think.
@@ -180,13 +190,17 @@ class ViewController: UIViewController {
         panelStack.axis = .vertical
         panelStack.spacing = 14
         panelStack.addArrangedSubview(statusLabel)
-        panelStack.addArrangedSubview(scoreRow(color: .white, nameLabel: whiteNameLabel, countLabel: whiteCountLabel))
-        panelStack.addArrangedSubview(scoreRow(color: .black, nameLabel: blackNameLabel, countLabel: blackCountLabel))
-        panelStack.addArrangedSubview(colorSection)
-        panelStack.addArrangedSubview(difficultySection)
-        panelStack.addArrangedSubview(peerCard())
-        panelStack.addArrangedSubview(newGameButton)
-        panelStack.addArrangedSubview(rulesCard())
+        configureReplayControls()
+        liveControls.axis = .vertical
+        liveControls.spacing = panelStack.spacing
+        panelStack.addArrangedSubview(liveControls)
+        liveControls.addArrangedSubview(scoreRow(color: .white, nameLabel: whiteNameLabel, countLabel: whiteCountLabel))
+        liveControls.addArrangedSubview(scoreRow(color: .black, nameLabel: blackNameLabel, countLabel: blackCountLabel))
+        liveControls.addArrangedSubview(colorSection)
+        liveControls.addArrangedSubview(difficultySection)
+        liveControls.addArrangedSubview(peerCard())
+        liveControls.addArrangedSubview(newGameButton)
+        liveControls.addArrangedSubview(rulesCard())
         var reviewConfig = UIButton.Configuration.plain()
         reviewConfig.title = String(localized: "Rate this app")
         reviewConfig.image = UIImage(systemName: "star")
@@ -195,7 +209,7 @@ class ViewController: UIViewController {
         let reviewButton = UIButton(configuration: reviewConfig)
         reviewButton.accessibilityIdentifier = "rateApp"
         reviewButton.addTarget(self, action: #selector(rateAppTapped), for: .touchUpInside)
-        panelStack.addArrangedSubview(reviewButton)
+        liveControls.addArrangedSubview(reviewButton)
 
         for v in [boardView, panelScroll, panelStack] {
             v.translatesAutoresizingMaskIntoConstraints = false
@@ -204,6 +218,59 @@ class ViewController: UIViewController {
         for v in [boardView, panelScroll] {
             view.addSubview(v)
         }
+    }
+
+    private func configureReplayControls() {
+        replayButton.accessibilityIdentifier = "openReplay"
+        replayButton.addTarget(self, action: #selector(openReplay), for: .touchUpInside)
+        panelStack.addArrangedSubview(replayButton)
+        replayControls.axis = .vertical
+        replayControls.spacing = 8
+        stepLabel.textAlignment = .center
+        stepLabel.numberOfLines = 0
+        stepLabel.accessibilityIdentifier = "replayStep"
+        replayControls.addArrangedSubview(stepLabel)
+
+        let buttons = UIStackView(arrangedSubviews: [previousButton, nextButton])
+        buttons.distribution = .fillEqually
+        buttons.spacing = 8
+        previousButton.configuration?.title = String(localized: "Previous")
+        nextButton.configuration?.title = String(localized: "Next")
+        previousButton.accessibilityIdentifier = "replayPrevious"
+        nextButton.accessibilityIdentifier = "replayNext"
+        previousButton.addTarget(self, action: #selector(previousStep), for: .touchUpInside)
+        nextButton.addTarget(self, action: #selector(nextStep), for: .touchUpInside)
+        replayControls.addArrangedSubview(buttons)
+
+        let done = UIButton(configuration: .bordered())
+        done.configuration?.title = String(localized: "Close replay")
+        done.accessibilityIdentifier = "closeReplay"
+        done.addTarget(self, action: #selector(closeReplay), for: .touchUpInside)
+        replayControls.addArrangedSubview(done)
+        panelStack.addArrangedSubview(replayControls)
+    }
+
+    @objc private func openReplay() {
+        guard let recentReplay else { return }
+        replayIndex = recentReplay.frames.count - 1
+        updateUI()
+    }
+
+    @objc private func previousStep() {
+        guard let index = replayIndex, index > 0 else { return }
+        replayIndex = index - 1
+        updateUI()
+    }
+
+    @objc private func nextStep() {
+        guard let index = replayIndex, let recentReplay, index + 1 < recentReplay.frames.count else { return }
+        replayIndex = index + 1
+        updateUI()
+    }
+
+    @objc private func closeReplay() {
+        replayIndex = nil
+        updateUI()
     }
 
     private func scoreRow(color: PieceColor, nameLabel: UILabel, countLabel: UILabel) -> UIView {
@@ -386,10 +453,15 @@ class ViewController: UIViewController {
     private func commit(_ move: Move) {
         let mover = turn
         guard game.play(move) else { return }
+        moveHistory.append(move.path)
         lastMove = move.path
         selected = nil
         partialPath = []
 
+        if status != .playing, let replay = GameReplay(paths: moveHistory, flipped: localColor == .black) {
+            recentReplay = replay
+            replay.save()
+        }
         updateUI()
         if status != .playing {
             reviewPrompt.recordCompletedGame()
@@ -460,7 +532,7 @@ class ViewController: UIViewController {
         let completedGame = gameID
         // Allow the final move/result to settle; never interrupt a new game or a modal.
         DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in
-            guard let self, self.gameID == completedGame, self.status != .playing,
+            guard let self, self.gameID == completedGame, self.status != .playing, self.replayIndex == nil,
                   self.presentedViewController == nil,
                   let scene = self.viewIfLoaded?.window?.windowScene,
                   scene.activationState == .foregroundActive,
@@ -480,6 +552,8 @@ class ViewController: UIViewController {
         game = DraughtsGame()
         selected = nil
         partialPath = []
+        replayIndex = nil
+        moveHistory = []
         lastMove = []
         boardView.flipped = localColor == .black
         updateUI()
@@ -600,6 +674,37 @@ class ViewController: UIViewController {
     // MARK: - UI refresh
 
     private func updateUI() {
+        replayButton.isHidden = recentReplay == nil || replayIndex != nil ||
+            (status == .playing && (mode == .peer || !moveHistory.isEmpty || thinking))
+        replayButton.configuration?.title = status == .playing
+            ? String(localized: "Review last game") : String(localized: "Review this game")
+        replayControls.isHidden = replayIndex == nil
+        liveControls.isHidden = replayIndex != nil
+        boardView.isUserInteractionEnabled = replayIndex == nil
+        statusLabel.layer.borderColor = UIColor.accentBorder.cgColor
+        if let index = replayIndex, let replay = recentReplay {
+            let frame = replay.frames[index]
+            let path = frame.move?.path ?? []
+            boardView.board = frame.board
+            boardView.flipped = replay.flipped
+            boardView.selected = nil
+            boardView.movable = []
+            boardView.targets = []
+            boardView.lastMove = Set(path)
+            boardView.replayPath = path
+            let notation = path.map { String($0 / 2 + 1) }
+                .joined(separator: frame.move?.captures.isEmpty == false ? "×" : "–")
+            let progress = String(format: String(localized: "Move %d of %d"), index, replay.frames.count - 1)
+            let detail = index == 0 ? String(localized: "Starting position") : notation
+            stepLabel.text = progress + " · " + detail
+            boardView.accessibilityValue = stepLabel.text
+            statusLabel.text = replay.resultText + "\n" + replay.reason.explanation
+            previousButton.isEnabled = index > 0
+            nextButton.isEnabled = index < replay.frames.count - 1
+            return
+        }
+        boardView.replayPath = []
+        boardView.flipped = localColor == .black
         boardView.board = board
         boardView.selected = selected
         boardView.targets = targets
@@ -624,8 +729,7 @@ class ViewController: UIViewController {
                 ? String(localized: "You (Black)") : String(localized: "Opponent (Black)")
         }
 
-        statusLabel.layer.borderColor = UIColor.accentBorder.cgColor
-        statusLabel.text = statusText()
+        statusLabel.text = [statusText(), game.endReason?.explanation].compactMap { $0 }.joined(separator: "\n")
         statusLabel.font = status == .playing
             ? .systemFont(ofSize: 16, weight: .semibold)
             : .systemFont(ofSize: 20, weight: .semibold)
@@ -685,7 +789,7 @@ class ViewController: UIViewController {
         // CGColor-based borders don't track dynamic colors automatically.
         if traitCollection.hasDifferentColorAppearance(comparedTo: previousTraitCollection) {
             statusLabel.layer.borderColor = UIColor.accentBorder.cgColor
-            for row in panelStack.arrangedSubviews where row.layer.borderWidth > 0 && row != statusLabel {
+            for row in liveControls.arrangedSubviews where row.layer.borderWidth > 0 {
                 row.layer.borderColor = UIColor.appBorder.cgColor
             }
         }
