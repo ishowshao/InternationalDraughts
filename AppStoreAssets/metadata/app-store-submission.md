@@ -208,3 +208,15 @@ Both `zh-Hans` and `en-US` use native simulator screenshots showing Master selec
 - Validation: 18 Release simulator tests passed (15 unit tests and 3 UI tests), including persisted prompt counters/cooldown, Simplified Chinese/Traditional Chinese/English entry visibility, gameplay and landscape regression. Localized screenshots visually inspected. Signed archive verified and upload succeeded.
 - StoreKit decides whether a production request displays a prompt; tests do not assert that a user submitted a rating.
 - Existing 12 App Store screenshots inherited and confirmed ACTIVE across both localizations and all three device groups.
+
+## Submission Record — 1.7 (9)
+
+- Submitted on 2026-12-05 at 10:42 UTC.
+- Version ID: `2f5f83b3-f9ea-4741-8575-ac945c7016ce`
+- Build ID: `493f503f-8ad4-49f3-b3e2-448ba9a99585` (`VALID`, attached to version 1.7)
+- Review submission ID: `17e0ea8f-cc1e-4ad5-af41-0d234c33f440`
+- Version and submission at verification: `WAITING_FOR_REVIEW`
+- Release setting: `AFTER_APPROVAL`
+- Store localizations: `zh-Hans` and `en-US`, each with six active screenshot placements.
+- Source: `4b799f8` on `release/1.7`, based on the shipped 1.6 engine.
+- Release validation: 28 Swift tests and 24 UI test executions on iPhone. Verified a completed AI game, saved replay and move navigation on iPad. Paired iPad/iPhone nearby-match UI tests passed.
