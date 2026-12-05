@@ -25,11 +25,12 @@ class ViewController: UIViewController {
 
     // MARK: - Game state
 
-    private var board: Board = Engine.initialBoard()
-    private var turn: PieceColor = .white
+    private var game = DraughtsGame()
+    private var board: Board { game.board }
+    private var turn: PieceColor { game.turn }
     private let reviewPrompt = ReviewPromptPolicy()
     private var gameID = UUID()
-    private var status: GameStatus = .playing
+    private var status: GameStatus { game.status }
     private var difficulty: Difficulty = .medium
 
     private var mode: GameMode = .ai
@@ -384,19 +385,12 @@ class ViewController: UIViewController {
     }
 
     private func commit(_ move: Move) {
-        guard status == .playing, let mover = board[move.from]?.color else { return }
-        let next = Engine.applyMove(board: board, move: move)
-        let nextTurn = mover.opponent
-
-        board = next
+        let mover = turn
+        guard game.play(move) else { return }
         lastMove = move.path
         selected = nil
         partialPath = []
 
-        if Engine.legalMoves(board: next, color: nextTurn).isEmpty {
-            status = mover == .white ? .whiteWin : .blackWin
-        }
-        turn = nextTurn
         updateUI()
         if status != .playing {
             reviewPrompt.recordCompletedGame()
@@ -487,9 +481,7 @@ class ViewController: UIViewController {
         gameID = UUID()
         aiGeneration += 1 // discard any in-flight AI search
         masterSession = nil // an older callback retains only its old game session
-        board = Engine.initialBoard()
-        turn = .white
-        status = .playing
+        game = DraughtsGame()
         selected = nil
         partialPath = []
         lastMove = []
